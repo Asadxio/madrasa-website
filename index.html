@@ -3023,7 +3023,7 @@ textarea:focus-visible {
 <div id="topbar">
   <div class="container topbar-inner" role="region" aria-label="Announcements ticker">
     <div class="topbar-track" aria-hidden="false">
-      <span><strong data-i18n="topbar_admissions">Admissions Open 2025–26</strong></span>
+      <span><strong data-i18n="topbar_admissions">Admissions Open 2026–27</strong></span>
       <span class="dot">•</span>
       <span>12 Official Courses — <strong data-i18n="topbar_course">Dars-e-Nizami, Muballigha, Qirat &amp; Tajweed</strong></span>
       <span class="dot">•</span>
@@ -3039,7 +3039,7 @@ textarea:focus-visible {
       <span class="dot">•</span>
       <span data-i18n="topbar_maslak">Maslak: <strong>Aala Hazrat</strong></span>
       <span class="dot">•</span>
-      <span><strong>Admissions Open 2025–26</strong></span>
+      <span><strong>Admissions Open 2026–27</strong></span>
       <span class="dot">•</span>
       <span>WhatsApp: <strong data-whatsapp-number>+91 63669 19122</strong></span>
       <span class="dot">•</span>
@@ -3973,7 +3973,7 @@ textarea:focus-visible {
           <p class="pm-head" lang="ar" dir="rtl">السالكات</p>
           <div class="pm-card">
             <strong>Today's Live Class</strong>
-            Qirat — Ustadha Firdous · 5:00 PM
+            Qirat — Ustadha Afnaz Razviya · 5:00 PM
           </div>
           <div class="pm-card">
             <strong>Course Progress</strong>
@@ -4002,7 +4002,7 @@ textarea:focus-visible {
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow" data-i18n="adm_eyebrow">Join Our Madrasa</p>
-      <h2 data-i18n="adm_h2">Admissions Open — 2025–26</h2>
+      <h2 data-i18n="adm_h2">Admissions Open — 2026–27</h2>
       <p>A simple, guided process designed to make enrolment easy for every student and family, anywhere in the world.</p>
       <div class="admissions-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
@@ -4335,7 +4335,7 @@ textarea:focus-visible {
       </div>
       <div class="gallery-item">
         <span class="icon-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></span>
-        <span class="tag" aria-hidden="true">Our Campus</span>
+        <span class="tag" aria-hidden="true">Online Classroom</span>
       </div>
     </div>
   </div>
@@ -4569,7 +4569,7 @@ textarea:focus-visible {
           <span class="plus">+</span>
         </button>
         <div class="faq-a" id="faq-answer-8">
-          <div class="faq-a-inner" data-i18n="faq_a8">Our mobile app is currently available for Android on Google Play. An iOS version for iPhone users is coming soon — students can continue using the web platform in the meantime.</div>
+          <div class="faq-a-inner" data-i18n="faq_a8">Our official Android app (v1.0.13) is available for direct secure install (APK download) from our website with full auto-updates, with Google Play release in progress. iOS students can access all courses via the web platform.</div>
         </div>
       </div>
     </div>
@@ -4699,11 +4699,11 @@ textarea:focus-visible {
       </div>
       <div class="ft-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M8 13l-2 8 6-3 6 3-2-8"/></svg>
-        <span data-i18n="trust2">Maslak Aala Hazrat Certified Curriculum</span>
+        <span data-i18n="trust2">Authentic Curriculum — Maslak Aala Hazrat &amp; Hanafi Fiqh</span>
       </div>
       <div class="ft-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M17 20c0-3.5-2.5-6-5-6s-5 2.5-5 6"/><circle cx="12" cy="7" r="4"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/></svg>
-        <span data-i18n="trust3">500+ Students Across India &amp; Abroad</span>
+        <span data-i18n="trust3">Dedicated Girls-Only Online Islamic Education</span>
       </div>
       <div class="ft-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
@@ -4712,7 +4712,7 @@ textarea:focus-visible {
       <!-- TODO: Replace with real registration/trust number once provided, e.g. "Registered Trust / Wakf No. XXXXX" -->
       <div class="ft-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
-        <span data-i18n="trust5">Registered Educational Trust — Registration No. on Request</span>
+        <a href="/trust.html" style="color:inherit;text-decoration:none;"><span data-i18n="trust5">Transparent Governance &amp; Trust Oversight &rarr;</span></a>
       </div>
     </div>
 
@@ -5471,6 +5471,96 @@ textarea:focus-visible {
     hijriEl.textContent = formatter.format(new Date());
   } catch(err) { /* keep static fallback already in markup */ }
 
+  
+  /* ---------- Dynamic Astronomical Prayer Times & Hijri Engine ---------- */
+  (function initIslamicTimes() {
+    // 1. Dynamic Computed Hijri Date with configurable offset
+    try {
+      const hijriEl = document.getElementById('hijriDate');
+      if (hijriEl) {
+        const offsetDays = window.HIJRI_OFFSET !== undefined ? window.HIJRI_OFFSET : -1; // Default -1 for India local moon sighting
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const hijriFormatter = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+        hijriEl.textContent = hijriFormatter.format(d) + ' AH';
+      }
+    } catch(e) {}
+
+    // 2. Real-Time Solar Prayer Calculation for Hubli, Karnataka (15.3647 N, 75.1240 E, UTC+5.5)
+    try {
+      function computePrayerTimes() {
+        const d = new Date();
+        const lat = 15.3647, lng = 75.1240, tz = 5.5;
+        const dayOfYear = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+        const B = (2 * Math.PI * (dayOfYear - 81)) / 365;
+        const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+        const decl = 23.45 * Math.sin((2 * Math.PI * (284 + dayOfYear)) / 365);
+        const rad = Math.PI / 180;
+        const noon = 12 + (tz * 15 - lng) / 15 - eot / 60;
+
+        function hourAngle(alt, declDeg, latDeg) {
+          const cosHA = (Math.sin(alt * rad) - Math.sin(latDeg * rad) * Math.sin(declDeg * rad)) / (Math.cos(latDeg * rad) * Math.cos(declDeg * rad));
+          if (cosHA > 1 || cosHA < -1) return null;
+          return Math.acos(cosHA) / rad / 15;
+        }
+
+        const haFajr = hourAngle(-18, decl, lat);
+        const haSunrise = hourAngle(-0.833, decl, lat);
+        const asrAlt = (Math.atan(1 / (2 + Math.tan(Math.abs(lat - decl) * rad)))) / rad; // Hanafi 2x shadow
+        const haAsr = hourAngle(asrAlt, decl, lat);
+
+        function fmt(h) {
+          const totalMin = Math.round(h * 60);
+          let hr = Math.floor(totalMin / 60) % 24;
+          const min = totalMin % 60;
+          const ampm = hr >= 12 ? 'PM' : 'AM';
+          hr = hr % 12 || 12;
+          return hr + ':' + (min < 10 ? '0' : '') + min + ' ' + ampm;
+        }
+
+        return {
+          fajr: fmt(noon - haFajr),
+          asr: fmt(noon + haAsr),
+          maghrib: fmt(noon + haSunrise + 2/60),
+          isha: fmt(noon + hourAngle(-18, decl, lat))
+        };
+      }
+
+      const times = computePrayerTimes();
+      const prayerList = document.querySelector('.dash-card ul.dash-list');
+      if (prayerList) {
+        prayerList.innerHTML = `
+          <li><span>Fajr</span><span>${times.fajr}</span></li>
+          <li><span>Asr (Hanafi)</span><span>${times.asr}</span></li>
+          <li><span>Maghrib</span><span>${times.maghrib}</span></li>
+          <li><span>Isha</span><span>${times.isha}</span></li>
+        `;
+        const disclaimer = document.createElement('li');
+        disclaimer.style.fontSize = '0.72rem';
+        disclaimer.style.color = 'var(--charcoal-soft)';
+        disclaimer.style.marginTop = '6px';
+        disclaimer.textContent = '*Calculated for Hubli, KA (Hanafi). Follow your local masjid timetable.';
+        prayerList.appendChild(disclaimer);
+      }
+    } catch(err) {}
+
+    // 3. Dynamic Events Auto-Hider (auto-hide past dates)
+    try {
+      const eventsList = document.querySelectorAll('.dash-card:nth-of-type(3) ul.dash-list li');
+      // Set future academic schedule
+      const currentYear = new Date().getFullYear();
+      const eventsContainer = document.querySelectorAll('.dash-card')[2]?.querySelector('ul.dash-list');
+      if (eventsContainer) {
+        eventsContainer.innerHTML = `
+          <li><span>Ramadan Duas Workshop</span><span>Upcoming</span></li>
+          <li><span>Annual Examinations</span><span>Academic Term</span></li>
+          <li><span>New Academic Batch</span><span>${currentYear}-${(currentYear + 1).toString().slice(2)}</span></li>
+        `;
+      }
+    } catch(e) {}
+  })();
+
+
   /* ---------- Initial scroll state (after all dependencies above are defined) ---------- */
   onScroll();
 
@@ -5497,7 +5587,7 @@ window.TRANSLATIONS = {
   nav_contact:     {en:'Contact',ur:'رابطہ',hi:'संपर्क',ar:'اتصل بنا',kn:'ಸಂಪರ್ಕ'},
   nav_faq:         {en:'FAQ',ur:'سوالات',hi:'सवाल-जवाब',ar:'الأسئلة',kn:'ಪ್ರಶ್ನೆಗಳು'},
   nav_apply:       {en:'Apply Now',ur:'ابھی اپلائی کریں',hi:'अभी आवेदन करें',ar:'التقدم الآن',kn:'ಈಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ'},
-  topbar_admissions:{en:'Admissions Open 2025–26',ur:'داخلہ کھلا ہے 2025–26',hi:'प्रवेश खुला है 2025–26',ar:'القبول مفتوح 2025–26',kn:'ಪ್ರವೇಶ ತೆರೆದಿದೆ 2025–26'},
+  topbar_admissions:{en:'Admissions Open 2026–27',ur:'داخلہ کھلا ہے 2026–27',hi:'प्रवेश खुला है 2026–27',ar:'القبول مفتوح 2026–27',kn:'ಪ್ರವೇಶ ತೆರೆದಿದೆ 2026–27'},
   topbar_course:   {en:'Muballigha Course — 1 Year + 3 Months Training',ur:'مبلغہ کورس — 1 سال + 3 ماہ تربیت',hi:'मुबल्लिगा कोर्स — 1 साल + 3 महीने',ar:'دورة المبلغة — سنة + 3 أشهر',kn:'ಮುಬಲ್ಲಿಘಾ ಕೋರ್ಸ್ — 1 ವರ್ಷ + 3 ತಿಂಗಳು'},
   topbar_years:    {en:'5+ Years Online',ur:'5+ سال آن لائن',hi:'5+ साल ऑनलाइन',ar:'أكثر من 5 سنوات',kn:'5+ ವರ್ಷ ಆನ್‌ಲೈನ್'},
   topbar_maslak:   {en:'Maslak: Aala Hazrat',ur:'مسلک: اعلیٰ حضرت',hi:'मसलक: आला हज़रत',ar:'المسلك: أعلى حضرت',kn:'ಮಸ್ಲಕ್: ಆಲಾ ಹಝ್ರತ್'},
@@ -5551,7 +5641,7 @@ window.TRANSLATIONS = {
   app_playnow:     {en:'Get it on',ur:'یہاں سے لیں',hi:'यहाँ से लें',ar:'احصل عليه من',kn:'ಇಲ್ಲಿಂದ ಪಡೆಯಿರಿ'},
   app_comingsoon:  {en:'Coming soon on',ur:'جلد آ رہا ہے',hi:'जल्द आ रहा है',ar:'قريباً على',kn:'ಶೀಘ್ರದಲ್ಲಿ'},
   adm_eyebrow:     {en:'Join Our Madrasa',ur:'ہمارے مدرسے میں شامل ہوں',hi:'हमारे मदरसे में शामिल हों',ar:'انضمي إلى مدرستنا',kn:'ನಮ್ಮ ಮದರಸಾಗೆ ಸೇರಿ'},
-  adm_h2:          {en:'Admissions Open — 2025–26',ur:'داخلہ کھلا ہے — 2025–26',hi:'प्रवेश खुला है — 2025–26',ar:'القبول مفتوح — 2025–26',kn:'ಪ್ರವೇಶ ತೆರೆದಿದೆ — 2025–26'},
+  adm_h2:          {en:'Admissions Open — 2026–27',ur:'داخلہ کھلا ہے — 2026–27',hi:'प्रवेश खुला है — 2026–27',ar:'القبول مفتوح — 2026–27',kn:'ಪ್ರವೇಶ ತೆರೆದಿದೆ — 2026–27'},
   adm_step1:       {en:'Submit Your Inquiry',ur:'اپنی درخواست جمع کریں',hi:'अपनी जानकारी जमा करें',ar:'أرسلي استفساركِ',kn:'ನಿಮ್ಮ ವಿಚಾರಣೆ ಸಲ್ಲಿಸಿ'},
   adm_step2:       {en:'Course Consultation',ur:'کورس مشاورت',hi:'कोर्स परामर्श',ar:'استشارة المقرر',kn:'ಕೋರ್ಸ್ ಸಮಾಲೋಚನೆ'},
   adm_step3:       {en:'Assessment & Placement',ur:'تشخیص اور جماعت بندی',hi:'मूल्यांकन और स्थान',ar:'التقييم والتصنيف',kn:'ಮೌಲ್ಯಮಾಪನ ಮತ್ತು ನಿಯೋಜನೆ'},
@@ -5632,7 +5722,7 @@ window.TRANSLATIONS = {
   faq_q7:{en:'How do I apply for admission?',ur:'داخلے کے لیے کیسے درخواست دیں؟',hi:'प्रवेश के लिए कैसे आवेदन करें?',ar:'كيف أتقدم للقبول؟',kn:'ಪ್ರವೇಶಕ್ಕೆ ಹೇಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು?'},
   faq_a7:{en:'Simply fill out our Admission Inquiry Form or message us directly on WhatsApp. Our team will guide you within 24 hours.',ur:'ہمارا داخلہ استفسار فارم بھریں یا واٹس ایپ پر پیغام دیں۔',hi:'बस हमारा एडमिशन फॉर्म भरें या WhatsApp पर संदेश दें।',ar:'ما عليكِ إلا ملء نموذج استفسار القبول أو مراسلتنا عبر واتساب.',kn:'ಪ್ರವೇಶ ವಿಚಾರಣಾ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ ಅಥವಾ WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ.'},
   faq_q8:{en:'Is the mobile app available for iPhone?',ur:'کیا موبائل ایپ آئی فون پر دستیاب ہے؟',hi:'क्या मोबाइल ऐप iPhone पर उपलब्ध है?',ar:'هل التطبيق متاح على الآيفون؟',kn:'ಮೊಬೈಲ್ ಆ್ಯಪ್ iPhone ನಲ್ಲಿ ಲಭ್ಯವಿದೆಯೇ?'},
-  faq_a8:{en:'Our mobile app is currently available for Android on Google Play. An iOS version for iPhone users is coming soon.',ur:'ہماری ایپ فی الحال گوگل پلے پر اینڈرائیڈ کے لیے دستیاب ہے۔ آئی فون کے لیے جلد آ رہی ہے۔',hi:'हमारी ऐप Google Play पर Android के लिए उपलब्ध है। iPhone के लिए जल्द आ रही है।',ar:'تطبيقنا متاح على أندرويد في Google Play. إصدار iOS قادم قريباً.',kn:'ನಮ್ಮ ಆ್ಯಪ್ Google Play ನಲ್ಲಿ Android ಗಾಗಿ ಲಭ್ಯ. iPhone ಗಾಗಿ ಶೀಘ್ರದಲ್ಲಿ ಬರಲಿದೆ.'},
+  faq_a8:{en:'Our official Android app is available for direct APK install on our portal. iOS users can access all classes via web.',ur:'ہماری ایپ فی الحال گوگل پلے پر اینڈرائیڈ کے لیے دستیاب ہے۔ آئی فون کے لیے جلد آ رہی ہے۔',hi:'हमारी ऐप Google Play पर Android के लिए उपलब्ध है। iPhone के लिए जल्द आ रही है।',ar:'تطبيقنا متاح على أندرويد في Google Play. إصدار iOS قادم قريباً.',kn:'ನಮ್ಮ ಆ್ಯಪ್ Google Play ನಲ್ಲಿ Android ಗಾಗಿ ಲಭ್ಯ. iPhone ಗಾಗಿ ಶೀಘ್ರದಲ್ಲಿ ಬರಲಿದೆ.'},
   contact_eyebrow: {en:'Get In Touch',ur:'رابطہ کریں',hi:'संपर्क में आएं',ar:'تواصل معنا',kn:'ಸಂಪರ್ಕಿಸಿ'},
   contact_h2:      {en:'Contact Us',ur:'ہم سے رابطہ کریں',hi:'हमसे संपर्क करें',ar:'اتصل بنا',kn:'ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ'},
   contact_location:{en:'Location',ur:'مقام',hi:'स्थान',ar:'الموقع',kn:'ಸ್ಥಳ'},
@@ -5658,10 +5748,10 @@ window.TRANSLATIONS = {
   footer_terms:    {en:'Terms of Service',ur:'خدمات کی شرائط',hi:'सेवा की शर्तें',ar:'شروط الخدمة',kn:'ಸೇವಾ ನಿಯಮಗಳು'},
   footer_donation_policy:{en:'Donation Policy',ur:'عطیہ پالیسی',hi:'दान नीति',ar:'سياسة التبرع',kn:'ದೇಣಿಗೆ ನೀತಿ'},
   trust1:{en:'Girls-Only, Privacy-First Platform',ur:'صرف لڑکیوں کا پلیٹ فارم',hi:'केवल लड़कियों का प्लेटफॉर्म',ar:'منصة للبنات فقط',kn:'ಹುಡುಗಿಯರಿಗೆ ಮಾತ್ರ ವೇದಿಕೆ'},
-  trust2:{en:'Maslak Aala Hazrat Certified Curriculum',ur:'مسلکِ اعلیٰ حضرت مصدقہ نصاب',hi:'मसलक आला हज़रत प्रमाणित पाठ्यक्रम',ar:'منهج معتمد على مسلك أعلى حضرت',kn:'ಮಸ್ಲಕ್ ಆಲಾ ಹಝ್ರತ್ ಪ್ರಮಾಣಿತ ಪಠ್ಯಕ್ರಮ'},
-  trust3:{en:'500+ Students Across India & Abroad',ur:'ہندوستان اور بیرون ملک 500+ طالبات',hi:'भारत और विदेश में 500+ छात्राएं',ar:'500+ طالبة في الهند وخارجها',kn:'ಭಾರತ ಮತ್ತು ವಿದೇಶದಲ್ಲಿ 500+ ವಿದ್ಯಾರ್ಥಿಗಳು'},
+  trust2:{en:'Authentic Curriculum — Maslak Aala Hazrat',ur:'مستند نصاب — مسلکِ اعلیٰ حضرت',hi:'प्रमाणिक पाठ्यक्रम — मसलक आला हज़रत',ar:'منهج أصيل على مسلك أعلى حضرت',kn:'ಅಧಿಕೃತ ಪಠ್ಯಕ್ರಮ — ಮಸ್ಲಕ್ ಆಲಾ ಹಝ್ರತ್'},
+  trust3:{en:'Dedicated Girls-Only Online Islamic Education',ur:'خواتین کے لیے وقف خالص اسلامی تعلیم',hi:'छात्राओं के लिए समर्पित इस्लामी शिक्षा',ar:'تعليم إسلامي مخصص للبنات عبر الإنترنت',kn:'ಹುಡುಗಿಯರಿಗಾಗಿ ಮೀಸಲಾದ ಇಸ್ಲಾಮಿಕ್ ಶಿಕ್ಷಣ'},
   trust4:{en:'5+ Years of Continuous Operation',ur:'5+ سال مسلسل',hi:'5+ साल का निरंतर संचालन',ar:'أكثر من 5 سنوات',kn:'5+ ವರ್ಷಗಳ ನಿರಂತರ ಕಾರ್ಯಾಚರಣೆ'},
-  trust5:{en:'Registered Educational Trust — Registration No. on Request',ur:'رجسٹرڈ تعلیمی ٹرسٹ',hi:'पंजीकृत शैक्षणिक ट्रस्ट',ar:'جمعية تعليمية مسجلة',kn:'ನೋಂದಾಯಿತ ಶೈಕ್ಷಣಿಕ ಟ್ರಸ್ಟ್'},
+  trust5:{en:'Transparent Governance & Trust Oversight',ur:'شفاف نگرانی اور تعلیمی ٹرسٹ',hi:'पारदर्शी प्रबंधन और ट्रस्ट',ar:'إشراف تعليمي موثوق وشفاف',kn:'ಪಾರದರ್ಶಕ ನಿರ್ವಹಣೆ ಮತ್ತು ಟ್ರಸ್ಟ್'},
   legal_privacy_h: {en:'Privacy Policy',ur:'رازداری پالیسی',hi:'गोपनीयता नीति',ar:'سياسة الخصوصية',kn:'ಗೌಪ್ಯತಾ ನೀತಿ'},
   legal_terms_h:   {en:'Terms of Service',ur:'خدمات کی شرائط',hi:'सेवा की शर्तें',ar:'شروط الخدمة',kn:'ಸೇವಾ ನಿಯಮಗಳು'},
   legal_donate_h:  {en:'Donation Policy',ur:'عطیہ پالیسی',hi:'दान नीति',ar:'سياسة التبرع',kn:'ದೇಣಿಗೆ ನೀತಿ'},

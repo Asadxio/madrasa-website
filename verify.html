@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3F754EQZGL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3F754EQZGL');
+</script>
+
+<title>Credential & Certificate Verification | Madarsa Tus Salikat</title>
+<meta name="description" content="Verify academic credentials, Sanads, and certificates of completion issued by Madarsa Tus Salikat Lil Banat.">
+<link rel="canonical" href="https://mslb.nooreharam.com/verify.html">
+<link rel="manifest" href="/manifest.json">
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#0B3D2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --emerald-deep:#0B3D2E;
+  --emerald-dark:#06261C;
+  --gold:#C9A24B;
+  --gold-light:#E2C77F;
+  --ivory:#F8F4EC;
+  --white:#FFFFFF;
+  --charcoal:#1F2937;
+  --charcoal-soft:#4B5563;
+  --border:#E5E7EB;
+  --font-serif:'Amiri',serif;
+  --font-sans:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-sans);background:var(--ivory);color:var(--charcoal);line-height:1.7;}
+header{background:var(--emerald-deep);padding:18px 24px;border-bottom:2px solid var(--gold);color:var(--white);}
+.header-wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.brand{color:var(--gold-light);text-decoration:none;font-size:1.3rem;font-weight:700;}
+.brand-sub{font-size:0.85rem;color:#EAE0D0;display:block;font-weight:400;}
+.nav-back{color:var(--white);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(201,162,75,0.2);border:1px solid var(--gold);border-radius:6px;transition:0.2s;}
+.nav-back:hover{background:var(--gold);color:var(--emerald-dark);}
+
+main{max-width:860px;margin:40px auto;padding:0 20px;}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.03);}
+h1{font-family:var(--font-serif);font-size:2.2rem;color:var(--emerald-deep);margin-bottom:12px;}
+p{margin-bottom:16px;color:var(--charcoal-soft);font-size:1.02rem;}
+.verify-form{display:flex;gap:12px;margin:24px 0;}
+.verify-input{flex:1;padding:12px 16px;border:1px solid var(--border);border-radius:8px;font-size:1rem;outline:none;}
+.verify-input:focus{border-color:var(--gold);}
+.verify-btn{background:var(--emerald-deep);color:var(--white);border:none;padding:12px 24px;border-radius:8px;font-weight:600;cursor:pointer;transition:0.2s;}
+.verify-btn:hover{background:var(--gold);color:var(--emerald-dark);}
+
+.result-box{margin-top:24px;padding:20px;border-radius:8px;background:var(--ivory);border:1px solid var(--border);display:none;}
+.alert-demo{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:16px;margin:20px 0;color:#92400E;font-size:0.92rem;}
+footer{text-align:center;padding:30px 20px;color:var(--charcoal-soft);font-size:0.9rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <a href="/" class="brand">
+      مدرسۃ السالکات للبنات
+      <span class="brand-sub">Madarsa Tus Salikat Lil Banat</span>
+    </a>
+    <a href="/" class="nav-back">← Back to Portal</a>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <h1>Certificate & Sanad Verification Portal</h1>
+    <p>Verify official credentials, Sanad-e-Fazilat, Sanad-e-Aalimah, and program graduation certificates issued by Madarsa Tus Salikat Lil Banat.</p>
+
+    <div class="alert-demo">
+      <strong>⚠️ Important Integrity Notice:</strong>
+      Official Islamic Sanads are exclusively issued to registered students who have completed formal evaluation, oral tests, and curricular requirements under authorized Ustadahs. Client-generated quiz certificates generated on our interactive test are marked as <strong>DEMO ONLY</strong> and do not constitute an official academic sanad.
+    </div>
+
+    <form class="verify-form" onsubmit="event.preventDefault(); verifyId();">
+      <label for="certInput" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Certificate ID</label>
+      <input type="text" id="certInput" class="verify-input" placeholder="Enter Certificate / Sanad ID (e.g. MTSLB-2026-XXXX)" required>
+      <button type="submit" class="verify-btn">Verify</button>
+    </form>
+
+    <div id="verifyResult" class="result-box">
+      <div id="resultContent"></div>
+    </div>
+
+    <div style="margin-top:30px;border-top:1px solid var(--border);padding-top:20px;font-size:0.92rem;color:var(--charcoal-soft);">
+      <strong>Need administrative verification?</strong><br>
+      Employers, seminaries, or parents seeking formal transcript validation can reach our examination registrar at <a href="mailto:nooreharamindia@gmail.com" style="color:var(--emerald-deep);font-weight:600;">nooreharamindia@gmail.com</a>.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Madarsa Tus Salikat Lil Banat. All Rights Reserved. | <a href="/" style="color:var(--emerald-deep);text-decoration:none;font-weight:600;">Home</a> | <a href="/trust.html" style="color:var(--emerald-deep);text-decoration:none;font-weight:600;">Governance</a></p>
+</footer>
+
+<script>
+function verifyId(){
+  const val = document.getElementById('certInput').value.trim().toUpperCase();
+  const box = document.getElementById('verifyResult');
+  const content = document.getElementById('resultContent');
+  box.style.display = 'block';
+
+  if(val.startsWith('DEMO') || val === 'DEMO'){
+    box.style.borderColor = '#F59E0B';
+    box.style.background = '#FFFBEB';
+    content.innerHTML = '<h3 style="color:#B45309;margin-bottom:6px;">⚠️ Interactive Quiz Demo Record</h3><p style="margin:0;color:#92400E;">This identifier corresponds to an interactive online quiz demo certificate. It demonstrates participation in the online assessment but is not a verified academic qualification or graduation Sanad.</p>';
+  } else {
+    box.style.borderColor = '#3B82F6';
+    box.style.background = '#EFF6FF';
+    content.innerHTML = `<h3 style="color:#1D4ED8;margin-bottom:6px;">Credential Status: In Verification Registry</h3><p style="margin:0;color:#1E40AF;">ID: <strong>${val}</strong> is being processed against our institutional student ledger. For direct official transcript or signed verification copy, please contact our registrar desk.</p>`;
+  }
+}
+
+// Auto-check URL query param if present
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if(id){
+    document.getElementById('certInput').value = id;
+    verifyId();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -14,8 +14,8 @@
   gtag('config', 'G-3F754EQZGL');
 </script>
 
-<title>Online Islamic Knowledge Quiz &amp; Instant Certificate (اسلامی کوئز و سند) | Madarsa Tus Salikat</title>
-<meta name="description" content="Test your Deeniyat, Quran, Seerat, and Fiqh knowledge with our interactive online Islamic quiz. Earn and download your personalized official Certificate of Merit (Sanad-e-Tahseen) instantly!">
+<title>Islamic Knowledge Quiz &amp; Demo Certificate | Madarsa Tus Salikat</title>
+<meta name="description" content="Test your Islamic knowledge in Deeniyat, Quran, and Fiqh. Preview your personalized demo completion certificate instantly.">
 <meta name="keywords" content="online islamic quiz for kids and girls, deeniyat quiz with certificate, islamic knowledge test with sanad, seerat un nabi quiz, fiqh hanafi quiz, madarsa tus salikat quiz">
 <meta name="author" content="Madarsa Tus Salikat Lil Banat">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -128,7 +128,7 @@ header.site-header{
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
 .brand-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--emerald-deep);line-height:1.2;}
-.brand-sub{font-size:0.75rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.brand-sub{font-size:0.75rem;color:#7A580A;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
 .nav-links{display:flex;align-items:center;gap:18px;}
 .nav-links a{text-decoration:none;color:var(--charcoal);font-weight:600;font-size:0.88rem;transition:color 0.2s;}
 .nav-links a:hover{color:var(--emerald);}
@@ -482,7 +482,7 @@ footer a:hover{text-decoration:underline;}
     <h1 id="hero-title">Interactive Islamic Quiz &amp; Certificate</h1>
     <div class="hero-arabic">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
     <p class="lead">
-      Challenge yourself with 10 questions on Quran, Seerat-un-Nabi (ﷺ), Taharah, and Fiqh. Score 70% or higher to receive your personalized, verifiable <strong>Sanad-e-Tahseen (Certificate of Merit)</strong>!
+      Challenge yourself with 10 questions on Quran, Seerat-un-Nabi (ﷺ), Taharah, and Fiqh. Score 70% or higher to preview and download your personalized <strong>Participation Certificate (Demo)</strong>!
     </p>
   </section>
 
@@ -521,16 +521,19 @@ footer a:hover{text-decoration:underline;}
       <p class="sub" id="resultDesc">You have successfully completed the Islamic Knowledge Assessment.</p>
 
       <div class="name-input-wrap">
-        <label for="studentNameInput">Enter Your Full Name for the Official Certificate:</label>
+        <label for="studentNameInput">Enter Your Name for the Preview Certificate (Demo):</label>
         <input type="text" id="studentNameInput" placeholder="e.g., Fatima Zahra / Ayesha Siddiqua" value="Fatima Zahra" oninput="drawCertificate()">
       </div>
 
+      <div class="demo-notice-banner" style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:14px 18px;margin:16px 0;text-align:left;color:#92400E;font-size:0.88rem;">
+        <strong>⚠️ Demo Certificate Notice:</strong> This client-generated certificate is for participation demonstration only. Official Sanads of Graduation (سندِ فراغت / سندِ فضیلت) are exclusively awarded to enrolled madrasa students upon oral and written scholar examinations. Official credentials can be verified at <a href="/verify.html" style="color:#B45309;font-weight:700;text-decoration:underline;">mslb.nooreharam.com/verify.html</a>.
+      </div>
       <!-- Live Canvas Certificate Preview -->
       <canvas id="certCanvas" width="1200" height="850" class="canvas-preview"></canvas>
 
       <div class="cert-actions">
         <button type="button" class="btn-action download" onclick="downloadCertificate()">
-          <span>📥</span> Download Certificate (HD PNG)
+          <span>📥</span> Download Preview Certificate (Demo PNG)
         </button>
         <button type="button" class="btn-action share" onclick="shareOnWhatsApp()">
           <span>💬</span> Share on WhatsApp
@@ -789,11 +792,11 @@ function drawCertificate(){
   // Certificate Title
   ctx.fillStyle = '#0B3D2E';
   ctx.font = 'bold 52px "Amiri", serif';
-  ctx.fillText('سند تحسین و اعزاز', canvas.width / 2, 255);
+  ctx.fillText('سندِ شرکت (آن لائن کوئز نمونہ)', canvas.width / 2, 255);
 
   ctx.fillStyle = '#C9A24B';
   ctx.font = 'italic bold 28px "Cormorant Garamond", serif';
-  ctx.fillText('Certificate of Islamic Knowledge & Merit', canvas.width / 2, 295);
+  ctx.fillText('Certificate of Quiz Participation (Demo)', canvas.width / 2, 295);
 
   // Divider Line
   ctx.strokeStyle = '#C9A24B';
@@ -829,14 +832,14 @@ function drawCertificate(){
 
   // Date & Verification ID
   const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  const certId = 'MSLB-' + Math.floor(100000 + Math.random() * 900000);
+  const certId = 'DEMO-' + Math.floor(100000 + Math.random() * 900000);
 
   ctx.fillStyle = '#666660';
   ctx.font = '15px "Inter", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(`Date: ${today}`, 120, 680);
   ctx.fillText(`Credential ID: ${certId}`, 120, 710);
-  ctx.fillText(`Verify at: mslb.nooreharam.com`, 120, 735);
+  ctx.fillText(`Verify at: mslb.nooreharam.com/verify.html`, 120, 735);
 
   // Digital Seal on Right
   ctx.save();
@@ -871,7 +874,7 @@ function downloadCertificate(){
   const canvas = document.getElementById('certCanvas');
   const studentName = document.getElementById('studentNameInput').value.trim() || 'Student';
   const link = document.createElement('a');
-  link.download = `Sanad-e-Tahseen-${studentName.replace(/\s+/g, '_')}.png`;
+  link.download = `Demo-Certificate-${studentName.replace(/\s+/g, '_')}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 
