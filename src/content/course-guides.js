@@ -93,7 +93,7 @@ function buildAllCoursePages(rootDir, data) {
     lastUpdatedIso: coursesMeta.lastUpdated,
     preview,
     title: 'Online Islamic Courses for Girls | 12 Programs | MSLB',
-    description: 'Browse all 12 girls-only online courses for 2027: Darse Nizami (Level 1 to Level 5 Sanad), Muballigha, Qirat & Tajweed, Nazara, Madani Qaida, Arabic, Urdu & Free Short Courses.',
+    description: 'Explore 12 girls-only online Islamic courses for 2027: Darse Nizami (Level 1 to Level 5 Sanad), Muballigha, Qirat, Tajweed, Madani Qaida & Urdu.',
     h1: '12 Official Online Islamic Courses for Girls & Women',
     eyebrow: '2027 Academic Catalog • Ahlus Sunnah wal Jama\'ah',
     heroSubtitle: 'Girls-only online courses under Maslak Aala Hazrat & Hanafi Fiqh — ₹100–₹500/month and 100% Free Short Courses.',
@@ -128,7 +128,14 @@ function buildAllCoursePages(rootDir, data) {
           <a href="/about/">About Madrasa</a>
         </div>
       </section>`,
-    faqs: coursesFaqs
+    faqs: coursesFaqs,
+    schemaExtras: [{
+      '@type': 'Course',
+      '@id': `${site.baseUrl}/courses/#catalog`,
+      name: '12 Online Islamic Courses for Girls & Women',
+      description: 'Structured girls-only Islamic courses including Darse Nizami (5 levels), Muballigha, Qirat, Tajweed, Nazara, Madani Qaida, Arabic Grammar, Urdu, and Free Short Courses.',
+      provider: { '@id': `${site.baseUrl}/#organization` }
+    }]
   });
 
   // 2. /courses/aalimah-darse-nizami-online/ (Indexable — strict Level 1 of 5..Level 5 of 5 (Sanad) + original keyTopics)
@@ -162,8 +169,8 @@ function buildAllCoursePages(rootDir, data) {
     lastUpdated: aalimahMeta.lastUpdatedLabel,
     lastUpdatedIso: aalimahMeta.lastUpdated,
     preview,
-    title: 'Online Aalimah Course for Women | Darse Nizami | MSLB',
-    description: 'Enroll in the 5-Level Online Aalimah (Darse Nizami) course for girls & women under Maslak Aala Hazrat: Level 1 of 5 (Rabiya) to Level 5 of 5 (Khamsa Sanad). ₹500/month.',
+    title: 'Online Aalimah Course (Dars-e-Nizami) | Girls | MSLB',
+    description: 'Enroll in the 5-level Online Aalimah Darse Nizami course for girls under Maslak Aala Hazrat: Level 1 (Rabiya) to Level 5 (Khamsa Sanad), ₹500/mo.',
     h1: 'Online Aalimah Course (Dars-e-Nizami for Girls & Women)',
     eyebrow: '5-Level Aalimah Pathway • Maslak Aala Hazrat',
     heroSubtitle: 'Sequential study from Level 1 of 5 (Rabiya) through Level 5 of 5 (Khamsa — Sanad) for girls and women.',
@@ -199,7 +206,18 @@ function buildAllCoursePages(rootDir, data) {
           <a href="/courses/">All 12 Courses</a>
         </div>
       </section>`,
-    faqs: aalimahFaqs
+    faqs: aalimahFaqs,
+    schemaExtras: [{
+      '@type': 'Course',
+      '@id': `${site.baseUrl}/courses/aalimah-darse-nizami-online/#course`,
+      name: 'Online Aalimah Course (Dars-e-Nizami — Level 1 to Level 5 Sanad)',
+      description: 'Five-level online Aalimah curriculum for girls & women under Maslak Aala Hazrat & Hanafi Fiqh (Rabiya through Khamsa Sanad).',
+      provider: { '@id': `${site.baseUrl}/#organization` },
+      courseCode: 'ALM-L5',
+      educationalCredentialAwarded: 'Sanad-e-Aalimah (Level 5 of 5)',
+      offers: { '@type': 'Offer', price: '500', priceCurrency: 'INR', category: 'Paid' },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' }
+    }]
   });
 
   // 3. Individual 12 Course Pages — Original topics & descriptions ONLY from data/courses.json (restored from git 9be908c)
@@ -304,6 +322,18 @@ function buildAllCoursePages(rootDir, data) {
       }
     };
 
+    const customTitles = {
+      'qirat': 'Qirat & Tajweed Online Course for Girls | MSLB',
+      'mubaligha': 'Muballigha Course Online (Dawat wa Tableegh) | MSLB'
+    };
+    const customDescs = {
+      'qirat': 'Learn Qirat and Tajweed online for girls with Ustadha Afnaz Razviya. Master Makharij, Madd, Ghunnah, Ikhfa and Tarteel. ₹500/month, daily 8 AM IST.',
+      'mubaligha': 'Join the 1-year 3-month online Muballigha course with Ustadha Salika Sumra Fatma. Learn Bayan delivery, daily Fiqh, Akhlaq and Tarbiyat. ₹300/month.'
+    };
+    const pTitle = customTitles[c.id] || `${c.fullName} — Online Course | MSLB`.slice(0, 60);
+    const baseDesc = `${c.fullName}: Study under ${c.instructorName} (${c.schedule}) for girls & women at Madarsa Tus Salikat Lil Banat. Fee: ${c.monthlyFee === 0 ? 'Free' : `₹${c.monthlyFee}/mo`}.`;
+    const pDesc = customDescs[c.id] || (baseDesc.length >= 140 && baseDesc.length <= 160 ? baseDesc : baseDesc.slice(0, 157) + '...');
+
     pages.push({
       path: courseUrl,
       file: `courses/${slug}/index.html`,
@@ -311,8 +341,8 @@ function buildAllCoursePages(rootDir, data) {
       lastUpdated: pMeta.lastUpdatedLabel,
       lastUpdatedIso: pMeta.lastUpdated,
       preview,
-      title: `${c.fullName} — Online Course for Girls | MSLB`,
-      description: `${c.fullName}: ${c.description.en} Schedule: ${c.schedule}. Instructor: ${c.instructorName}.`,
+      title: pTitle,
+      description: pDesc,
       h1: c.fullName,
       eyebrow: `${c.categoryLabel} • ${c.program}`,
       heroSubtitle: `${c.duration} • ${c.schedule} • ${feeDisplay}`,

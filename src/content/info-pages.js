@@ -27,8 +27,8 @@ function buildInfoPages(data) {
     lastUpdated: aboutMeta.lastUpdatedLabel,
     lastUpdatedIso: aboutMeta.lastUpdated,
     preview,
-    title: 'About Madarsa Tus Salikat Lil Banat | Online Girls Madrasa',
-    description: 'About Madarsa Tus Salikat Lil Banat — an online, girls-only Islamic madrasa following Ahlus Sunnah wal Jama\'ah, Maslak Aala Hazrat & Hanafi Fiqh, based in Hubli.',
+    title: 'About Madarsa Tus Salikat Lil Banat | Girls Madrasa',
+    description: 'Learn about Madarsa Tus Salikat Lil Banat — girls-only online madrasa under Maslak Aala Hazrat & Hanafi Fiqh, 5+ years experience, 500+ students.',
     h1: 'About Madarsa Tus Salikat Lil Banat (مدرسة السالكات للبنات)',
     eyebrow: 'Institutional Identity • Online Girls Madrasa',
     heroSubtitle: site.tagline,
@@ -36,13 +36,29 @@ function buildInfoPages(data) {
     bodyHtml: `
       <section class="content-card">
         <h2>Who We Are</h2>
-        <p><strong>${escapeHtml(site.name)}</strong> (${escapeHtml(site.nameArabic)}) is an online Islamic educational institution exclusively for girls and women, operating from Hubli, Karnataka, India and open to students in India and abroad.</p>
-        <p>Our instruction follows <strong>${escapeHtml(site.affiliation)}</strong> across ${site.stats.coursesCount} courses taught by ${site.stats.facultyCount} listed female Ustadahs.</p>
+        <p><strong>${escapeHtml(site.name)}</strong> (${escapeHtml(site.nameArabic)}) is an online Islamic educational institution exclusively for girls and women, headquartered at Bannarbas Road, Hubli, Karnataka, India. With <strong>5+ years of continuous online experience</strong> and a community of <strong>500+ students</strong> across India and abroad, classes run strictly in a private girls-only digital environment.</p>
+        <p>Our curriculum adheres faithfully to <strong>${escapeHtml(site.affiliation)}</strong> across ${site.stats.coursesCount} courses taught by ${site.stats.facultyCount} female Ustadahs.</p>
         <div class="info-grid">
           <div class="info-box"><small>Doctrinal Identity</small><strong>${escapeHtml(site.affiliation)}</strong></div>
-          <div class="info-box"><small>Delivery Mode</small><strong>${escapeHtml(site.stats.mode)}</strong></div>
+          <div class="info-box"><small>Experience &amp; Community</small><strong>5+ Years Online • 500+ Students</strong></div>
           <div class="info-box"><small>Administration Office</small><strong>Bannarbas Road, Hubli, Karnataka, India</strong></div>
           <div class="info-box"><small>Fee Policy</small><strong>${escapeHtml(site.policies.fees.nominalRange)} (Short Courses: ${escapeHtml(site.policies.fees.shortCourses)})</strong></div>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>Board of Management &amp; Leadership</h2>
+        <div class="info-grid">
+          <div class="info-box">
+            <small>${escapeHtml(site.leadership.principal.role)}</small>
+            <strong>${escapeHtml(site.leadership.principal.name)}</strong>
+            <p style="font-size:0.88rem;margin:8px 0 0;">${escapeHtml(site.leadership.principal.bio)}</p>
+          </div>
+          <div class="info-box">
+            <small>${escapeHtml(site.leadership.director.role)}</small>
+            <strong>${escapeHtml(site.leadership.director.name)}</strong>
+            <p style="font-size:0.88rem;margin:8px 0 0;">${escapeHtml(site.leadership.director.bio)}</p>
+          </div>
         </div>
         <div class="related-links">
           <a href="/courses/">Explore All 12 Courses</a>
@@ -53,11 +69,9 @@ function buildInfoPages(data) {
       </section>
 
       <section class="content-card" data-preview-only>
-        <h2>Pending Institutional Verification (TODO-CONFIRM)</h2>
+        <h2>Pending Administrative Verification (TODO-CONFIRM)</h2>
         <ul>
-          <li><strong>Founding Year &amp; Operational History:</strong> TODO-CONFIRM (founding date and verified student statistics pending owner confirmation).</li>
-          <li><strong>Trust / Legal Registration:</strong> ${escapeHtml(site.registrationNo)} — trust deed &amp; registration ID pending owner submission.</li>
-          <li><strong>Board of Management &amp; Leadership Names:</strong> TODO-CONFIRM (verified Principal &amp; Academic Director names pending).</li>
+          <li><strong>Trust Registration ID:</strong> ${escapeHtml(site.registrationNo)} — official registration certificate awaiting publication.</li>
           <li><strong>Written Safeguarding &amp; Recording Policy:</strong> TODO-CONFIRM.</li>
         </ul>
       </section>`,
@@ -199,8 +213,8 @@ function buildInfoPages(data) {
     lastUpdated: admMeta.lastUpdatedLabel,
     lastUpdatedIso: admMeta.lastUpdated,
     preview,
-    title: '2027 Online Admissions | Girls Madrasa | MSLB',
-    description: 'Admissions Open 2027 at Madarsa Tus Salikat Lil Banat. Submit an inquiry for Darse Nizami (Level 1 to Level 5 Sanad), Muballigha, Qirat, Madani Qaida or Free Short Courses.',
+    title: 'Admissions 2027 | Girls Online Madrasa | MSLB',
+    description: 'Admissions Open 2027 at Madarsa Tus Salikat Lil Banat. Apply online for Darse Nizami, Muballigha, Qirat, Madani Qaida or Free Short Courses via form.',
     h1: 'Admissions Open 2027 — Girls-Only Islamic Studies',
     eyebrow: 'Online Enrolment • 2027 Cycle',
     heroSubtitle: 'Simple online inquiry, trial classes before confirmation, and transparent fees.',
@@ -266,7 +280,7 @@ function buildInfoPages(data) {
     ]
   });
 
-  // 4. /fees-and-timings/ (index: true — original batch windows 7–9 AM, 2–4 PM, 6–8 PM IST)
+  // 4. /fees-and-timings/ (index: true — per-course IST timetable ONLY + tzSelect converter)
   const timingRows = courses.map(c => {
     const slug = COURSE_SLUG_MAP[c.id];
     const tSlug = TEACHER_SLUG_MAP[c.instructorId];
@@ -274,12 +288,10 @@ function buildInfoPages(data) {
     return `<tr>
       <td><a href="/courses/${slug}/" style="color:var(--emerald-deep);font-weight:700;">${escapeHtml(c.fullName)}</a></td>
       <td><a href="/ustadhas/${tSlug}/">${escapeHtml(c.instructorName)}</a></td>
-      <td>${escapeHtml(c.schedule)}</td>
+      <td class="tt-schedule" data-schedule="${escapeHtml(c.schedule)}" data-ist="${escapeHtml(c.timeIST)}">${escapeHtml(c.schedule)}</td>
       <td>${fee}</td>
     </tr>`;
   }).join('');
-
-  const batchList = site.batches.map(b => `<li><strong>${escapeHtml(b.title)} (${escapeHtml(b.timing)}):</strong> ${escapeHtml(b.description)}</li>`).join('\n');
 
   const feeMeta = metaFor('/fees-and-timings/');
   pages.push({
@@ -289,10 +301,10 @@ function buildInfoPages(data) {
     lastUpdated: feeMeta.lastUpdatedLabel,
     lastUpdatedIso: feeMeta.lastUpdated,
     preview,
-    title: 'Fees & Class Timings (IST) | Affordable Madrasa | MSLB',
-    description: 'Subsidized monthly course fees (₹100 to ₹500/month, Free Short Courses), general batch windows, and weekly IST timings across all 12 courses.',
-    h1: 'Fee Structure & Weekly Class Timings (2027)',
-    eyebrow: 'Official Schedule & Tuition Policy',
+    title: 'Course Fees & IST Class Timings (2027) | MSLB',
+    description: 'View transparent monthly fees (₹100 to ₹500/month, Short Courses 100% Free) and live weekly IST class timings for all 12 girls-only Islamic courses.',
+    h1: 'Fee Structure & Per-Course Class Timings (2027)',
+    eyebrow: 'Official Per-Course Timetable & Tuition',
     heroSubtitle: 'Non-profit pricing (₹100–₹500/month), ₹100 one-time admission fee on paid courses, and 100% Free Short Courses.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Fees & Timings', url: '/fees-and-timings/' }],
     bodyHtml: `
@@ -303,17 +315,20 @@ function buildInfoPages(data) {
       </section>
 
       <section class="content-card">
-        <h2>General Daily Batch Windows (IST)</h2>
-        <ul>${batchList}</ul>
-        <p><em>Batch availability varies by course and current enrolment. Confirm your preferred slot with our admissions team on WhatsApp.</em></p>
-        <p data-preview-only><em>[TODO-CONFIRM: Reconcile general batch window times (7–9 AM, 2–4 PM, 6–8 PM) vs per-course IST timetable below.]</em></p>
-      </section>
-
-      <section class="content-card">
-        <h2>Complete 2027 Course Schedule &amp; Fee Table</h2>
+        <h2>Complete 2027 Per-Course Timetable &amp; Fee Table</h2>
+        <div style="margin:12px 0 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label for="tzSelect" style="font-weight:600;color:var(--emerald-deep);">View Timings in Your Timezone:</label>
+          <select id="tzSelect" style="padding:8px 14px;border-radius:18px;border:1px solid var(--border-gold);background:var(--ivory);color:var(--emerald-deep);font-weight:600;">
+            <option value="0" selected>India (IST — UTC+5:30)</option>
+            <option value="-2.5">Saudi Arabia (AST — UTC+3:00)</option>
+            <option value="-1.5">UAE (GST — UTC+4:00)</option>
+            <option value="-5.5">United Kingdom (GMT — UTC+0:00)</option>
+            <option value="-10.5">USA East Coast (EST — UTC-5:00)</option>
+          </select>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Course</th><th>Assigned Ustadha</th><th>Weekly Timing (IST)</th><th>Fee</th></tr></thead>
+            <thead><tr><th>Course</th><th>Assigned Ustadha</th><th>Weekly Timing</th><th>Fee</th></tr></thead>
             <tbody>${timingRows}</tbody>
           </table>
         </div>
@@ -323,6 +338,38 @@ function buildInfoPages(data) {
           <a href="/faq/">Read FAQ</a>
         </div>
       </section>`,
+    extraScript: `<script>
+(function(){
+  var sel = document.getElementById('tzSelect');
+  if (!sel) return;
+  function parseIst(str){
+    var m = str.match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10) % 12;
+    if (m[3].toUpperCase() === 'PM') h += 12;
+    return h + parseInt(m[2], 10) / 60;
+  }
+  function fmtDec(dec){
+    var total = ((Math.round(dec * 60) % 1440) + 1440) % 1440;
+    var hh = Math.floor(total / 60);
+    var mm = total % 60;
+    return String(hh % 12 || 12).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ' ' + (hh >= 12 ? 'PM' : 'AM');
+  }
+  sel.addEventListener('change', function(){
+    var offset = parseFloat(this.value);
+    var label = offset === 0 ? 'IST' : this.options[this.selectedIndex].text.split('(')[1].split('—')[0].trim();
+    document.querySelectorAll('.tt-schedule').forEach(function(cell){
+      var orig = cell.getAttribute('data-schedule');
+      if (offset === 0) { cell.textContent = orig; return; }
+      var ist = cell.getAttribute('data-ist');
+      var dec = parseIst(ist);
+      if (dec === null) return;
+      var parts = orig.split('•');
+      cell.textContent = parts[0].trim() + ' • ' + fmtDec(dec + offset) + ' ' + label;
+    });
+  });
+})();
+</script>`,
     faqs: [
       { q: 'What are the monthly course fees?', a: 'Urdu is ₹100/mo; Madani Qaida is ₹200/mo; Nazara & Muballigha are ₹300/mo; Arabic Grammar is ₹400/mo; Rabiya (Level 1), Ula (Level 2), Aidadiya (Level 3), Salisa (Level 4), Khamsa (Level 5 — Sanad) & Qirat Course are ₹500/mo; Short Courses are ₹0 (100% Free).' },
       { q: 'Is the ₹100 admission fee one-time?', a: 'Yes — ₹100 one-time admission fee applies to paid courses only; Short Courses have ₹0 admission fee.' },
@@ -352,8 +399,8 @@ function buildInfoPages(data) {
     lastUpdated: faqMeta.lastUpdatedLabel,
     lastUpdatedIso: faqMeta.lastUpdated,
     preview,
-    title: 'Frequently Asked Questions (FAQ) | MSLB Online Madrasa',
-    description: 'Frequently asked questions about girls-only online classes, 12 courses, Level 1–5 Aalimah structure, fees (₹100-₹500), 2027 admissions, and contacts.',
+    title: 'Frequently Asked Questions (FAQ) | MSLB Madrasa',
+    description: 'Get clear answers on girls-only online classes, Maslak Aala Hazrat curriculum, Level 1 to Level 5 Aalimah structure, ₹100-₹500 fees & Android APK app.',
     h1: 'Frequently Asked Questions — Admissions & Courses',
     eyebrow: 'Help Center • Factual Summary',
     heroSubtitle: 'Answers from our course catalog and institutional configuration.',
@@ -380,8 +427,8 @@ function buildInfoPages(data) {
     lastUpdated: contactMeta.lastUpdatedLabel,
     lastUpdatedIso: contactMeta.lastUpdated,
     preview,
-    title: 'Contact Madarsa Tus Salikat Lil Banat | Hubli & WhatsApp',
-    description: `Contact MSLB admissions: WhatsApp +91 63669 19122, email ${officialEmail}, Bannarbas Road Hubli Karnataka, Mon–Sat 10 AM–7 PM IST.`,
+    title: 'Contact Us | Madarsa Tus Salikat Lil Banat Hubli',
+    description: `Contact Madarsa Tus Salikat Lil Banat Hubli office on WhatsApp +91 63669 19122 or ${officialEmail} (Mon–Sat, 10 AM–7 PM IST hours).`,
     h1: 'Contact Us — Hubli Administration & Official Channels',
     eyebrow: 'Mon–Sat, 10:00 AM – 7:00 PM IST',
     heroSubtitle: 'Official WhatsApp desk, email, Hubli address, and social channels.',

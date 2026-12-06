@@ -103,9 +103,19 @@ const server = http.createServer((req, res) => {
       .map(p => p.path);
     if (missingFromHome.length) throw new Error('Missing links from home body: ' + missingFromHome.join(', '));
 
-    const timingsText = await page.locator('#timings-fees .timings-grid').textContent();
-    if (!timingsText.includes('7:00 AM – 9:00 AM') || !timingsText.includes('2:00 PM – 4:00 PM') || !timingsText.includes('6:00 PM – 8:00 PM')) {
-      throw new Error('Batch windows on index.html did not match original 7-9 / 2-4 / 6-8 AM/PM!');
+    const batchCardCount = await page.locator('#timings-fees .timings-grid').count();
+    if (batchCardCount !== 0) {
+      throw new Error('General .timings-grid batch cards still exist on index.html!');
+    }
+    const homeIstBefore = await page.locator('#timings-fees .tt-schedule').first().textContent();
+    await page.locator('#tzSelect').selectOption('-5.5');
+    const homeUkAfter = await page.locator('#timings-fees .tt-schedule').first().textContent();
+    if (!homeIstBefore.includes('10:00 AM') || !homeUkAfter.includes('4:30 AM')) {
+      throw new Error(`Homepage tzSelect conversion failed: ${homeIstBefore} -> ${homeUkAfter}`);
+    }
+    const homeText = await page.locator('body').textContent();
+    if (!homeText.includes('Ustadha Fatimah Rashida') || !homeText.includes('Maulana Abdul Qadeer') || !homeText.includes('500+')) {
+      throw new Error('Restored leadership/stats missing on index.html!');
     }
 
     // Check AR/KN stay on-page toggle, UR/HI navigate to /ur/ and /hi/
@@ -136,7 +146,31 @@ const server = http.createServer((req, res) => {
     const zDue = await page.locator('#zakatDueAmount').textContent();
     console.log('Zakat test:', zBadge, 'Due:', zDue);
 
-    // 3. Audit ALL 63 pages in data/pages.json
+    await page.goto('http://127.0.0.1:4174/fees-and-timings/', { waitUntil: 'domcontentloaded' });
+    const ftBatchCount = await page.locator('.timings-grid').count();
+    if (ftBatchCount !== 0) throw new Error('General batch cards still exist on /fees-and-timings/');
+    const ftIstBefore = await page.locator('.tt-schedule').first().textContent();
+    await page.locator('#tzSelect').selectOption('-5.5');
+    const ftUkAfter = await page.locator('.tt-schedule').first().textContent();
+    if (!ftIstBefore.includes('10:00 AM') || !ftUkAfter.includes('4:30 AM')) {
+      throw new Error(`/fees-and-timings/ tzSelect conversion failed: ${ftIstBefore} -> ${ftUkAfter}`);
+    }
+
+    await page.goto('http://127.0.0.1:4174/about/', { waitUntil: 'domcontentloaded' });
+    const aboutText = await page.locator('body').textContent();
+    if (!aboutText.includes('Ustadha Fatimah Rashida') || !aboutText.includes('Maulana Abdul Qadeer') || !aboutText.includes('500+')) {
+      throw new Error('Restored leadership/stats missing on /about/!');
+    }
+
+    await page.goto('http://127.0.0.1:4174/trust.html', { waitUntil: 'domcontentloaded' });
+    const trustText = await page.locator('body').textContent();
+    if (!trustText.includes('Ustadha Fatimah Rashida') || !trustText.includes('Maulana Abdul Qadeer') || !trustText.includes('500+')) {
+      throw new Error('Restored leadership/stats missing on /trust.html!');
+    }
+
+    const indexableAudit = [];
+
+    // 3. Audit ALL 63 pages in data/pages.json + full Phase 4/5 verification on 18 indexable pages
     for (const p of pagesMeta.pages) {
       const res = await page.goto('http://127.0.0.1:4174' + p.path, { waitUntil: 'domcontentloaded' });
       if (res.status() !== 200) throw new Error(`Non-200 status ${res.status()} for ${p.path}`);
@@ -189,11 +223,18 @@ const server = http.createServer((req, res) => {
       });
       const ldTexts = await page.locator('script[type="application/ld+json"]').allTextContents();
       if (p.path !== '/verify.html' && !ldTexts.length) throw new Error(`Missing JSON-LD on ${p.path}`);
+      const schemaTypes = [];
       const visibleLower = visibleText.toLowerCase();
       for (const rawLd of ldTexts) {
+        if (/AggregateRating|"Review"|SoftwareApplication/.test(rawLd)) {
+          throw new Error(`Forbidden unverified schema (AggregateRating/Review/SoftwareApplication) found on ${p.path}`);
+        }
         const parsed = JSON.parse(rawLd);
         const nodes = parsed['@graph'] || [parsed];
         for (const node of nodes) {
+          if (node['@type']) schemaTypes.push(node['@type']);
+          if (node.author && node.author['@type'] && !schemaTypes.includes(node.author['@type'])) schemaTypes.push(node.author['@type']);
+          if (node.publisher && node.publisher['@type'] && !schemaTypes.includes(node.publisher['@type'])) schemaTypes.push(node.publisher['@type']);
           if (node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
             for (const q of node.mainEntity) {
               const snippet = q.name.replace(/\s+/g, ' ').toLowerCase().slice(0, 22);
@@ -204,9 +245,73 @@ const server = http.createServer((req, res) => {
           }
         }
       }
+
+      if (p.index) {
+        const seoRow = await page.evaluate(() => {
+          const title = document.title.trim();
+          const desc = (document.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim();
+          const h1 = document.querySelectorAll('h1').length;
+          const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+          const ogLocale = document.querySelector('meta[property="og:locale"]')?.getAttribute('content') || '';
+          const ogOk = ['og:title', 'og:description', 'og:url', 'og:image'].every(k =>
+            Boolean(document.querySelector(`meta[property="${k}"]`)?.getAttribute('content'))
+          );
+          const twOk = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'].every(k =>
+            Boolean(document.querySelector(`meta[name="${k}"]`)?.getAttribute('content'))
+          );
+          const hasKeywords = document.querySelectorAll('meta[name="keywords"]').length > 0;
+          const imgs = [...document.querySelectorAll('img')];
+          const badImgs = imgs.filter(img => {
+            const alt = img.getAttribute('alt');
+            const w = img.getAttribute('width');
+            const h = img.getAttribute('height');
+            return alt === null || !w || !h;
+          }).length;
+          return {
+            titleLen: title.length,
+            descLen: desc.length,
+            h1,
+            can,
+            ogLocale,
+            ogTwOk: ogOk && twOk,
+            hasKeywords,
+            badImgs
+          };
+        });
+        const uniqueTypes = [...new Set(schemaTypes)].join(', ');
+        const isGuide = /\.html$/.test(p.path);
+        const isCourse = p.path.startsWith('/courses/');
+        const errorsOnPage = [];
+        if (seoRow.titleLen > 60) errorsOnPage.push(`titleLen=${seoRow.titleLen}`);
+        if (seoRow.descLen < 140 || seoRow.descLen > 160) errorsOnPage.push(`descLen=${seoRow.descLen}`);
+        if (seoRow.h1 !== 1) errorsOnPage.push(`h1=${seoRow.h1}`);
+        if (seoRow.ogLocale !== 'en_IN') errorsOnPage.push(`og:locale=${seoRow.ogLocale}`);
+        if (!seoRow.ogTwOk) errorsOnPage.push('missing OG/Twitter tags');
+        if (seoRow.hasKeywords) errorsOnPage.push('has meta keywords');
+        if (seoRow.badImgs > 0) errorsOnPage.push(`badImgs=${seoRow.badImgs}`);
+        if (!uniqueTypes.includes('EducationalOrganization')) errorsOnPage.push('missing EducationalOrganization');
+        if (!uniqueTypes.includes('BreadcrumbList')) errorsOnPage.push('missing BreadcrumbList');
+        if ((p.path === '/' || isCourse) && !uniqueTypes.includes('Course')) errorsOnPage.push('missing Course');
+        if (isGuide && !uniqueTypes.includes('Article')) errorsOnPage.push('missing Article on guide');
+        if (errorsOnPage.length) {
+          throw new Error(`Phase 4/5 SEO failure on ${p.path}: ${errorsOnPage.join(', ')}`);
+        }
+        indexableAudit.push({
+          url: p.path,
+          titleLen: seoRow.titleLen,
+          descLen: seoRow.descLen,
+          h1: seoRow.h1,
+          ogLocale: seoRow.ogLocale,
+          keywords: seoRow.hasKeywords ? 'YES' : 'no',
+          badImgs: seoRow.badImgs,
+          schemas: uniqueTypes
+        });
+      }
     }
 
-    console.log(`✅ Verified all ${pagesMeta.pages.length} pages (18 indexable, 45 noindex including all 18 UR/HI), zero TODOs in public dist/, hreflang, canonicals, Level N of 5 & language toggle!`);
+    console.log('\n=== PHASE 4/5 INDEXABLE PAGES AUDIT (18 PAGES) ===');
+    console.table(indexableAudit);
+    console.log(`✅ Verified all ${pagesMeta.pages.length} pages (18 indexable, 45 noindex including all 18 UR/HI), zero TODOs in public dist/, hreflang, canonicals, Level N of 5, per-course IST timetable & language toggle!`);
     if (errors.length) throw new Error('Page JS errors: ' + errors.join('; '));
   } finally {
     await browser.close();

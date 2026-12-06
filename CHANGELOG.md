@@ -3,6 +3,20 @@ All notable changes to the Madarsa Tus Salikat Lil Banat website will be documen
 
 ---
 
+## [Phase 4/5 Finalization & Verification — Branch `seo-2027`] — Confirmed Facts, Schedule Consolidation, Full SEO/Schema Audit & CWV Optimization (2026-12-06)
+### Added
+- Created [OFFPAGE_CHECKLIST.md](OFFPAGE_CHECKLIST.md) (Google Search Console, Bing Webmaster Tools, YouTube/Instagram/Telegram/WhatsApp UTM templates, curated directory checklist, and approximate moon-sighting-dependent 2027 Islamic calendar).
+- Created [FINAL_REPORT.md](FINAL_REPORT.md) with complete Phases 0–5 summary, owner TODO register, 45 `noindex` unlock criteria, `"flip to index"` runbook, compressed Lighthouse before/after table, and 18-page SEO verification matrix.
+- Extracted on-demand [assets/home-translations.js](assets/home-translations.js) (loaded only when AR/KN toggle is triggered) and deferred non-critical homepage feature scripts to [assets/home-deferred.js](assets/home-deferred.js) (`defer`).
+
+### Changed
+- **Confirmed Leadership & Institutional Stats Restored:** Restored verified leadership names (`Ustadha Fatimah Rashida` — Principal, `Maulana Abdul Qadeer` — Director of Studies) and confirmed metrics (`5+ years`, `500+ students`) across [data/site.json](data/site.json), `/about/`, [trust.html](trust.html), and [index.html](index.html).
+- **Per-Course IST Timetable Only:** Removed the 3 general batch cards (`7–9 AM`, `2–4 PM`, `6–8 PM IST`) across [data/site.json](data/site.json), [index.html](index.html), `/fees-and-timings/`, `/ur/fees-and-timings/`, and `/hi/fees-and-timings/`, keeping per-course IST timetable rows only with `#tzSelect` converting `.tt-schedule` slots dynamically.
+- **Full 18-Page Head, OG/Twitter & JSON-LD Normalization:** Updated [index.html](index.html), [src/templates/layout.js](src/templates/layout.js), [src/content/course-guides.js](src/content/course-guides.js), [src/content/info-pages.js](src/content/info-pages.js), and all 8 standalone guides so every indexable page satisfies: `<title>` ≤ 60 chars, `<meta name="description">` 140–160 chars, single `<h1>`, `og:locale="en_IN"`, zero `<meta name="keywords">`, valid `EducationalOrganization`/`BreadcrumbList`/`Article`/`Course`/`FAQPage` (visible only), and zero unverified `AggregateRating`/`Review`/`SoftwareApplication`. Also fixed the `#course-rabiya` JSON-LD replacement bug in [src/build.js](src/build.js).
+- **Core Web Vitals (Mobile Compressed `dist/`):** Deferred GA4 (`gtag.js`), Service Worker registration, and below-the-fold Feature #3/#5 scripts; made Google Fonts stylesheet non-blocking; removed sticky header `backdrop-filter`, `#faq` `load` reflow (`openItem.scrollHeight`), and non-blocking `#loader` overlay — raising compressed mobile Lighthouse Performance from `69 → 87` (`/`), `73 → 88` (`/courses/`), and `92 → 95` (`/hajj-umrah-guide.html`).
+
+---
+
 ## [Phase 3 & Cleanup Fixes — Branch `seo-2027`] — Public `TODO`-Free Build, Restored Original Course Copy, `Level 1–5` Standardization & Urdu/Hindi Portal (2026-12-06)
 ### Added
 - **18 Localized Phase 3 Pages** ([src/content/localized-pages.js](src/content/localized-pages.js), `index: false` / `noindex` + excluded from `sitemap.xml` pending native-speaker/Ustadha review):

@@ -115,19 +115,27 @@ function updateIndexCoursesAndTimings(idxHtml, data) {
     `<link rel="alternate" hreflang="x-default" href="https://mslb.nooreharam.com/">\n<link rel="alternate" hreflang="en" href="https://mslb.nooreharam.com/">\n<link rel="alternate" hreflang="ur" href="https://mslb.nooreharam.com/ur/">\n<link rel="alternate" hreflang="hi" href="https://mslb.nooreharam.com/hi/">`
   );
 
-  // 2. Enforce "Level N of 5" and restored original descriptions on Course JSON-LD
-  const courseLdReplacements = [
-    ['"id": "rabiya"', 'Rabiya — Level 1 of 5', 'Level 1 of 5'],
-    ['"id": "ula"', 'Ula — Level 2 of 5', 'Level 2 of 5'],
-    ['"id": "aidadiya"', 'Aidadiya — Level 3 of 5', 'Level 3 of 5'],
-    ['"id": "salisa"', 'Salisa — Level 4 of 5', 'Level 4 of 5'],
-    ['"id": "khamsa"', 'Khamsa — Level 5 of 5 (Sanad)', 'Level 5 of 5 (Sanad)']
-  ];
-  courses.forEach(c => {
-    const code = `MSLB-${c.id.toUpperCase()}`;
-    const re = new RegExp(`("@type":\\s*"Course",[\\s\\S]*?"name":\\s*")([^"]*)(",[\\s\\S]*?"description":\\s*")([^"]*)(",[\\s\\S]*?"courseCode":\\s*"${code}",[\\s\\S]*?"educationalCredentialAwarded":\\s*")([^"]*)(")`);
-    out = out.replace(re, `$1${c.fullName}$3${c.description.en}$5${c.badge}$7`);
-  });
+  // 2. Enforce "Level N of 5" and restored original descriptions on Course JSON-LD safely via JSON parse
+  const jsonLdMatch = out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (jsonLdMatch) {
+    try {
+      const ld = JSON.parse(jsonLdMatch[1]);
+      if (Array.isArray(ld['@graph'])) {
+        const byCode = new Map(courses.map(c => [`MSLB-${c.id === 'short' ? 'SHORT-COURSES' : c.id.toUpperCase()}`, c]));
+        for (const node of ld['@graph']) {
+          if (node['@type'] === 'Course' && node.courseCode && byCode.has(node.courseCode)) {
+            const c = byCode.get(node.courseCode);
+            node.name = c.fullName;
+            node.description = c.description.en;
+            node.educationalCredentialAwarded = c.badge;
+          }
+        }
+        out = out.replace(jsonLdMatch[0], `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`);
+      }
+    } catch {
+      // ignore if JSON parse fails
+    }
+  }
 
   // 3. Rebuild #coursesGrid cleanly from data/courses.json (original topics/descriptions + Level N of 5)
   const rebuiltCards = courses.map((c, idx) => {
@@ -172,32 +180,71 @@ ${topicsHtml}
     `<div class="courses-grid" id="coursesGrid">\n${rebuiltCards}\n\n    </div>\n  </div>\n</section>\n\n<!-- ============================================================\n     BATCH TIMINGS`
   );
 
-  // 4. Revert batch timing cards in #timings-fees & JS tzSelect origTimings cleanly to 7–9 AM, 2–4 PM, 6–8 PM IST
+  // 4. Keep per-course IST timetable ONLY (remove general batch cards) & make tzSelect convert timetable cells
+  out = out.replace(/\s*<div class="timings-grid reveal">[\s\S]*?<\/div>\s*<p class="timings-note">[\s\S]*?<\/p>/g, '');
+
+  const timetableRowsHtml = courses.map((c, idx) => {
+    const bg = idx % 2 === 1 ? 'background:rgba(201,162,75,0.04);' : '';
+    const m = c.schedule.match(/^(.*?)\s*—\s*(.+?)\s*IST$/i);
+    const days = m ? m[1] : c.schedule;
+    const istTime = m ? `${m[2]} IST` : c.schedule;
+    const feeStr = c.monthlyFee === 0 ? '100% FREE' : `₹${c.monthlyFee}/mo`;
+    return `            <tr style="border-bottom:1px solid var(--border-gold-soft);${bg}">
+              <td style="padding:12px 14px;font-weight:600;color:var(--emerald-deep);">${escapeHtml(c.fullName)} <br><small style="font-weight:400;color:var(--charcoal-soft);">${escapeHtml(c.duration)}</small></td>
+              <td style="padding:12px 14px;">${escapeHtml(c.instructorName)}</td>
+              <td style="padding:12px 14px;">${escapeHtml(days)}</td>
+              <td class="tt-schedule" data-ist="${escapeHtml(istTime)}" style="padding:12px 14px;font-weight:600;color:var(--emerald);">${escapeHtml(istTime)}</td>
+              <td style="padding:12px 14px;font-weight:600;">${feeStr}</td>
+              <td style="padding:12px 14px;">
+                <a href="${site.contact.whatsappUrl}?text=${encodeURIComponent(c.whatsappText)}" target="_blank" rel="noopener" class="btn btn--secondary" style="font-size:0.75rem;padding:5px 12px;border-radius:12px;white-space:nowrap;">
+                  Demo Class
+                </a>
+              </td>
+            </tr>`;
+  }).join('\n');
+
   out = out.replace(
-    /<div class="timings-grid reveal">[\s\S]*?<\/div>\s*<p class="timings-note">/,
-    `<div class="timings-grid reveal">
-      <div class="timing-card">
-        <span class="timing-label" data-i18n="morning_batch">Morning Batch</span>
-        <span class="timing-value">7:00 AM – 9:00 AM <small>IST</small></span>
-        <p>Suited to students before school or household duties begin.</p>
-      </div>
-      <div class="timing-card">
-        <span class="timing-label" data-i18n="afternoon_batch">Afternoon Batch</span>
-        <span class="timing-value">2:00 PM – 4:00 PM <small>IST</small></span>
-        <p>A quieter midday slot, popular with homemakers and younger students.</p>
-      </div>
-      <div class="timing-card">
-        <span class="timing-label" data-i18n="evening_batch">Evening Batch</span>
-        <span class="timing-value">6:00 PM – 8:00 PM <small>IST</small></span>
-        <p>Our most popular slot for working students and international time zones.</p>
-      </div>
-    </div>
-    <p class="timings-note">`
+    /(<!-- Authoritative Class Timings Table -->[\s\S]*?<tbody>)[\s\S]*?(<\/tbody>)/,
+    `$1\n${timetableRowsHtml}\n          $2`
   );
 
   out = out.replace(
-    /var origTimings = \[[\s\S]*?\];/,
-    `var origTimings = [\n    { label: '7:00 AM – 9:00 AM', start: 7, end: 9 },\n    { label: '2:00 PM – 4:00 PM', start: 14, end: 16 },\n    { label: '6:00 PM – 8:00 PM', start: 18, end: 20 }\n  ];`
+    /var tzSelect = document\.getElementById\('tzSelect'\);[\s\S]*?var currData = \{/,
+    `var tzSelect = document.getElementById('tzSelect');
+if (tzSelect) {
+  function fmtTzSlot(hour, min, offsetHours) {
+    var total = ((hour * 60 + min + Math.round(offsetHours * 60)) % 1440 + 1440) % 1440;
+    var hh = Math.floor(total / 60);
+    var mm = total % 60;
+    var ampm = hh >= 12 ? 'PM' : 'AM';
+    var h12 = hh % 12 || 12;
+    return h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ampm;
+  }
+  tzSelect.addEventListener('change', function() {
+    var offset = parseFloat(this.value);
+    document.querySelectorAll('.tt-schedule').forEach(function(cell) {
+      var orig = cell.getAttribute('data-ist') || cell.textContent;
+      cell.setAttribute('data-ist', orig);
+      if (offset === 0) {
+        cell.textContent = orig;
+        return;
+      }
+      var m = orig.match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
+      if (!m) {
+        cell.textContent = orig + ' (Local offset pending)';
+        return;
+      }
+      var h = parseInt(m[1], 10);
+      var min = parseInt(m[2], 10);
+      var mer = m[3].toUpperCase();
+      if (mer === 'PM' && h !== 12) h += 12;
+      if (mer === 'AM' && h === 12) h = 0;
+      cell.textContent = orig.replace(m[0], fmtTzSlot(h, min, offset)).replace(/IST/i, 'Local Time');
+    });
+  });
+}
+
+var currData = {`
   );
 
   // 5. Update schedule table Level N of 5 labels in #timings-fees

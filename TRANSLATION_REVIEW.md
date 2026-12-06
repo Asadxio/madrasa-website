@@ -18,7 +18,7 @@
 | 4 | `/ur/courses/qirat-tajweed-online-for-girls/` | `ur/courses/qirat-tajweed-online-for-girls/index.html` | `noindex` | Yes | Tajweed/Madd/Ghunnah/Ikhfa terminology, instructor & schedule strings, 2 FAQs |
 | 5 | `/ur/courses/muballigha-course/` | `ur/courses/muballigha-course/index.html` | `noindex` | Yes | Dawah/Bayan/domestic fiqh bullet list, Sanad-e-Muballigha string, 2 FAQs |
 | 6 | `/ur/admissions/` | `ur/admissions/index.html` | `noindex` | No | 3-step admission process, WhatsApp CTA, trial class FAQ |
-| 7 | `/ur/fees-and-timings/` | `ur/fees-and-timings/index.html` | `noindex` | No | 3 general batch windows (`7–9 AM`, `2–4 PM`, `6–8 PM IST`), 12-course schedule table, 2 fee/waiver FAQs |
+| 7 | `/ur/fees-and-timings/` | `ur/fees-and-timings/index.html` | `noindex` | No | Per-course IST timetable only (`12` courses, general batch cards removed), fee policy & waiver FAQs |
 | 8 | `/ur/faq/` | `ur/faq/index.html` | `noindex` | Yes | 5 FAQs covering girls-only scope, Level 1–5 Aalimah order, Maslak/Fiqh, merged Deeniyat, demo quiz Sanad notice |
 | 9 | `/ur/contact/` | `ur/contact/index.html` | `noindex` | No | Hubli address in Urdu, Mon–Sat 10 AM–7 PM IST hours, WhatsApp & email card |
 
@@ -31,7 +31,7 @@
 | 13 | `/hi/courses/qirat-tajweed-online-for-girls/` | `hi/courses/qirat-tajweed-online-for-girls/index.html` | `noindex` | Yes | Makharij/Madd/Ghunnah/Ikhfa Devanagari nukta consistency, 2 FAQs |
 | 14 | `/hi/courses/muballigha-course/` | `hi/courses/muballigha-course/index.html` | `noindex` | Yes | Dawah/Bayan/family guidance terms, schedule & duration, 2 FAQs |
 | 15 | `/hi/admissions/` | `hi/admissions/index.html` | `noindex` | No | 3-step admission prose, office hours, trial class FAQ |
-| 16 | `/hi/fees-and-timings/` | `hi/fees-and-timings/index.html` | `noindex` | No | 3 general batch windows (`7–9 AM`, `2–4 PM`, `6–8 PM IST`), 12-course schedule table, 2 fee/scholarship FAQs |
+| 16 | `/hi/fees-and-timings/` | `hi/fees-and-timings/index.html` | `noindex` | No | Per-course IST timetable only (`12` courses, general batch cards removed), fee/scholarship FAQs |
 | 17 | `/hi/faq/` | `hi/faq/index.html` | `noindex` | Yes | 5 FAQs covering girls-only scope, `Level 1–5 (Sanad)` progression, Maslak/Fiqh, merged Deeniyat, demo certificate notice |
 | 18 | `/hi/contact/` | `hi/contact/index.html` | `noindex` | No | Hubli address in Hindi, office hours, official email & WhatsApp card |
 

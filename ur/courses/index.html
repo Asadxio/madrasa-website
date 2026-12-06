@@ -4,15 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3F754EQZGL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3F754EQZGL');
-</script>
-
 <title>بچیوں اور خواتین کے آن لائن دینی کورسز (12 پروگرام) | مدرسۃ السالکات</title>
 <meta name="description" content="مدرسۃ السالکات للبنات کے تمام 12 آن لائن کورسز: درسِ نظامی (درجہ 1 تا 5 سند)، مبلغہ کورس، قرأت و تجوید، ناظرہ، مدنی قاعدہ، عربی گرامر، اردو اور مفت مختصر کورسز۔">
 <meta name="author" content="Madarsa Tus Salikat Lil Banat">
@@ -33,12 +24,14 @@
 <meta property="og:image" content="https://mslb.nooreharam.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Madarsa Tus Salikat Lil Banat">
 <meta property="og:locale" content="ur_PK">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="بچیوں اور خواتین کے آن لائن دینی کورسز (12 پروگرام) | مدرسۃ السالکات">
 <meta name="twitter:description" content="مدرسۃ السالکات للبنات کے تمام 12 آن لائن کورسز: درسِ نظامی (درجہ 1 تا 5 سند)، مبلغہ کورس، قرأت و تجوید، ناظرہ، مدنی قاعدہ، عربی گرامر، اردو اور مفت مختصر کورسز۔">
 <meta name="twitter:image" content="https://mslb.nooreharam.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Madarsa Tus Salikat Lil Banat">
 
 <meta name="theme-color" content="#0B3D2E">
 <link rel="manifest" href="/manifest.json">
@@ -46,7 +39,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
 <script type="application/ld+json">
 {
@@ -116,6 +111,31 @@
     }
   ]
 }
+</script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var loaded = false;
+  function loadGA(){
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3F754EQZGL';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-3F754EQZGL');
+  }
+  window.addEventListener('load', function(){
+    if ('requestIdleCallback' in window) requestIdleCallback(loadGA, { timeout: 2500 });
+    else setTimeout(loadGA, 1800);
+  }, { once: true });
+  ['pointerdown', 'keydown', 'scroll'].forEach(function(evt){
+    window.addEventListener(evt, loadGA, { once: true, passive: true });
+  });
+})();
 </script>
 
 <style>

@@ -34,6 +34,18 @@
       "whatsappChannel": "https://whatsapp.com/channel/0029VaNlc0LHltY8ps8ORa2r"
     }
   },
+  "leadership": {
+    "principal": {
+      "name": "Ustadha Fatimah Rashida",
+      "role": "Principal",
+      "bio": "Leading the madrasa's academic vision and daily operations, Ustadha Fatimah Rashida oversees curriculum integrity, Ustadah training, and the overall student experience across every course offered."
+    },
+    "director": {
+      "name": "Maulana Abdul Qadeer",
+      "role": "Director of Studies",
+      "bio": "Responsible for the academic structure of Darse Nizami and advanced studies, Maulana Abdul Qadeer ensures every syllabus aligns with classical scholarship and the Maslak of Aala Hazrat."
+    }
+  },
   "policies": {
     "fees": {
       "nominalRange": "₹100 to ₹500 / month",
@@ -60,33 +72,13 @@
       "status": "Android APK (Direct Install via GitHub Releases)"
     }
   },
-  "batches": [
-    {
-      "id": "morning",
-      "title": "Morning Batch",
-      "timing": "7:00 AM – 9:00 AM IST",
-      "target": "Students before school or household duties",
-      "description": "Suited to students before school or household duties begin."
-    },
-    {
-      "id": "afternoon",
-      "title": "Afternoon Batch",
-      "timing": "2:00 PM – 4:00 PM IST",
-      "target": "Homemakers and younger students",
-      "description": "A quieter midday slot, popular with homemakers and younger students."
-    },
-    {
-      "id": "evening",
-      "title": "Evening Batch",
-      "timing": "6:00 PM – 8:00 PM IST",
-      "target": "Working students and international time zones",
-      "description": "Our most popular slot for working students and international time zones."
-    }
-  ],
+  "schedulePolicy": "Per-course weekly IST timetable across morning, midday, and afternoon sessions (see individual course schedules in courses.json).",
   "stats": {
     "coursesCount": 12,
     "facultyCount": 4,
+    "experienceYears": "5+ Years",
+    "studentsCount": "500+ Students",
     "mode": "100% Online Female Environment",
-    "communityReach": "Active Pan-India & Global Enrolment"
+    "communityReach": "500+ students across India and the diaspora"
   }
 }

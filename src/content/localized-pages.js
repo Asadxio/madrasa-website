@@ -305,15 +305,8 @@ function buildLocalizedPages(data) {
     breadcrumbs: [{ name: 'ہوم', url: '/ur/' }, { name: 'فیس اور اوقات', url: '/ur/fees-and-timings/' }],
     bodyHtml: `
       <section class="content-card">
-        <h2>عمومی بیچ اوقات (IST)</h2>
-        <ul>
-          <li><strong>مارننگ بیچ (7:00 AM – 9:00 AM IST):</strong> اسکول یا گھریلو مصروفیات سے پہلے طالبات کے لیے موزوں۔</li>
-          <li><strong>آفٹرنون بیچ (2:00 PM – 4:00 PM IST):</strong> گھریلو خواتین اور کم عمر طالبات کے لیے پُرسکون دوپہر کا وقت۔</li>
-          <li><strong>ایوننگ بیچ (6:00 PM – 8:00 PM IST):</strong> کام کرنے والی خواتین اور بیرونِ ملک وقت کے لیے مقبول وقت۔</li>
-        </ul>
-      </section>
-      <section class="content-card">
-        <h2>تمام کورسز کی فیس اور اوقات</h2>
+        <h2>تمام کورسز کی فیس اور اوقات (IST)</h2>
+        <p>تمام 12 سرکاری کورسز اپنے مقررہ ہفتہ وار اوقات (IST) کے مطابق آن لائن پڑھائے جاتے ہیں۔</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>کورس</th><th>استادہ</th><th>شیڈول (IST)</th><th>فیس</th></tr></thead>
@@ -676,15 +669,8 @@ function buildLocalizedPages(data) {
     breadcrumbs: [{ name: 'होम', url: '/hi/' }, { name: 'फ़ीस और समय', url: '/hi/fees-and-timings/' }],
     bodyHtml: `
       <section class="content-card">
-        <h2>सामान्य दैनिक बैच समय (IST)</h2>
-        <ul>
-          <li><strong>मॉर्निंग बैच (7:00 AM – 9:00 AM IST):</strong> स्कूल या घरेलू कामों से पहले पढ़ने वाली छात्राओं के लिए।</li>
-          <li><strong>आफ़्टरनून बैच (2:00 PM – 4:00 PM IST):</strong> गृहिणियों और कम उम्र की छात्राओं के लिए शांत दोपहर स्लॉट।</li>
-          <li><strong>ईवनिंग बैच (6:00 PM – 8:00 PM IST):</strong> कामकाजी छात्राओं और अंतरराष्ट्रीय समय क्षेत्रों के लिए लोकप्रिय स्लॉट।</li>
-        </ul>
-      </section>
-      <section class="content-card">
-        <h2>सभी कोर्स की फ़ीस और समय तालिका</h2>
+        <h2>सभी कोर्स की फ़ीस और समय तालिका (IST)</h2>
+        <p>सभी 12 आधिकारिक कोर्स नीचे दिए गए अपने निर्धारित साप्ताहिक समय (IST) के अनुसार लाइव ऑनलाइन पढ़ाए जाते हैं।</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>कोर्स</th><th>उस्तादा</th><th>साप्ताहिक समय (IST)</th><th>फ़ीस</th></tr></thead>

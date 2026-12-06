@@ -301,12 +301,14 @@
     setTimeout(showBanner, 4500);
   }
 
-  // Register service worker if available
+  // Register service worker after idle so initial load TBT stays low
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
-        console.warn('SW registration failed:', err);
-      });
+      setTimeout(() => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+          console.warn('SW registration failed:', err);
+        });
+      }, 4500);
     });
   }
 })();

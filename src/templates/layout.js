@@ -361,15 +361,6 @@ function renderPage({
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3F754EQZGL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3F754EQZGL');
-</script>
-
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="author" content="${escapeHtml(site.name)}">
@@ -387,12 +378,14 @@ ${hreflangTags}
 <meta property="og:image" content="${baseUrl}/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escapeHtml(site.name)}">
 <meta property="og:locale" content="${copy.ogLocale}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${baseUrl}/assets/og-cover.png">
+<meta name="twitter:image:alt" content="${escapeHtml(site.name)}">
 
 <meta name="theme-color" content="#0B3D2E">
 <link rel="manifest" href="/manifest.json">
@@ -400,10 +393,37 @@ ${hreflangTags}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${copy.fontUrl}" rel="stylesheet">
+<link rel="preload" as="style" href="${copy.fontUrl}">
+<link href="${copy.fontUrl}" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="${copy.fontUrl}" rel="stylesheet"></noscript>
 
 <script type="application/ld+json">
 ${ldJson}
+</script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var loaded = false;
+  function loadGA(){
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3F754EQZGL';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-3F754EQZGL');
+  }
+  window.addEventListener('load', function(){
+    if ('requestIdleCallback' in window) requestIdleCallback(loadGA, { timeout: 2500 });
+    else setTimeout(loadGA, 1800);
+  }, { once: true });
+  ['pointerdown', 'keydown', 'scroll'].forEach(function(evt){
+    window.addEventListener(evt, loadGA, { once: true, passive: true });
+  });
+})();
 </script>
 
 <style>
