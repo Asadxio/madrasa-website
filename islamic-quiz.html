@@ -546,7 +546,7 @@ footer a:hover{text-decoration:underline;}
       <!-- Admission Referral Banner -->
       <div style="margin-top:40px;background:var(--ivory);padding:24px;border-radius:12px;border:1px solid var(--border-gold);">
         <h4 style="font-size:1.15rem;color:var(--emerald-deep);margin-bottom:6px;">Want to Deepen Your Quranic &amp; Islamic Studies?</h4>
-        <p style="font-size:0.88rem;color:var(--charcoal-soft);margin-bottom:14px;">Enroll in our live online Darse Nizami (Aalimah Course) and Kids Deeniyat classes conducted exclusively by certified female scholars.</p>
+        <p style="font-size:0.88rem;color:var(--charcoal-soft);margin-bottom:14px;">Enroll in our live online Darse Nizami (Aalimah Course) and Foundational Deeniyat &amp; Madani Qaida classes conducted exclusively by certified female scholars.</p>
         <a href="/#admissions" class="btn-gold" style="padding:10px 24px;font-size:0.9rem;">
           Apply for Online Admission
         </a>
@@ -557,7 +557,7 @@ footer a:hover{text-decoration:underline;}
 </main>
 
 <footer>
-  <p>&copy; 2026 Madarsa Tus Salikat Lil Banat. All Rights Reserved.</p>
+  <p>&copy; <span class="js-year">2027</span> Madarsa Tus Salikat Lil Banat. All Rights Reserved.</p>
   <p style="margin-top:8px;">Online Islamic Girls Academy • Maslak Aala Hazrat • Karnataka, India &amp; Worldwide</p>
   <p style="margin-top:10px;">
     <a href="/">Return to Home Portal</a> • 
@@ -902,5 +902,6 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script src="/assets/pwa-install.js" defer></script>
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=String(Math.max(2027,new Date().getFullYear()));});</script>
 </body>
 </html>

@@ -21,10 +21,16 @@
   let deferredPrompt = null;
   const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
 
-  // Inject CSS Styles
-  const style = document.createElement('style');
-  style.id = 'pwa-install-styles';
-  style.textContent = `
+  let bannerBuilt = false;
+  let banner = null;
+  let iosModal = null;
+
+  function ensureBannerDOM() {
+    if (bannerBuilt) return;
+    bannerBuilt = true;
+    const style = document.createElement('style');
+    style.id = 'pwa-install-styles';
+    style.textContent = `
     .mslb-pwa-banner {
       position: fixed;
       bottom: 20px;
@@ -178,53 +184,96 @@
       width: 100%;
     }
   `;
-  document.head.appendChild(style);
+    document.head.appendChild(style);
 
-  // Build Banner DOM
-  const banner = document.createElement('div');
-  banner.className = 'mslb-pwa-banner';
-  banner.id = 'mslbPwaBanner';
-  banner.setAttribute('role', 'dialog');
-  banner.setAttribute('aria-label', 'Install Madarsa App');
-  banner.innerHTML = `
-    <div class="mslb-pwa-icon" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="48" fill="#0B3D2E"/>
-        <text x="50" y="66" font-size="52" text-anchor="middle" fill="#C9A24B" font-family="'Amiri', serif">س</text>
-      </svg>
-    </div>
-    <div class="mslb-pwa-content">
-      <div class="mslb-pwa-title">Install Madarsa App</div>
-      <div class="mslb-pwa-desc">Instant access to Duas, Namaz Guides, Zakat Calculator &amp; Courses offline.</div>
-    </div>
-    <div class="mslb-pwa-actions">
-      <button type="button" class="mslb-pwa-install-btn" id="mslbPwaInstallBtn">
-        📲 Install
-      </button>
-      <button type="button" class="mslb-pwa-close-btn" id="mslbPwaCloseBtn" aria-label="Close install prompt">✕</button>
-    </div>
-  `;
+    // Build Banner DOM
+    banner = document.createElement('div');
+    banner.className = 'mslb-pwa-banner';
+    banner.id = 'mslbPwaBanner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Install Madarsa App');
+    banner.innerHTML = `
+      <div class="mslb-pwa-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="48" fill="#0B3D2E"/>
+          <text x="50" y="66" font-size="52" text-anchor="middle" fill="#C9A24B" font-family="'Amiri', serif">س</text>
+        </svg>
+      </div>
+      <div class="mslb-pwa-content">
+        <div class="mslb-pwa-title">Install Madarsa App</div>
+        <div class="mslb-pwa-desc">Instant access to Duas, Namaz Guides, Zakat Calculator &amp; Courses offline.</div>
+      </div>
+      <div class="mslb-pwa-actions">
+        <button type="button" class="mslb-pwa-install-btn" id="mslbPwaInstallBtn">
+          📲 Install
+        </button>
+        <button type="button" class="mslb-pwa-close-btn" id="mslbPwaCloseBtn" aria-label="Close install prompt">✕</button>
+      </div>
+    `;
 
-  // Build iOS Sheet DOM
-  const iosModal = document.createElement('div');
-  iosModal.className = 'mslb-ios-modal';
-  iosModal.id = 'mslbIosModal';
-  iosModal.innerHTML = `
-    <div class="mslb-ios-sheet" role="document">
-      <h4>Add to iPhone / iPad Home Screen</h4>
-      <ol>
-        <li>Tap the <strong>Share</strong> button <span style="font-size:1.2rem;">⎋</span> at the bottom of Safari.</li>
-        <li>Scroll down and select <strong>'Add to Home Screen'</strong> <span style="font-size:1.2rem;">⊞</span>.</li>
-        <li>Tap <strong>'Add'</strong> in the top-right corner.</li>
-      </ol>
-      <button type="button" class="sheet-close" id="mslbIosCloseBtn">Got it, thanks!</button>
-    </div>
-  `;
+    // Build iOS Sheet DOM
+    iosModal = document.createElement('div');
+    iosModal.className = 'mslb-ios-modal';
+    iosModal.id = 'mslbIosModal';
+    iosModal.innerHTML = `
+      <div class="mslb-ios-sheet" role="document">
+        <h4>Add to iPhone / iPad Home Screen</h4>
+        <ol>
+          <li>Tap the <strong>Share</strong> button <span style="font-size:1.2rem;">⎋</span> at the bottom of Safari.</li>
+          <li>Scroll down and select <strong>'Add to Home Screen'</strong> <span style="font-size:1.2rem;">⊞</span>.</li>
+          <li>Tap <strong>'Add'</strong> in the top-right corner.</li>
+        </ol>
+        <button type="button" class="sheet-close" id="mslbIosCloseBtn">Got it, thanks!</button>
+      </div>
+    `;
 
-  document.body.appendChild(banner);
-  document.body.appendChild(iosModal);
+    document.body.appendChild(banner);
+    document.body.appendChild(iosModal);
+
+    // Close handlers
+    document.getElementById('mslbPwaCloseBtn').addEventListener('click', () => {
+      hideBanner();
+      if (typeof gtag === 'function') {
+        gtag('event', 'pwa_prompt_dismissed');
+      }
+    });
+
+    document.getElementById('mslbIosCloseBtn').addEventListener('click', () => {
+      iosModal.classList.remove('is-open');
+      hideBanner();
+    });
+
+    // Install Click Handler
+    document.getElementById('mslbPwaInstallBtn').addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'pwa_install_click', {
+          event_category: 'pwa',
+          event_label: 'PWA Install Clicked'
+        });
+      }
+
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            if (typeof gtag === 'function') {
+              gtag('event', 'pwa_install_success');
+            }
+          }
+          deferredPrompt = null;
+          hideBanner();
+        });
+      } else if (isIos) {
+        iosModal.classList.add('is-open');
+      } else {
+        alert("To install this app on your device, open your browser menu (⋮) and click 'Install Madarsa Tus Salikat' or 'Add to Home Screen'.");
+        hideBanner();
+      }
+    });
+  }
 
   function showBanner() {
+    ensureBannerDOM();
     banner.classList.add('is-visible');
     if (typeof gtag === 'function') {
       gtag('event', 'pwa_prompt_shown', {
@@ -235,53 +284,9 @@
   }
 
   function hideBanner() {
-    banner.classList.remove('is-visible');
+    if (banner) banner.classList.remove('is-visible');
     localStorage.setItem(DISMISS_KEY, Date.now().toString());
   }
-
-  // Close handlers
-  document.getElementById('mslbPwaCloseBtn').addEventListener('click', () => {
-    hideBanner();
-    if (typeof gtag === 'function') {
-      gtag('event', 'pwa_prompt_dismissed');
-    }
-  });
-
-  document.getElementById('mslbIosCloseBtn').addEventListener('click', () => {
-    iosModal.classList.remove('is-open');
-    hideBanner();
-  });
-
-  // Install Click Handler
-  document.getElementById('mslbPwaInstallBtn').addEventListener('click', () => {
-    if (typeof gtag === 'function') {
-      gtag('event', 'pwa_install_click', {
-        event_category: 'pwa',
-        event_label: 'PWA Install Clicked'
-      });
-    }
-
-    if (deferredPrompt) {
-      // Android / Chrome native flow
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then((choice) => {
-        if (choice.outcome === 'accepted') {
-          if (typeof gtag === 'function') {
-            gtag('event', 'pwa_install_success');
-          }
-        }
-        deferredPrompt = null;
-        hideBanner();
-      });
-    } else if (isIos) {
-      // iOS Safari guidance
-      iosModal.classList.add('is-open');
-    } else {
-      // Desktop / Other fallback
-      alert("To install this app on your device, open your browser menu (⋮) and click 'Install Madarsa Tus Salikat' or 'Add to Home Screen'.");
-      hideBanner();
-    }
-  });
 
   // Android / Chromium beforeinstallprompt listener
   window.addEventListener('beforeinstallprompt', (e) => {

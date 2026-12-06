@@ -1,0 +1,127 @@
+{
+  "academicYear": "2027",
+  "academicEvents": [
+    {
+      "id": "ramadan-workshop-2027",
+      "title": "Special Ramadan Tarbiyat Intensive",
+      "month": "Feb 2027 (approx.)",
+      "date": "TODO-CONFIRM",
+      "isoStart": "2027-02-01",
+      "target": "Sisters worldwide",
+      "category": "Short Course",
+      "status": "scheduled",
+      "statusLabel": "Moon-dependent",
+      "description": "Free intensive workshops preparing sisters for Ramadan 2027 (expected ~Feb 2027, moon-dependent), covering fasting Fiqh and spiritual virtues."
+    },
+    {
+      "id": "annual-exams-2027",
+      "title": "Annual Academic Examinations",
+      "month": "Apr 2027",
+      "date": "TODO-CONFIRM",
+      "isoStart": "2027-04-01",
+      "target": "Dars-e-Nizami & Muballigha Students",
+      "category": "Examination",
+      "status": "scheduled",
+      "statusLabel": "TODO-CONFIRM",
+      "description": "Written and oral assessments covering Fiqh, Arabic grammar, Hadith comprehension, and Quran recitation."
+    },
+    {
+      "id": "graduation-day-2027",
+      "title": "Graduation Day & Sanad Ceremony",
+      "month": "May 2027",
+      "date": "TODO-CONFIRM",
+      "isoStart": "2027-05-01",
+      "target": "Graduates & Families",
+      "category": "Convocation",
+      "status": "planned",
+      "statusLabel": "TODO-CONFIRM",
+      "description": "Annual graduation ceremony awarding official Aalimah Sanads to qualifying final-level students."
+    },
+    {
+      "id": "quran-competition-2027",
+      "title": "Annual Qur'an Competition",
+      "month": "Sept 2027",
+      "date": "TODO-CONFIRM",
+      "isoStart": "2027-09-01",
+      "target": "All students & young sisters",
+      "category": "Academic",
+      "status": "planned",
+      "statusLabel": "TODO-CONFIRM",
+      "description": "Annual recitation competition celebrating Tajweed mastery, proper Makharij, and melodious Tarteel."
+    },
+    {
+      "id": "annual-jalsa-2027",
+      "title": "Annual Jalsa",
+      "month": "Dec 2027",
+      "date": "TODO-CONFIRM",
+      "isoStart": "2027-12-01",
+      "target": "Madrasa Community & Families",
+      "category": "Gathering",
+      "status": "planned",
+      "statusLabel": "TODO-CONFIRM",
+      "description": "Yearly spiritual and educational gathering showcasing student Naat, speeches, and academic milestones."
+    }
+  ],
+  "visionMilestones": [
+    {
+      "id": "campus",
+      "phase": "Phase 1",
+      "period": "2026–2027",
+      "title": "Permanent Campus",
+      "status": "in-progress",
+      "statusConfirmed": "TODO-CONFIRM",
+      "description": "A dedicated, purpose-built campus for in-person classes, examinations, and gatherings — a permanent home for the madrasa.",
+      "category": "Infrastructure"
+    },
+    {
+      "id": "hostel",
+      "phase": "Phase 1",
+      "period": "2026–2027",
+      "title": "Residential Hostel",
+      "status": "planned",
+      "statusConfirmed": "TODO-CONFIRM",
+      "description": "Safe, supervised hostel accommodation enabling out-of-state and international students to study in residence.",
+      "category": "Student Welfare"
+    },
+    {
+      "id": "library",
+      "phase": "Phase 2",
+      "period": "2027–2028",
+      "title": "Islamic Library",
+      "status": "planned",
+      "statusConfirmed": "TODO-CONFIRM",
+      "description": "A comprehensive physical and digital library of classical and contemporary Islamic scholarship for student research.",
+      "category": "Academics"
+    },
+    {
+      "id": "scholarships",
+      "phase": "Phase 2",
+      "period": "2027–2028",
+      "title": "Scholarships",
+      "status": "in-progress",
+      "statusConfirmed": "TODO-CONFIRM",
+      "description": "A dedicated scholarship fund ensuring no deserving student is ever turned away due to financial hardship.",
+      "category": "Endowment"
+    },
+    {
+      "id": "tech",
+      "phase": "Phase 3",
+      "period": "2028–2030",
+      "title": "Technology Expansion",
+      "status": "planned",
+      "statusConfirmed": "TODO-CONFIRM",
+      "description": "Advanced learning infrastructure, an expanded mobile app, and personalised digital learning tools.",
+      "category": "Technology"
+    },
+    {
+      "id": "community",
+      "phase": "Phase 3",
+      "period": "2028–2030",
+      "title": "Community Development",
+      "status": "planned",
+      "statusConfirmed": "TODO-CONFIRM",
+      "description": "Outreach programs extending Islamic education and support services to underserved communities nationwide.",
+      "category": "Outreach"
+    }
+  ]
+}

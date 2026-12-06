@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /tests/
 Disallow: /test-results/
+Disallow: /scripts/
 
 # Search Engine Crawlers
 User-agent: Googlebot

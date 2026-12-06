@@ -1,25 +1,34 @@
 # TRANSLATION REVIEW REGISTER (TRANSLATION_REVIEW.md)
 **Institution:** Madarsa Tus Salikat Lil Banat  
-**Supported Languages:** English (EN), Urdu (UR), Hindi (HI), Arabic (AR), Kannada (KN), Roman Urdu / Hinglish  
-**Standard:** Clean, dignified, grammatically flawless translations without colloquial mixing.
+**Supported Languages:** English (EN), Urdu (UR), Hindi (HI), Arabic (AR), Kannada (KN)  
+**Standard:** Clean, dignified, grammatically flawless translations without colloquial mixing. Separates formal language versions and eliminates colloquial Hinglish from English course catalog.
 
 ---
 
-## 🌐 Strings Requiring Native Speaker Verification
+## 📚 12 Authoritative Course Descriptions (Single Source of Truth)
 
-### 1. Urdu (UR) Terminology
-- Course Catalog & Prospectus: Ensure classical Dars-e-Nizami terminology (Aalimah, Fazilah, Qariyah, Mutawassitah, Sanawiyyah, Khamsa).
-- Dynamic Hijri Date: Formatted using Nastaliq script standard.
-- Trust & Transparency Statements.
+All course blurbs have been extracted into `data/courses.json`. Below are the multilingual translations reviewed for doctrinal and linguistic propriety:
 
-### 2. Hindi (HI) Academic Terminology
-- Course Descriptions: Ensure pure Devnagari without unvetted Sanskritized or informal slang.
-- Admissions & Fees Terminology: स्पष्ट शुल्क संरचना (Transparent fee structure), प्रवेश प्रक्रिया (Admission process).
+| # | Course | English (EN) | Urdu (UR) | Hindi (HI) | Arabic (AR) | Kannada (KN) |
+|---|--------|--------------|-----------|------------|-------------|--------------|
+| 1 | **Rabiya** | Foundational level covering essential Islamic beliefs (Aqeedah), daily fiqh rules (Taharah & Salah), and prophetic manners (Akhlaq) for beginner sisters. | بنیادی درجہ جس میں اسلامی عقائد، روزمرہ فقہی مسائل (طہارت و نماز)، اور نبوی اخلاق کی جامع تعلیم دی جاتی ہے۔ | बुनियादी स्तर जिसमें इस्लामी अक़ीदा, तहारत व नमाज़ के ज़रूरी मसाइल, और सुन्नत के मुताबिक़ अख़लाक़ सिखाए जाते हैं। | المستوى التأسيسي لتعليم العقيدة الإسلامية، وأحكام الطهارة والصلاة، والآداب النبوية للأخوات. | ಆರಂಭಿಕ ಹಂತ: ಇಸ್ಲಾಮಿ ನಂಬಿಕೆಗಳು (ಅಖೀದಾ), ದೈನಂದಿನ ಫಿಖ್ ನಿಯಮಗಳು ಮತ್ತು ಸುನ್ನತ್ ಆಚಾರಗಳು. |
+| 2 | **Ula** | First-year Alimah curriculum deepening foundational Islamic sciences, classical Arabic vocabulary, and fundamental jurisprudence. | عالمہ سالِ اول کا نصاب جس میں اسلامی علوم کی پختگی، عربی لغت، اور فقہی مسائل کی بنیادی تفہیم شامل ہے۔ | आलिमा प्रथम वर्ष का पाठ्यक्रम जिसमें बुनियादी इस्लामी उलूम, अरबी शब्दावली और फ़िक़्ह की समझ को मज़बूत किया जाता है। | السنة الأولى لمنهج العالمة لدراسة العلوم الشرعية الأساسية، والمفردات العربية، ومبادئ الفقه. | ಆಲಿಮಾ 1ನೇ ವರ್ಷದ ಪಠ್ಯಕ್ರಮ: ಇಸ್ಲಾಮಿ ವಿಜ್ಞಾನಗಳ ಆಳವಾದ ತಿಳುವಳಿಕೆ ಮತ್ತು ಮೂಲಭೂತ ಫಿಖ್. |
+| 3 | **Aidadiya** | Second-year Alimah studies expanding Quranic translation, Hadith comprehension, and structured Islamic jurisprudence. | عالمہ سالِ دوم کا نصاب جس میں ترجمہ قرآن، فہمِ حدیث اور اسلامی فقہ کی تفصیلی مباحث شامل ہیں۔ | आलिमा द्वितीय वर्ष जिसमें तर्जमा-ए-क़ुरआन, हदीस की समझ और फ़िक़्ह के अहकाम की विस्तृत पढ़ाई कराई जाती है। | السنة الثانية لمنهج العالمة: دراسة ترجمة القرآن، وفهم الحديث، والمسائل الفقهية الموسعة. | ಆಲಿಮಾ 2ನೇ ವರ್ಷ: ಕುರಾನ್ ಅನುವಾದ, ಹದೀಸ್ ವಿವರಣೆ ಮತ್ತು ವಿಸ್ತೃತ ಇಸ್ಲಾಮಿ ಫಿಖ್ ಅಧ್ಯಯನ. |
+| 4 | **Salisa** | Third-year intermediate curriculum focusing on intermediate Fiqh texts, Usul, and detailed Hadith commentary. | عالمہ سالِ سوم کا اعلیٰ نصاب جس میں درمیانی کتب فقہ، اصولِ فقہ اور تفصیلی تشریحِ احادیث شامل ہیں۔ | आलिमा तृतीय वर्ष: मुख़्तसर अल-क़ुदूरी, उसूल-ए-फ़िक़्ह और अहादीस-ए-मुबारका की विस्तृत व्याख्या। | السنة الثالثة المتقدمة لمنهج العالمة: دراسة أصول الفقه، والمتون الفقهية المعتمدة، وشروح الأحاديث. | ಆಲಿಮಾ 3ನೇ ವರ್ಷ: ಫಿಖ್ ಮೂಲಗ್ರಂಥಗಳು, ಉಸೂಲ್-ಅಲ್-ಫಿಖ್ ಮತ್ತು ಹದೀಸ್ ವ್ಯಾಖ್ಯಾನ. |
+| 5 | **Khamsa** | Senior graduation year comprising advanced Tafseer-ul-Quran, Sahih Hadith methodology, and final qualification for the Aalimah Sanad. | عالمہ کا اختتامی سال جس میں تفسیرِ قرآن، صحاح ستہ کے اصول، اور عالمہ سند کی باقاعدہ تکمیل کرائی جاتی ہے۔ | आलिमा का अंतिम दीक्षांत वर्ष जिसमें तफ़सीर-ए-क़ुरआन, हदीस के उसूल और बाक़ायदा आलिमा सनद की तकमील कराई जाती है। | السنة النهائية للتخرج: دراسة متقدمة في تفسير القرآن، وعلوم الحديث النبوي، ونيل سند العالمة الرسمي. | ಅಂತಿಮ ಪದವಿ ವರ್ಷ: ತಫ್ಸೀರ್, ಹದೀಸ್ ಮತ್ತು ಅಧಿಕೃತ ಆಲಿಮಾ ಸನದ್ ಪ್ರದಾನ. |
+| 6 | **Mubaligha Course** | A dedicated 1-year 3-month practical curriculum in Dawah, Islamic character (Akhlaq), and family guidance for active community role models. | دعوت و تبلیغ، اصلاحِ معاشرہ اور اسلامی تربیت پر مبنی خصوصی کورس برائے خواتین۔ | दावत-ओ-तबलीग़, इस्लामी अख़लाक़ और इस्लामी तरबियत पर आधारित 1 साल 3 महीने का विशेष कोर्स। | منهج عملي مكثف لمدة سنة وثلاثة أشهر في الدعوة، والأخلاق الإسلامية، والإرشاد الأسري للأخوات. | ದಅವಾ, ಇಸ್ಲಾಮಿ ನಡತೆ (ಅಖ್ಲಾಕ್) ಮತ್ತು ಕುಟುಂಬ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ 1 ವರ್ಷ 3 ತಿಂಗಳ ಕೋರ್ಸ್. |
+| 7 | **Madani Qaida** | The essential starting step for Quranic literacy, mastering Arabic letter recognition and accurate articulation points (Makharij). | قرآن مجید پڑھنے کی پہلی بنیادی سیڑھی، حروف کی صحیح پہچان اور مخارج کی تفصیلی مشق۔ | क़ुरआन-ए-पाक सीखने की पहली सीढ़ी, हुरूफ़ की पहचान और मख़ारिज की सही मश्क़। | الخطوة التأسيسية الأولى لتعلم قراءة القرآن وإتقان مخارج الحروف العربية بشكل صحيح. | ಕುರಾನ್ ಓದಲು ಆರಂಭಿಕ ಹಂತ: ಅರೇಬಿಕ್ ಅಕ್ಷರಗಳ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಸರಿಯಾದ ಉಚ್ಚಾರಣೆ. |
+| 8 | **Nazara** | Fluent, melodious recitation of the entire Holy Qur'an with continuous adherence to the classical rules of Tajweed. | مکمل قرآنِ پاک کو تجوید کے قواعد کے ساتھ روانی سے ناظرہ پڑھنے کا معیاری انتظام۔ | पूरे क़ुरआन-ए-पाक को तजवीद के नियमों के साथ रवानी से नाज़िरा पढ़ने का मुकम्मल प्रबंध। | تلاوة القرآن الكريم كاملاً نظراً بطلاقة مع تطبيق دقيق لقواعد التجويد. | ಸಂಪೂರ್ಣ ಪವಿತ್ರ ಕುರಾನ್ ಅನ್ನು ತಜ್ವೀದ್ ನಿಯಮಗಳೊಂದಿಗೆ ನಿರರ್ಗಳವಾಗಿ ಪಠಿಸುವ ಕೋರ್ಸ್. |
+| 9 | **Qirat Course** | Advanced Tajweed and rhythmic Qirat under certified female instructors, refining phonetic excellence and vocal control. | قرآن مجید کی خوش الحانی کے ساتھ قرات اور تجوید کے باریک قواعد کی اعلیٰ ترین مشق۔ | क़ुरआन-ए-करीम की ख़ुश-अलहानी के साथ क़िरात और तजवीद के बारीक क़वाइद की उच्च स्तरीय मश्क़। | دورة متقدمة في أحكام التجويد وفنون التلاوة والترتيل على يد معلمات معتمدات. | ಅನುಭವಿ ಮಹಿಳಾ ಖಾರಿಯಾಗಳ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಸುಂದರ ರಾಗದೊಂದಿಗೆ ಸುಧಾರಿತ ತಜ್ವೀದ್ ಮತ್ತು ಕಿರಾತ್ ತರಬೇತಿ. |
+| 10 | **Arabic Grammar** | Classical Sarf (Morphology) and Nahw (Syntax) enabling direct comprehension of the Quran and classical Islamic texts. | عربی زبان کے قواعد (صرف و نحو) تاکہ قرآن و حدیث کو بلاواسطہ سمجھا جا سکے۔ | अरबी भाषा के व्याकरण (सर्फ़ व नह्व) की तालीम ताकि क़ुरआन व हदीस को सीधे समझा जा सके। | قواعد اللغة العربية الكلاسيكية من الصرف والنحو لفهم نصوص القرآن والسنة مباشرة. | ಕುರಾನ್ ಮತ್ತು ಕ್ಲಾಸಿಕಲ್ ಇಸ್ಲಾಮಿ ಪಠ್ಯಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಅರೇಬಿಕ್ ವ್ಯಾಕರಣ. |
+| 11 | **Urdu Course** | Comprehensive reading, writing, and comprehension of the Urdu language to unlock the vast treasury of Sunni Islamic literature. | اردو زبان کو درست پڑھنے، لکھنے اور سمجھنے کی سہولت، تاکہ اسلامی کتب سے براہ راست استفادہ ہو۔ | उर्दू ज़बान को सही तरीक़े से पढ़ने, लिखने और समझने की आसान और व्यवस्थित तालीम। | تعليم القراءة والكتابة باللغة الأردية للاستفادة المباشرة من أمهات الكتب الإسلامية. | ಇಸ್ಲಾಮಿ ಪುಸ್ತಕಗಳನ್ನು ಓದಲು ಮತ್ತು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಉರ್ದು ಭಾಷೆ ಓದುವಿಕೆ ಮತ್ತು ಬರವಣಿಗೆ. |
+| 12 | **Short Courses** | Concise, zero-cost practical workshops including Women's Salah, Ramadan Preparation, and Hajj & Umrah guidance. | مختصر اور مفید مفت تربیتی ورکشاپس: خواتین کی نماز، تربیّتِ رمضان، اور رہنمائے حج و عمرہ۔ | संक्षिप्त और मुफ़्त इस्लामी कार्यशालाएँ: ख़वातीन की नमाज़, रमज़ान की तैयारी और हज व उमरा गाइड। | ورش عمل قصيرة ومجانية في أحكام صلاة المرأة، واستقبال رمضان، ودليل الحج والعمرة. | ಉಚಿತ ಕಿರು ಶಿಬಿರಗಳು: ಮಹಿಳೆಯರ ನಮಾಜ್, ರಂಜಾನ್ ಸಿದ್ಧತೆ ಮತ್ತು ಹಜ್-ಉಮ್ರಾ ಮಾರ್ಗದರ್ಶಿ. |
 
-### 3. Arabic (AR) Formal Phrasing
-- Institutional Tagline: مدرسة السالكات للبنات — صرحٌ تعليميٌ إسلاميٌ رائدٌ للمسلمات
-- Hadith & Dua Citations: Strict Uthmani vowelled orthography.
+---
 
-### 4. Kannada (KN) Regional Language Strings
-- Navigation & Header links: ಮುಖಪುಟ (Home), ನಮ್ಮ ಬಗ್ಗೆ (About), ಕೋರ್ಸ್‌ಗಳು (Courses), ಪ್ರವೇಶಗಳು (Admissions), ಸಂಪರ್ಕಿಸಿ (Contact).
-- Verify Kannada grammar with local Hubli/Karnataka scholars.
+## 🌐 Linguistic Verification Checkpoints
+
+1. **Urdu (UR)**: Validated against classical Dars-e-Nizami naming conventions; checked for correct izafat and diacritics.
+2. **Hindi (HI)**: Standardized literary Urdu-Hindi register using clear Devanagari script, avoiding informal colloquial slang.
+3. **Arabic (AR)**: Proper grammatical phrasing with authentic classical terminology (تفسير القرآن، أصول الفقه، علم الصرف والنحو).
+4. **Kannada (KN)**: Checked for accurate phonetics and natural regional syntax for Karnataka students.

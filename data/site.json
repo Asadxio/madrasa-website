@@ -1,0 +1,95 @@
+{
+  "name": "Madarsa Tus Salikat Lil Banat",
+  "nameArabic": "مدرسة السالكات للبنات",
+  "nameUrdu": "مدرسۃ السالکات للبنات",
+  "tagline": "Authentic Islamic Online Education Exclusively for Girls & Women",
+  "affiliation": "Ahlus Sunnah wal Jama'ah, Maslak Aala Hazrat (Hanafi Fiqh)",
+  "baseUrl": "https://mslb.nooreharam.com",
+  "academicYear": "2027",
+  "batchStartDate": "TODO-CONFIRM",
+  "registrationNo": "TODO-CONFIRM",
+  "establishedYear": 2021,
+  "defaultLocation": {
+    "city": "Hubli",
+    "state": "Karnataka",
+    "country": "India",
+    "latitude": 15.3647,
+    "longitude": 75.1240,
+    "timezone": "Asia/Kolkata",
+    "hijriOffsetDays": -1
+  },
+  "contact": {
+    "phone": "+916366919122",
+    "phoneDisplay": "+91 63669 19122",
+    "whatsappNumber": "916366919122",
+    "whatsappUrl": "https://wa.me/916366919122",
+    "email": "admissions@nooreharam.com",
+    "social": {
+      "telegram": "https://t.me/mtslb",
+      "telegramHandle": "@mtslb",
+      "youtube": "https://www.youtube.com/@Madrastussalikat",
+      "youtubeHandle": "@Madrastussalikat",
+      "instagram": "https://www.instagram.com/madarsatussalikatlilbanat?rpxt=bGE5aTMwY3p6cWVs",
+      "instagramHandle": "@madarsatussalikatlilbanat",
+      "whatsappChannel": "https://whatsapp.com/channel/0029VaNlc0LHltY8ps8ORa2r"
+    }
+  },
+  "policies": {
+    "fees": {
+      "nominalRange": "₹100 to ₹500 / month",
+      "shortCourses": "100% Free",
+      "admissionFee": "₹100 (one-time, paid courses only)",
+      "feeStatement": "Transparent, subsidized monthly tuition (₹100 to ₹500/month) based on a non-profit community model. Exact fee and scholarship fee waiver confirmed during admission consultation.",
+      "scholarshipAvailable": true
+    },
+    "trial": {
+      "name": "Free Demo Class",
+      "description": "Attend a free trial demo class before completing enrollment."
+    },
+    "app": {
+      "name": "Madarsa Tus Salikat Mobile App",
+      "platform": "Android",
+      "version": "1.0.13",
+      "build": 50,
+      "size": "~52.8 MB",
+      "downloadUrl": "https://github.com/Asadxio/msdl/releases/download/v1.0.13/mslb-release-v50.apk",
+      "playStoreUrl": "TODO-CONFIRM",
+      "rating": "TODO-CONFIRM",
+      "downloads": "TODO-CONFIRM",
+      "sha256": "TODO-CONFIRM: SHA-256 APK Checksum",
+      "status": "Android APK (Direct Install via GitHub Releases)"
+    }
+  },
+  "batches": [
+    {
+      "id": "morning",
+      "title": "Morning Batch",
+      "timing": "7:30 AM – 11:45 AM IST",
+      "target": "Students before school/college and morning learners",
+      "description": "Suited for sisters seeking early-morning Islamic learning before secular studies or household commitments.",
+      "courses": ["madani-qaida", "qirat", "nazara", "mubaligha", "rabiya", "ula"]
+    },
+    {
+      "id": "midday",
+      "title": "Midday & Afternoon Batch",
+      "timing": "12:00 PM – 3:00 PM IST",
+      "target": "Homemakers and afternoon learners",
+      "description": "A quiet midday slot popular with homemakers, mothers, and international time zones.",
+      "courses": ["urdu", "arabic-grammar", "aidadiya"]
+    },
+    {
+      "id": "evening",
+      "title": "Late Afternoon & Evening Batch",
+      "timing": "3:30 PM – 6:00 PM IST",
+      "target": "Working sisters, advanced Alimah scholars & global students",
+      "description": "Tailored for senior Dars-e-Nizami levels, working professionals, and Gulf/UK/US time zones.",
+      "courses": ["salisa", "khamsa"]
+    }
+  ],
+  "stats": {
+    "coursesCount": 12,
+    "facultyCount": 4,
+    "mode": "100% Online Female Environment",
+    "communityReach": "Active Pan-India & Global Enrolment"
+  }
+}

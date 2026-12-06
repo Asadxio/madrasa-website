@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ustadha-sumra",
+    "name": "Ustadha Salika Sumra Fatma",
+    "honorific": "Salika",
+    "role": "Head Instructor — Darse Nizami & Muballigha",
+    "avatarInitial": "س",
+    "bio": "Specialist in classical Hanafi Fiqh, Sunni Aqeedah, and foundational Dars-e-Nizami levels, guiding sisters with patient pedagogy and deep scholarly sincerity.",
+    "qualification": "Aalimah Fazilah, Dars-e-Nizami Graduate",
+    "specializations": ["Hanafi Fiqh", "Aqeedah Ahlus Sunnah", "Muballigha Training", "Deeniyat"],
+    "assignedCourses": ["rabiya", "ula", "aidadiya", "mubaligha", "short-courses"]
+  },
+  {
+    "id": "ustadha-firdous",
+    "name": "Ustadha Salika Firdous Banu",
+    "honorific": "Salika",
+    "role": "Senior Academic Instructor — Advanced Darse Nizami",
+    "avatarInitial": "ف",
+    "bio": "Senior scholar leading advanced Islamic sciences, specializing in Tafseer-ul-Qur'an, Hadith-e-Mubaraka, and Usul al-Fiqh for graduation-level Alimah candidates.",
+    "qualification": "Aalimah Fazilah, Senior Sanad Holder",
+    "specializations": ["Tafseer-ul-Qur'an", "Hadith-e-Mubaraka", "Usul al-Fiqh", "Dars-e-Nizami Senior Classes"],
+    "assignedCourses": ["salisa", "khamsa"]
+  },
+  {
+    "id": "ustadha-afnaz",
+    "name": "Ustadha Afnaz Razviya",
+    "honorific": "Qariah",
+    "role": "Head of Quranic Studies — Tajweed & Qirat",
+    "avatarInitial": "ا",
+    "bio": "Renowned female Qariah specializing in detail-focused, one-on-one phonetic correction of Makharij, Tajweed rules, and melodious Quran recitation from foundational Madani Qaida to advanced Qirat.",
+    "qualification": "Hafizah & Sanad-holder in Qirat & Tajweed",
+    "specializations": ["Makharij", "Tajweed Rules", "Hifz & Nazara", "Phonetic Correction"],
+    "assignedCourses": ["madani-qaida", "nazara", "qirat"]
+  },
+  {
+    "id": "ustadha-anjum",
+    "name": "Ustadha Anjum Razviya",
+    "honorific": "Ustadha",
+    "role": "Instructor — Arabic & Urdu Languages",
+    "avatarInitial": "ع",
+    "bio": "Language specialist teaching classical Arabic morphology (Sarf), syntax (Nahw), and Urdu literacy to enable sisters to directly read and comprehend classical Islamic scholarship.",
+    "qualification": "Aalimah & Specialist in Arabic Linguistics & Urdu Literature",
+    "specializations": ["Ilm-us-Sarf", "Ilm-un-Nahw", "Quranic Arabic", "Urdu Literature"],
+    "assignedCourses": ["arabic-grammar", "urdu"]
+  }
+]

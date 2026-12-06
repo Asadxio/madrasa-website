@@ -746,10 +746,10 @@ footer a:hover{text-decoration:underline;}
             <h2 class="card-title" id="market-rates-title">
               <span>📈</span> 1. Today's Metal Rates
             </h2>
-            <span class="card-badge">Editable Live Rates</span>
+            <span class="card-badge" id="rateAsOfBadge">Reference rates as of 2026-12-06 (TODO-CONFIRM)</span>
           </div>
           <p style="font-size:0.85rem;color:var(--charcoal-soft);margin-bottom:16px;">
-            Set the current market price per unit in your local city. Nisab is automatically adjusted in real time.
+            Editable gold &amp; silver rates: pre-filled with reference INR defaults as of <strong>2026-12-06</strong> (<mark style="background:rgba(201,162,75,0.2);padding:0 4px;border-radius:3px;">TODO-CONFIRM</mark> / enter your local jeweller's live rate per <span class="unit-label">per gram</span> before finalizing).
           </p>
           <div class="field-grid">
             <div class="field-group">
@@ -1070,14 +1070,15 @@ footer a:hover{text-decoration:underline;}
 </main>
 
 <footer>
-  <p>&copy; 2026 Madarsa Tus Salikat Lil Banat. All Rights Reserved.</p>
+  <p>&copy; <span class="js-year">2027</span> Madarsa Tus Salikat Lil Banat. All Rights Reserved.</p>
   <p style="margin-top:8px;">Online Islamic Girls Academy • Maslak Aala Hazrat • Karnataka, India &amp; Worldwide</p>
   <p style="margin-top:10px;"><a href="/">Return to Home Portal</a> • <a href="/daily-duas.html">Daily Duas &amp; Azkar</a> • <a href="/womens-namaz-guide.html">Women's Namaz Guide</a> • <a href="/hajj-umrah-guide.html">Hajj &amp; Umrah Guide</a></p>
 </footer>
 
 <script>
 // State
-let currentUnit = 'grams'; // 'grams' or 'tola'
+const ZAKAT_RATE_CONFIG = {"asOfDate":"2026-12-06","status":"TODO-CONFIRM","currency":"INR","unit":"grams","gold24PerGram":7200,"silverPerGram":90,"nisabGrams":{"gold":87.48,"silver":612.36},"note":"Reference defaults as of 2026-12-06 (TODO-CONFIRM). Please edit with your local city's live 24K gold and silver rates per gram or per tola."};
+let currentUnit = ZAKAT_RATE_CONFIG.unit || 'grams'; // 'grams' or 'tola'
 let currentCurrencySymbol = '₹';
 
 const TOLA_TO_GRAMS = 11.664; // 1 tola = 11.664 grams
@@ -1131,9 +1132,9 @@ function updateCurrency(){
 function resetCalculator(){
   document.querySelectorAll('.calc-inputs input').forEach(inp => {
     if(inp.id === 'gold24Rate'){
-      inp.value = currentUnit === 'grams' ? 7200 : 84000;
+      inp.value = currentUnit === 'grams' ? ZAKAT_RATE_CONFIG.gold24PerGram : Math.round(ZAKAT_RATE_CONFIG.gold24PerGram * TOLA_TO_GRAMS);
     } else if(inp.id === 'silverRate'){
-      inp.value = currentUnit === 'grams' ? 90 : 1050;
+      inp.value = currentUnit === 'grams' ? ZAKAT_RATE_CONFIG.silverPerGram : Math.round(ZAKAT_RATE_CONFIG.silverPerGram * TOLA_TO_GRAMS);
     } else {
       inp.value = '';
     }
@@ -1261,5 +1262,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script src="/assets/pwa-install.js" defer></script>
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=String(Math.max(2027,new Date().getFullYear()));});</script>
 </body>
 </html>

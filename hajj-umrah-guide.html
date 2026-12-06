@@ -506,7 +506,7 @@ footer a:hover{text-decoration:underline;}
 </main>
 
 <footer>
-  <p>&copy; 2026 Madarsa Tus Salikat Lil Banat. All Rights Reserved.</p>
+  <p>&copy; <span class="js-year">2027</span> Madarsa Tus Salikat Lil Banat. All Rights Reserved.</p>
   <p style="margin-top:8px;">Online Islamic Girls Madrasa • Maslak Aala Hazrat • Karnataka, India &amp; Worldwide</p>
   <p style="margin-top:10px;"><a href="/">Return to Home Portal</a> • <a href="/womens-namaz-guide.html">Women's Namaz Guide</a> • <a href="/daily-duas.html">Daily Duas &amp; Azkar</a> • <a href="/zakat-calculator.html">Zakat Calculator</a> • <a href="/#admissions">Apply for Courses</a></p>
 </footer>
@@ -525,5 +525,6 @@ footer a:hover{text-decoration:underline;}
 })();
 </script>
 <script src="/assets/pwa-install.js" defer></script>
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=String(Math.max(2027,new Date().getFullYear()));});</script>
 </body>
 </html>

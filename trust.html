@@ -147,8 +147,9 @@ footer{text-align:center;padding:30px 20px;color:var(--charcoal-soft);font-size:
 </main>
 
 <footer>
-  <p>© 2026 Madarsa Tus Salikat Lil Banat. All Rights Reserved. | <a href="/" style="color:var(--emerald-deep);text-decoration:none;font-weight:600;">Home</a> | <a href="/trust.html" style="color:var(--emerald-deep);text-decoration:none;font-weight:600;">Governance</a></p>
+  <p>© <span class="js-year">2027</span> Madarsa Tus Salikat Lil Banat. All Rights Reserved. | <a href="/" style="color:var(--emerald-deep);text-decoration:none;font-weight:600;">Home</a> | <a href="/trust.html" style="color:var(--emerald-deep);text-decoration:none;font-weight:600;">Governance</a></p>
 </footer>
 
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=String(Math.max(2027,new Date().getFullYear()));});</script>
 </body>
 </html>
