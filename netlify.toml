@@ -22,6 +22,309 @@
   status = 301
   force = true
 
+# Canonical Policy 1: Home (/)
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+# Canonical Policy 2: Directory pages MUST end with trailing slash (/dir/)
+[[redirects]]
+  from = "/courses"
+  to = "/courses/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/courses/index.html"
+  to = "/courses/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/courses/:slug"
+  to = "/courses/:slug/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/courses/:slug/index.html"
+  to = "/courses/:slug/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ustadhas"
+  to = "/ustadhas/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ustadhas/index.html"
+  to = "/ustadhas/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ustadhas/:slug"
+  to = "/ustadhas/:slug/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ustadhas/:slug/index.html"
+  to = "/ustadhas/:slug/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/about/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/about/index.html"
+  to = "/about/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/admissions"
+  to = "/admissions/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/admissions/index.html"
+  to = "/admissions/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/fees-and-timings"
+  to = "/fees-and-timings/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/fees-and-timings/index.html"
+  to = "/fees-and-timings/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/faq"
+  to = "/faq/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/faq/index.html"
+  to = "/faq/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact"
+  to = "/contact/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact/index.html"
+  to = "/contact/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/mobile-app"
+  to = "/mobile-app/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/mobile-app/index.html"
+  to = "/mobile-app/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/donate"
+  to = "/donate/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/donate/index.html"
+  to = "/donate/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/vision-2030"
+  to = "/vision-2030/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/vision-2030/index.html"
+  to = "/vision-2030/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/privacy-policy/index.html"
+  to = "/privacy-policy/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/terms"
+  to = "/terms/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/terms/index.html"
+  to = "/terms/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/donation-policy"
+  to = "/donation-policy/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/donation-policy/index.html"
+  to = "/donation-policy/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ramadan-2027-womens-guide"
+  to = "/ramadan-2027-womens-guide/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ramadan-2027-womens-guide/index.html"
+  to = "/ramadan-2027-womens-guide/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/sadaqah-fitr-and-eid-guide"
+  to = "/sadaqah-fitr-and-eid-guide/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/sadaqah-fitr-and-eid-guide/index.html"
+  to = "/sadaqah-fitr-and-eid-guide/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hajj-2027-womens-guide"
+  to = "/hajj-2027-womens-guide/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hajj-2027-womens-guide/index.html"
+  to = "/hajj-2027-womens-guide/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/islamic-new-year-1449-muharram-ashura"
+  to = "/islamic-new-year-1449-muharram-ashura/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/islamic-new-year-1449-muharram-ashura/index.html"
+  to = "/islamic-new-year-1449-muharram-ashura/"
+  status = 301
+  force = true
+
+# Canonical Policy 3: Root standalone guides & pages retain .html
+[[redirects]]
+  from = "/hajj-umrah-guide"
+  to = "/hajj-umrah-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hajj-umrah-guide/"
+  to = "/hajj-umrah-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/womens-namaz-guide"
+  to = "/womens-namaz-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/womens-namaz-guide/"
+  to = "/womens-namaz-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/womens-hijab-guide"
+  to = "/womens-hijab-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/womens-hijab-guide/"
+  to = "/womens-hijab-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/womens-taharah-guide"
+  to = "/womens-taharah-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/womens-taharah-guide/"
+  to = "/womens-taharah-guide.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/daily-duas"
+  to = "/daily-duas.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/daily-duas/"
+  to = "/daily-duas.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/zakat-calculator"
+  to = "/zakat-calculator.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/zakat-calculator/"
+  to = "/zakat-calculator.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/islamic-quiz"
+  to = "/islamic-quiz.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/islamic-quiz/"
+  to = "/islamic-quiz.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/tosha-khatam-qadria"
+  to = "/tosha-khatam-qadria.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/tosha-khatam-qadria/"
+  to = "/tosha-khatam-qadria.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/trust"
+  to = "/trust.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/trust/"
+  to = "/trust.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/verify"
+  to = "/verify.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/verify/"
+  to = "/verify.html"
+  status = 301
+  force = true
+
 # Security & Cache Headers
 [[headers]]
   for = "/*"
@@ -41,8 +344,3 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/data/*"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"

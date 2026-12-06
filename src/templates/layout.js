@@ -15,8 +15,15 @@ function loadSiteData(rootDir) {
     site: JSON.parse(fs.readFileSync(path.join(rootDir, 'data/site.json'), 'utf8')),
     courses: JSON.parse(fs.readFileSync(path.join(rootDir, 'data/courses.json'), 'utf8')),
     teachers: JSON.parse(fs.readFileSync(path.join(rootDir, 'data/teachers.json'), 'utf8')),
-    events: JSON.parse(fs.readFileSync(path.join(rootDir, 'data/events.json'), 'utf8'))
+    events: JSON.parse(fs.readFileSync(path.join(rootDir, 'data/events.json'), 'utf8')),
+    pagesMeta: JSON.parse(fs.readFileSync(path.join(rootDir, 'data/pages.json'), 'utf8'))
   };
+}
+
+function stripReviewMarkers(str = '') {
+  return String(str)
+    .replace(/\s*\[TODO-REVIEW-BY-USTADHA[^\]]*\]/g, '')
+    .replace(/\s*\(TODO-REVIEW-BY-USTADHA[^)]*\)/g, '');
 }
 
 function renderFaqSection(faqs = []) {
@@ -67,6 +74,7 @@ function renderPage({
   title,
   description,
   canonicalPath,
+  path: pagePath,
   h1,
   eyebrow = 'Madarsa Tus Salikat Lil Banat',
   heroSubtitle = '',
@@ -74,19 +82,42 @@ function renderPage({
   breadcrumbs = [],
   bodyHtml = '',
   faqs = [],
-  lastUpdated = 'December 6, 2026',
-  lastUpdatedIso = '2026-12-06',
+  lastUpdated = '',
+  lastUpdatedIso = '',
   scholarReviewNote = '',
   ogType = 'website',
   schemaExtras = [],
   extraCss = '',
   extraScript = '',
-  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  index = false,
+  preview = false
 }) {
+  const resolvedPath = canonicalPath || pagePath;
+  if (!resolvedPath || !resolvedPath.startsWith('/')) {
+    throw new Error(`Invalid or missing canonical path: ${resolvedPath}`);
+  }
+  if (!lastUpdated || !lastUpdatedIso) {
+    throw new Error(`Missing data-driven lastUpdated/lastUpdatedIso for ${resolvedPath}`);
+  }
   const baseUrl = site.baseUrl.replace(/\/$/, '');
-  const fullCanonical = `${baseUrl}${canonicalPath}`;
+  const fullCanonical = `${baseUrl}${resolvedPath}`;
   const displayEmail = 'madrastussalikatlilbanat@gmail.com'; // TODO-CONFIRM vs data/site.json
   const waUrl = site.contact.whatsappUrl;
+
+  const rawBlob = [
+    bodyHtml,
+    scholarReviewNote,
+    ...(faqs || []).map(f => `${f.q} ${f.a}`)
+  ].join('\n');
+  const hasUstadhaReviewTodo = /TODO-REVIEW-BY-USTADHA/.test(rawBlob);
+  const effectiveIndex = Boolean(index) && !hasUstadhaReviewTodo;
+  const robots = effectiveIndex
+    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    : 'noindex';
+
+  const sanitize = str => (preview ? str : stripReviewMarkers(str));
+  const cleanBodyHtml = sanitize(bodyHtml);
+  const cleanFaqs = (faqs || []).map(f => ({ q: sanitize(f.q), a: sanitize(f.a) }));
 
   const { html: bcHtml, jsonLd: bcJsonLd } = renderBreadcrumbs(breadcrumbs, baseUrl);
 
@@ -98,7 +129,7 @@ function renderPage({
     url: `${baseUrl}/`,
     logo: `${baseUrl}/assets/og-cover.png`,
     telephone: '+91-63669-19122',
-    email: displayEmail, // TODO-CONFIRM
+    email: displayEmail,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Bannarbas Road',
@@ -117,10 +148,10 @@ function renderPage({
 
   const graph = [orgSchema];
   if (bcJsonLd) graph.push(bcJsonLd);
-  if (faqs.length) {
+  if (cleanFaqs.length) {
     graph.push({
       '@type': 'FAQPage',
-      mainEntity: faqs.map(f => ({
+      mainEntity: cleanFaqs.map(f => ({
         '@type': 'Question',
         name: f.q.replace(/<[^>]+>/g, ''),
         acceptedAnswer: {
@@ -136,10 +167,10 @@ function renderPage({
 
   const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
 
-  const reviewBar = scholarReviewNote
+  const reviewBar = preview && scholarReviewNote
     ? `<div class="meta-review-bar">
          <span><strong>Last updated:</strong> <time datetime="${lastUpdatedIso}">${escapeHtml(lastUpdated)}</time></span>
-         <span class="review-pill">${scholarReviewNote}</span>
+         <span class="review-pill">${escapeHtml(scholarReviewNote)}</span>
        </div>`
     : `<div class="meta-review-bar">
          <span><strong>Last updated:</strong> <time datetime="${lastUpdatedIso}">${escapeHtml(lastUpdated)}</time></span>
@@ -416,12 +447,12 @@ ${extraCss}
 <main id="main-content" class="container">
   ${bcHtml}
   ${reviewBar}
-  ${bodyHtml}
-  ${renderFaqSection(faqs)}
+  ${cleanBodyHtml}
+  ${renderFaqSection(cleanFaqs)}
 
   <section class="cta-banner" aria-label="Admissions Call to Action">
     <h2>Start Sacred Learning in a Safe, Girls-Only Environment</h2>
-    <p>Admissions Open 2027 at Madarsa Tus Salikat Lil Banat — live and recorded online classes taught by female scholars under Maslak Aala Hazrat &amp; Hanafi Fiqh. Book a free demo class today.</p>
+    <p>Admissions Open 2027 at Madarsa Tus Salikat Lil Banat — live online classes taught by female Ustadahs under Maslak Aala Hazrat &amp; Hanafi Fiqh. Book a free demo class today.</p>
     <div class="cta-actions">
       <a href="${waUrl}?text=${encodeURIComponent('Assalamu Alaikum, I would like to book a free demo class for 2027 admissions.')}" target="_blank" rel="noopener" class="btn-gold">💬 Book Free Demo on WhatsApp</a>
       <a href="/admissions/" style="border:1.5px solid #E2C77F;color:#FFFFFF;padding:9px 18px;border-radius:24px;text-decoration:none;font-weight:700;font-size:0.86rem;">Online Admission Form</a>
@@ -459,5 +490,6 @@ ${extraScript}
 module.exports = {
   loadSiteData,
   renderPage,
-  escapeHtml
+  escapeHtml,
+  stripReviewMarkers
 };

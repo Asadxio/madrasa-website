@@ -1,0 +1,56 @@
+{
+  "trailingSlashPolicy": "Directory URLs use trailing slash (/courses/); root standalone .html files keep .html (/hajj-umrah-guide.html); root uses /.",
+  "pages": [
+    { "path": "/", "file": "index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/", "file": "courses/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/aalimah-darse-nizami-online/", "file": "courses/aalimah-darse-nizami-online/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/qirat-tajweed-online-for-girls/", "file": "courses/qirat-tajweed-online-for-girls/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/muballigha-course/", "file": "courses/muballigha-course/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/admissions/", "file": "admissions/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/fees-and-timings/", "file": "fees-and-timings/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/faq/", "file": "faq/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/contact/", "file": "contact/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/about/", "file": "about/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+
+    { "path": "/hajj-umrah-guide.html", "file": "hajj-umrah-guide.html", "index": true, "lastUpdated": "2026-10-04", "lastUpdatedLabel": "October 4, 2026" },
+    { "path": "/womens-namaz-guide.html", "file": "womens-namaz-guide.html", "index": true, "lastUpdated": "2026-10-04", "lastUpdatedLabel": "October 4, 2026" },
+    { "path": "/womens-hijab-guide.html", "file": "womens-hijab-guide.html", "index": true, "lastUpdated": "2026-10-04", "lastUpdatedLabel": "October 4, 2026" },
+    { "path": "/womens-taharah-guide.html", "file": "womens-taharah-guide.html", "index": true, "lastUpdated": "2026-10-04", "lastUpdatedLabel": "October 4, 2026" },
+    { "path": "/daily-duas.html", "file": "daily-duas.html", "index": true, "lastUpdated": "2026-10-04", "lastUpdatedLabel": "October 4, 2026" },
+    { "path": "/zakat-calculator.html", "file": "zakat-calculator.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/islamic-quiz.html", "file": "islamic-quiz.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/tosha-khatam-qadria.html", "file": "tosha-khatam-qadria.html", "index": true, "lastUpdated": "2026-10-04", "lastUpdatedLabel": "October 4, 2026" },
+
+    { "path": "/courses/rabiya-alimah-foundation/", "file": "courses/rabiya-alimah-foundation/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/ula-alimah-year-1/", "file": "courses/ula-alimah-year-1/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/aidadiya-alimah-year-2/", "file": "courses/aidadiya-alimah-year-2/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/salisa-alimah-year-3/", "file": "courses/salisa-alimah-year-3/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/khamsa-alimah-year-4-sanad/", "file": "courses/khamsa-alimah-year-4-sanad/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/madani-qaida/", "file": "courses/madani-qaida/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/nazara-quran/", "file": "courses/nazara-quran/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/arabic-grammar-sarf-nahw/", "file": "courses/arabic-grammar-sarf-nahw/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/urdu-course/", "file": "courses/urdu-course/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/courses/free-short-courses/", "file": "courses/free-short-courses/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+
+    { "path": "/ustadhas/", "file": "ustadhas/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/ustadhas/sumra-fatma/", "file": "ustadhas/sumra-fatma/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/ustadhas/firdous-banu/", "file": "ustadhas/firdous-banu/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/ustadhas/afnaz-razviya/", "file": "ustadhas/afnaz-razviya/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/ustadhas/anjum-razviya/", "file": "ustadhas/anjum-razviya/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+
+    { "path": "/mobile-app/", "file": "mobile-app/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/donate/", "file": "donate/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/vision-2030/", "file": "vision-2030/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/privacy-policy/", "file": "privacy-policy/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/terms/", "file": "terms/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/donation-policy/", "file": "donation-policy/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+
+    { "path": "/ramadan-2027-womens-guide/", "file": "ramadan-2027-womens-guide/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/sadaqah-fitr-and-eid-guide/", "file": "sadaqah-fitr-and-eid-guide/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/hajj-2027-womens-guide/", "file": "hajj-2027-womens-guide/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/islamic-new-year-1449-muharram-ashura/", "file": "islamic-new-year-1449-muharram-ashura/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+
+    { "path": "/trust.html", "file": "trust.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+    { "path": "/verify.html", "file": "verify.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" }
+  ]
+}

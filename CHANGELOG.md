@@ -3,6 +3,21 @@ All notable changes to the Madarsa Tus Salikat Lil Banat website will be documen
 
 ---
 
+## [Phase 2 Cleanup — Branch `seo-2027`] — Claims Audit, Data-Driven Indexability, Preview Gating & Canonical Alignment (2026-12-06)
+### Added
+- Created [CONTENT_CLAIMS_REVIEW.md](CONTENT_CLAIMS_REVIEW.md) documenting every removed/rewritten unverified claim across Phase 2 pages and the `TODO-CONFIRM` replacements.
+- Created [data/pages.json](data/pages.json) as the centralized registry for per-page `index: true/false` publish flags and data-driven `lastUpdated` dates (no build-date fallback).
+
+### Changed
+- **Strict Claim Cleanup & Ustadha Profiles:** Removed invented session durations, study hours, cohort sizes, exam cadences, regional enrolment claims, and unverified leadership names (`Ustadha Fatimah Rashida`, `Maulana Abdul Qadeer`) from Phase 2 pages (`about/`, `courses/*`, `admissions/`, `contact/`, `mobile-app/`, `donate/`, `vision-2030/`, `trust.html`). Reduced `/ustadhas/` and all 4 Ustadha profiles (`/ustadhas/<slug>/`) to name, role, subjects, and assigned courses + `TODO-CONFIRM`, marked `noindex` and excluded from `sitemap.xml`.
+- **Policy Pages Aligned:** Rewrote `/privacy-policy/`, `/terms/`, and `/donation-policy/` closely to `index.html#legal` statements, removed invented data-handling/legal rules, marked for legal/owner review (`TODO-CONFIRM`), and set `noindex`.
+- **Rebuilt Distinct Course Pages:** Rewrote all 12 individual course pages strictly from `data/courses.json` (`program`, `duration`, `yearInProgram`, `schedule`, `batchSlot`, `eligibility`, `description.en`, `keyTopics`, `monthlyFee`, `admissionFee`, `instructorName`) with zero filler.
+- **`PREVIEW=1` Gating & `noindex` Enforcement:** Updated [src/templates/layout.js](src/templates/layout.js) and [src/build.js](src/build.js) so any page containing `[TODO-REVIEW-BY-USTADHA]` automatically outputs `<meta name="robots" content="noindex">`, is excluded from `sitemap.xml`, shows `[TODO-REVIEW-BY-USTADHA]` markers only when `PREVIEW=1`, and hides them cleanly from public builds.
+- **Canonical / Sitemap / Trailing Slash 301s & Published Scope:** Fixed `<link rel="canonical">` and `og:url` in [layout.js](src/templates/layout.js); added 301 canonical redirects in [netlify.toml](netlify.toml); restricted `sitemap.xml` strictly to the **18** `index: true` URLs (`/`, `/courses/`, `/courses/aalimah-darse-nizami-online/`, `/courses/qirat-tajweed-online-for-girls/`, `/courses/muballigha-course/`, `/admissions/`, `/fees-and-timings/`, `/faq/`, `/contact/`, `/about/`, and 8 existing guides) using per-page `lastUpdated` from `data/pages.json`.
+- **Visible `FAQPage` Parity:** Aligned `index.html` FAQPage JSON-LD #8/#1 with visible `#faq` questions, and rendered pre-existing `FAQPage` Q&As visibly on the 6 standalone guides that emit `FAQPage` schema while stripping unreviewed Phase 2 fiqh blocks from `existing-guides-refresh.js`.
+
+---
+
 ## [Phase 2 — Branch `seo-2027`] — Indexable Information Architecture, Shared Templates & 2027 Content Expansion (2026-12-06)
 ### Added
 - **Shared Build & Template System:**

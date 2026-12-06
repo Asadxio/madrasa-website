@@ -270,7 +270,7 @@ function buildSeasonal2027Pages(data) {
           <li>Teach younger daughters the inspiring courage of Hazrat Fatimah Zahra and Sayyidah Zaynab (رضي الله عنهما) — emphasizing unbroken five-times daily Salah, steadfast patience during hardship, gentle speech, and generosity toward orphaned and needy families in your city.</li>
         </ul>
         <h3>Entering the New Islamic Year With Knowledge Goals</h3>
-        <p>As 1449 AH approaches around mid-June 2027, consider dedicating 45 minutes a day toward structured religious study: whether refreshing everyday prayer rulings via our <a href="/womens-namaz-guide.html">Women's Namaz Guide</a>, reviewing Arabic grammar (<a href="/courses/arabic-grammar-sarf-nahw/">Sarf-o-Nahw</a>), or enrolling into <a href="/courses/aalimah-darse-nizami-online/">Dars-e-Nizami (Aalimah Track)</a>.</p>
+        <p>As 1449 AH approaches around mid-June 2027, consider dedicating regular daily study time: refreshing everyday prayer rulings via our <a href="/womens-namaz-guide.html">Women's Namaz Guide</a>, reviewing Arabic grammar (<a href="/courses/arabic-grammar-sarf-nahw/">Sarf-o-Nahw</a>), or enrolling into <a href="/courses/aalimah-darse-nizami-online/">Dars-e-Nizami (Aalimah Track)</a>.</p>
         <div class="related-links">
           <a href="/tosha-khatam-qadria.html">Tosha &amp; Khatam-e-Qadria Guide</a>
           <a href="/daily-duas.html">Daily Masnoon Duas &amp; Azkar</a>
