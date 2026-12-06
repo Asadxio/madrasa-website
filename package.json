@@ -4,6 +4,7 @@
   "description": "Playwright test suite and tooling for Madarsa Tus Salikat Lil Banat",
   "main": "sw.js",
   "scripts": {
+    "build": "node src/build.js",
     "test": "playwright test --project=\"Desktop Chrome\"",
     "test:all": "playwright test",
     "test:perf": "playwright test --project=\"Performance\"",

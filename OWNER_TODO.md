@@ -9,7 +9,8 @@
 
 | Item | Current Code / Config Value | Owner Action Needed |
 |---|---|---|
-| **Official Email** | `data/site.json`: `admissions@nooreharam.com` (left untouched) vs HTML: `madrastussalikatlilbanat@gmail.com` | Confirm which email to standardize in `data/site.json` |
+| **Official Email** | `data/site.json`: `admissions@nooreharam.com` (left untouched) vs HTML & `trust.html`: `madrastussalikatlilbanat@gmail.com` (`TODO-CONFIRM`) | Confirm real official email so `data/site.json`, all HTML pages, `trust.html`, and JSON-LD match 100% |
+| **Scholarly Review (`[TODO-REVIEW-BY-USTADHA]`)** | All Phase 2 fiqh/masail passages (14 course syllabi, 4 seasonal 2027 guides, 8 refreshed guides) carry `[TODO-REVIEW-BY-USTADHA]` markers | Have senior Ustadha / Sunni Hanafi Mufti review & approve marked fiqh/adab explanations before removing tags |
 | **2027 Batch Start Date** | `data/site.json`: `"batchStartDate": "TODO-CONFIRM"` (`TBA` in banner) | Provide exact 2027 batch commencement date (for UI + `CourseInstance.startDate`) |
 | **2027 Event Dates** | `data/events.json`: Ramadan Intensive (~Feb 2027), Annual Exams (Apr 2027), Graduation Day (May 2027), Qur'an Competition (Sept 2027), Annual Jalsa (Dec 2027) | Confirm exact calendar dates (keeping moon-sighting note on Hijri/Ramadan) |
 | **Trust Registration No.** | Footer comment + `data/site.json`: `"registrationNo": "TODO-CONFIRM"` | Provide Trust / Wakf Registration No. (or confirm `"pending"`) |

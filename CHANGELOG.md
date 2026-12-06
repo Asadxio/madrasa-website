@@ -3,6 +3,26 @@ All notable changes to the Madarsa Tus Salikat Lil Banat website will be documen
 
 ---
 
+## [Phase 2 — Branch `seo-2027`] — Indexable Information Architecture, Shared Templates & 2027 Content Expansion (2026-12-06)
+### Added
+- **Shared Build & Template System:**
+  - Created [src/templates/layout.js](src/templates/layout.js) generating consistent semantic HTML5 layout, `BreadcrumbList` + `EducationalOrganization` + `FAQPage` JSON-LD schemas, accessible styles, `Last updated: December 6, 2026` stamps, `[TODO-REVIEW-BY-USTADHA]` notices, and dynamic `2027` copyright footers driven by `data/*.json`.
+  - Created [src/build.js](src/build.js) (`npm run build`) to compile all 34 new clean-URL pages, refresh all 8 existing guides idempotently, update internal links inside `index.html`, generate the 44-URL `sitemap.xml`, and emit a clean `dist/` Netlify publish folder with `scripts/` and `data/` excluded.
+- **14 Indexable Course Pages** ([src/content/course-guides.js](src/content/course-guides.js), 653–1,395 words each):
+  - `/courses/` (1,395 words), `/courses/aalimah-darse-nizami-online/` (883 words), `/courses/rabiya-alimah-foundation/` (754 words), `/courses/ula-alimah-year-1/` (677 words), `/courses/aidadiya-alimah-year-2/` (664 words), `/courses/salisa-alimah-year-3/` (653 words), `/courses/khamsa-alimah-year-4-sanad/` (`Level 5 of 5 (Sanad)`, 699 words), `/courses/muballigha-course/` (700 words), `/courses/madani-qaida/` (675 words), `/courses/nazara-quran/` (667 words), `/courses/qirat-tajweed-online-for-girls/` (661 words), `/courses/arabic-grammar-sarf-nahw/` (657 words), `/courses/urdu-course/` (679 words), `/courses/free-short-courses/` (665 words).
+- **16 Info, Ustadha Profile & Policy Pages** ([src/content/info-pages.js](src/content/info-pages.js), 602–713 words each):
+  - `/about/` (606), `/ustadhas/` (657), `/ustadhas/sumra-fatma/` (713), `/ustadhas/firdous-banu/` (676), `/ustadhas/afnaz-razviya/` (688), `/ustadhas/anjum-razviya/` (670), `/admissions/` (638), `/fees-and-timings/` (694), `/faq/` (665), `/contact/` (608), `/mobile-app/` (610), `/donate/` (602), `/vision-2030/` (614), `/privacy-policy/` (659), `/terms/` (621), `/donation-policy/` (614).
+- **4 Seasonal 2027 Guide Pages** ([src/content/seasonal-2027.js](src/content/seasonal-2027.js), ≥1,000 words each with moon-sighting `"expected around"` phrasing & `[TODO-REVIEW-BY-USTADHA]` markers):
+  - `/ramadan-2027-womens-guide/` (1,176), `/sadaqah-fitr-and-eid-guide/` (1,027), `/hajj-2027-womens-guide/` (1,012), `/islamic-new-year-1449-muharram-ashura/` (1,000).
+- **Verification Script:** Added [scripts/verify-phase2.js](scripts/verify-phase2.js) checking clean `dist/` exclusion of `scripts/` & `data/`, all 44 sitemap URLs (HTTP 200, single `<h1>`, valid JSON-LD, 0 page JS errors), homepage `<main>` link coverage, and interactive guide selectors.
+
+### Changed
+- **Refreshed 8 Existing Guide Pages** ([src/content/existing-guides-refresh.js](src/content/existing-guides-refresh.js)) with unique study sections, FAQs, internal course links, and `[TODO-REVIEW-BY-USTADHA]` notices while keeping all 8 URLs unchanged (`1,003–8,264` words). Relabeled Zakat calculator defaults in `zakat-calculator.html` to `Sample Defaults (TODO-CONFIRM)`.
+- **Updated [trust.html](trust.html)** (611 words) with `EducationalOrganization` + `WebPage` + `BreadcrumbList` JSON-LD, Hubli address, Mon–Sat 10:00 AM–7:00 PM IST office hours, safeguarding/minor consent section, `TODO-CONFIRM` email & registration placeholders, and internal governance links.
+- **Updated [index.html](index.html), [sitemap.xml](sitemap.xml), [netlify.toml](netlify.toml), [package.json](package.json), [.gitignore](.gitignore):** Added `#guides-directory` + course/profile links inside `<main>` so all 43 non-home sitemap URLs are linked directly from the homepage body; expanded `sitemap.xml` to 44 URLs (`lastmod: 2026-12-06`); configured Netlify build (`npm run build`, publish `dist`) and gitignored `dist/`.
+
+---
+
 ## [Phase 1 — Branch `seo-2027`] — 2027 Update, Central Config & Initial CWV Lazy-Loading (2026-12-06)
 ### Added
 - Created [SEO_AUDIT.md](SEO_AUDIT.md) with complete pre-edit page inventory, word counts, stale reference line audit, inconsistencies, and Lighthouse baseline.
