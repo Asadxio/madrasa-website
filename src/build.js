@@ -2,10 +2,11 @@
 const fs = require('fs');
 const path = require('path');
 
-const { loadSiteData, renderPage, escapeHtml } = require('./templates/layout');
+const { loadSiteData, renderPage, escapeHtml, stripPublicMarkers } = require('./templates/layout');
 const { COURSE_SLUG_MAP, TEACHER_SLUG_MAP, buildAllCoursePages } = require('./content/course-guides');
 const { buildInfoPages } = require('./content/info-pages');
 const { buildSeasonal2027Pages } = require('./content/seasonal-2027');
+const { buildLocalizedPages } = require('./content/localized-pages');
 const { EXISTING_GUIDE_UPDATES } = require('./content/existing-guides-refresh');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -57,7 +58,7 @@ function extractVisibleFaqHtml(rawHtml) {
         }
       }
     } catch {
-      // Ignore malformed unrelated blocks
+      // Ignore unrelated JSON-LD blocks
     }
   }
   if (!faqs.length) return '';
@@ -83,6 +84,167 @@ function setRobotsMeta(rawHtml, effectiveIndex) {
   return rawHtml.replace('</head>', `<meta name="robots" content="${robotsVal}">\n</head>`);
 }
 
+// Removes all internal TODO strings/comments/badges from public dist/ HTML when PREVIEW !== '1'
+function sanitizePublicHtmlForDist(rawHtml) {
+  if (PREVIEW) return rawHtml;
+  let out = stripPublicMarkers(rawHtml);
+  out = out
+    .replace(/"batchStartDate":\s*"[^"]*"/g, 'batchStartDate: "To be announced"')
+    .replace(/batchStartDate:\s*"[^"]*"/g, 'batchStartDate: "To be announced"')
+    .replace(/registrationNo:\s*"[^"]*"/g, 'registrationNo: "Pending"')
+    .replace(/"playStoreUrl":"[^"]*"/g, '"playStoreUrl":""')
+    .replace(/"rating":"[^"]*"/g, '"rating":""')
+    .replace(/"downloads":"[^"]*"/g, '"downloads":""')
+    .replace(/"sha256":"[^"]*"/g, '"sha256":""')
+    .replace(/"date":"[^"]*"/g, '"date":""')
+    .replace(/"statusLabel":"[^"]*"/g, '"statusLabel":""')
+    .replace(/ev\.date === 'TODO-CONFIRM'/g, '!ev.date')
+    .replace(/SHA-256:\s*<code>:\s*SHA-256 APK Checksum<\/code>\s*·\s*Play Store link:\s*<em><\/em>/gi, 'Direct official Android APK download via GitHub Releases.')
+    .replace(/"asOfDate":"[^"]*",?/g, '')
+    .replace(/Reference defaults as of [^"]+/g, 'Sample default rates pre-filled. Please edit with your local jeweller rates before finalizing.');
+  return out;
+}
+
+function updateIndexCoursesAndTimings(idxHtml, data) {
+  const { courses, teachers, site } = data;
+  let out = idxHtml;
+
+  // 1. Update hreflang links strictly to existing EN/UR/HI pages
+  out = out.replace(
+    /<link rel="alternate" hreflang="x-default"[\s\S]*?hreflang="kn"[^>]*>/,
+    `<link rel="alternate" hreflang="x-default" href="https://mslb.nooreharam.com/">\n<link rel="alternate" hreflang="en" href="https://mslb.nooreharam.com/">\n<link rel="alternate" hreflang="ur" href="https://mslb.nooreharam.com/ur/">\n<link rel="alternate" hreflang="hi" href="https://mslb.nooreharam.com/hi/">`
+  );
+
+  // 2. Enforce "Level N of 5" and restored original descriptions on Course JSON-LD
+  const courseLdReplacements = [
+    ['"id": "rabiya"', 'Rabiya — Level 1 of 5', 'Level 1 of 5'],
+    ['"id": "ula"', 'Ula — Level 2 of 5', 'Level 2 of 5'],
+    ['"id": "aidadiya"', 'Aidadiya — Level 3 of 5', 'Level 3 of 5'],
+    ['"id": "salisa"', 'Salisa — Level 4 of 5', 'Level 4 of 5'],
+    ['"id": "khamsa"', 'Khamsa — Level 5 of 5 (Sanad)', 'Level 5 of 5 (Sanad)']
+  ];
+  courses.forEach(c => {
+    const code = `MSLB-${c.id.toUpperCase()}`;
+    const re = new RegExp(`("@type":\\s*"Course",[\\s\\S]*?"name":\\s*")([^"]*)(",[\\s\\S]*?"description":\\s*")([^"]*)(",[\\s\\S]*?"courseCode":\\s*"${code}",[\\s\\S]*?"educationalCredentialAwarded":\\s*")([^"]*)(")`);
+    out = out.replace(re, `$1${c.fullName}$3${c.description.en}$5${c.badge}$7`);
+  });
+
+  // 3. Rebuild #coursesGrid cleanly from data/courses.json (original topics/descriptions + Level N of 5)
+  const rebuiltCards = courses.map((c, idx) => {
+    const slug = COURSE_SLUG_MAP[c.id];
+    const feeStr = c.monthlyFee === 0 ? '100% FREE' : `₹${c.monthlyFee} / month`;
+    const admStr = c.monthlyFee === 0 ? '(No Tuition)' : `(Admission: ₹${c.admissionFee})`;
+    const topicsHtml = c.keyTopics.map(k => `          <li>${escapeHtml(k)}</li>`).join('\n');
+    return `
+      <!-- Course ${idx + 1}: ${c.name} -->
+      <div class="course-card reveal" data-category="${c.category}">
+        <span class="badge">${escapeHtml(c.badge)}</span>
+        <div class="course-top">
+          <h3>${escapeHtml(c.name)}</h3>
+          <span class="duration">${escapeHtml(c.duration)}</span>
+        </div>
+        <p class="desc">${escapeHtml(c.description.en)}</p>
+        <div class="meta-row">
+          <div><span class="meta-label">Instructor</span><p><strong>${escapeHtml(c.instructorName)}</strong></p></div>
+          <div><span class="meta-label">Schedule &amp; Timing</span><p>${escapeHtml(c.schedule)}</p></div>
+        </div>
+        <div class="meta-row" style="margin-top:10px;">
+          <div><span class="meta-label">Monthly Tuition</span><p><strong style="color:var(--emerald);">${feeStr}</strong> <small>${admStr}</small></p></div>
+          <div><span class="meta-label">Eligibility</span><p>${escapeHtml(c.eligibility)}</p></div>
+        </div>
+        <ul class="benefits" style="margin-top:16px;">
+${topicsHtml}
+        </ul>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="${site.contact.whatsappUrl}?text=${encodeURIComponent(c.whatsappText)}" target="_blank" rel="noopener" class="btn btn--gold" style="flex:1;min-width:140px;justify-content:center;font-size:0.85rem;padding:9px 16px;">
+            <span>Enrol on WhatsApp</span>
+          </a>
+          <a href="#admissions" class="btn btn--secondary" style="font-size:0.85rem;padding:9px 16px;">
+            <span>Apply Online</span>
+          </a>
+          <a href="/courses/${slug}/" class="p2-syllabus-link" style="font-size:0.85rem;padding:9px 14px;border:1px solid var(--border-gold);border-radius:6px;color:var(--emerald-deep);font-weight:600;text-decoration:none;">Full Syllabus →</a>
+        </div>
+      </div>`;
+  }).join('\n');
+
+  out = out.replace(
+    /<div class="courses-grid" id="coursesGrid">[\s\S]*?<\/div>\s*<\/div>\s*<\/section>\s*\n*<!-- ============================================================\s*\n\s*BATCH TIMINGS/,
+    `<div class="courses-grid" id="coursesGrid">\n${rebuiltCards}\n\n    </div>\n  </div>\n</section>\n\n<!-- ============================================================\n     BATCH TIMINGS`
+  );
+
+  // 4. Revert batch timing cards in #timings-fees & JS tzSelect origTimings cleanly to 7–9 AM, 2–4 PM, 6–8 PM IST
+  out = out.replace(
+    /<div class="timings-grid reveal">[\s\S]*?<\/div>\s*<p class="timings-note">/,
+    `<div class="timings-grid reveal">
+      <div class="timing-card">
+        <span class="timing-label" data-i18n="morning_batch">Morning Batch</span>
+        <span class="timing-value">7:00 AM – 9:00 AM <small>IST</small></span>
+        <p>Suited to students before school or household duties begin.</p>
+      </div>
+      <div class="timing-card">
+        <span class="timing-label" data-i18n="afternoon_batch">Afternoon Batch</span>
+        <span class="timing-value">2:00 PM – 4:00 PM <small>IST</small></span>
+        <p>A quieter midday slot, popular with homemakers and younger students.</p>
+      </div>
+      <div class="timing-card">
+        <span class="timing-label" data-i18n="evening_batch">Evening Batch</span>
+        <span class="timing-value">6:00 PM – 8:00 PM <small>IST</small></span>
+        <p>Our most popular slot for working students and international time zones.</p>
+      </div>
+    </div>
+    <p class="timings-note">`
+  );
+
+  out = out.replace(
+    /var origTimings = \[[\s\S]*?\];/,
+    `var origTimings = [\n    { label: '7:00 AM – 9:00 AM', start: 7, end: 9 },\n    { label: '2:00 PM – 4:00 PM', start: 14, end: 16 },\n    { label: '6:00 PM – 8:00 PM', start: 18, end: 20 }\n  ];`
+  );
+
+  // 5. Update schedule table Level N of 5 labels in #timings-fees
+  out = out
+    .replace(/Rabiya \(Alimah Foundation\)/g, 'Rabiya — Level 1 of 5')
+    .replace(/Ula \(Alimah Year 1\)/g, 'Ula — Level 2 of 5')
+    .replace(/Aidadiya \(Alimah Year 2\)/g, 'Aidadiya — Level 3 of 5')
+    .replace(/Salisa \(Alimah Year 3\)/g, 'Salisa — Level 4 of 5')
+    .replace(/Khamsa \(Alimah Final Year — Sanad\)/g, 'Khamsa — Level 5 of 5 (Sanad)')
+    .replace(/Alimah Year 5 \(Sanad\)/g, 'Level 5 of 5 (Sanad)');
+
+  // 6. Rebuild #courseSelect options using Level 1 of 5 .. Level 5 of 5 (Sanad)
+  const optsHtml = [
+    `<option value="" data-i18n="select_default">Select a course</option>`,
+    ...courses.map(c => {
+      const f = c.monthlyFee === 0 ? '100% FREE' : `₹${c.monthlyFee}/mo`;
+      return `    <option value="${escapeHtml(c.fullName)}">${escapeHtml(c.fullName)} — ${f}</option>`;
+    })
+  ].join('\n');
+  out = out.replace(
+    /<select id="courseSelect" name="courseSelect" required aria-describedby="courseSelectErr">[\s\S]*?<\/select>/,
+    `<select id="courseSelect" name="courseSelect" required aria-describedby="courseSelectErr">\n${optsHtml}\n              </select>`
+  );
+
+  // 7. Update prospectus modal (Level 1-5 & merged Deeniyat wording) + Ustadah card Khamsa label + currData display
+  out = out
+    .replace(/Aalimah Course \(Darse Nizami\) — 5 Years/g, 'Aalimah Course (Darse Nizami — Level 1 to Level 5 Sanad)')
+    .replace(/>Kids &amp; Adult Deeniyat</g, '>Foundational Deeniyat &amp; Madani Qaida<')
+    .replace(/\(Approx\. conversion as of Dec 2026 — TODO-CONFIRM exact FX at enrollment\)/g, '(Approx. conversion — exact fee confirmed at enrollment)');
+
+  // 8. Language switcher: UR/HI navigate to /ur/ and /hi/; AR/KN keep on-page applyLang + read ?lang=ar|kn
+  out = out.replace(
+    /function applyLang\(lang\) \{[\s\S]*?var dir = RTL_LANGS\.indexOf\(lang\) !== -1 \? 'rtl' : 'ltr';/,
+    `function applyLang(lang, isClick) {\n    if (isClick && (lang === 'ur' || lang === 'hi')) {\n      window.location.href = '/' + lang + '/';\n      return;\n    }\n    var T = window.TRANSLATIONS;\n    if (!T) return;\n    var dir = RTL_LANGS.indexOf(lang) !== -1 ? 'rtl' : 'ltr';`
+  );
+  out = out.replace(
+    /btn\.addEventListener\('click', function\(\) \{ applyLang\(btn\.getAttribute\('data-lang'\)\); \}\);/g,
+    `btn.addEventListener('click', function() { applyLang(btn.getAttribute('data-lang'), true); });`
+  );
+  out = out.replace(
+    /if \(saved !== 'en' && window\.TRANSLATIONS\) applyLang\(saved\);/,
+    `var qLang = ''; try { qLang = new URLSearchParams(window.location.search).get('lang') || ''; } catch(e) {}\n    if (qLang === 'ar' || qLang === 'kn') saved = qLang;\n    if ((saved === 'ar' || saved === 'kn') && window.TRANSLATIONS) applyLang(saved, false);`
+  );
+
+  return out;
+}
+
 function run() {
   console.log(`🏗️ Building Madarsa Tus Salikat Lil Banat (PREVIEW=${PREVIEW ? '1' : '0'})...`);
   const data = loadSiteData(ROOT);
@@ -98,7 +260,8 @@ function run() {
   const generatedPages = [
     ...buildAllCoursePages(ROOT, data),
     ...buildInfoPages(data),
-    ...buildSeasonal2027Pages(data)
+    ...buildSeasonal2027Pages(data),
+    ...buildLocalizedPages(data)
   ].map(p => {
     const m = getMeta(p.path);
     return {
@@ -113,7 +276,7 @@ function run() {
   const indexableEntries = [];
   const reportRows = [];
 
-  // 1. Render all 34 generated clean-URL pages into ROOT
+  // 1. Write all generated EN, UR & HI pages
   for (const page of generatedPages) {
     const hasUstadhaTodo = /TODO-REVIEW-BY-USTADHA/.test(
       [page.bodyHtml, page.scholarReviewNote || '', ...(page.faqs || []).map(f => f.q + ' ' + f.a)].join('\n')
@@ -125,13 +288,13 @@ function run() {
     ensureDir(path.dirname(outFile));
     fs.writeFileSync(outFile, rendered, 'utf8');
 
-    const words = countWords(rendered);
     reportRows.push({
       url: page.path,
+      lang: page.lang || 'en',
       indexable: effectiveIndex,
       ustadhaTodo: hasUstadhaTodo,
       lastUpdated: page.lastUpdatedIso,
-      words
+      words: countWords(rendered)
     });
 
     if (effectiveIndex) {
@@ -144,7 +307,7 @@ function run() {
     }
   }
 
-  // 2. Refresh the 8 existing standalone guides (preserving URLs, original content & exact FAQPage match)
+  // 2. Refresh 8 existing standalone guides (preserving URLs, original text & matching FAQPage JSON-LD)
   for (const [fileName, cfg] of Object.entries(EXISTING_GUIDE_UPDATES)) {
     const urlPath = '/' + fileName;
     const m = getMeta(urlPath);
@@ -152,21 +315,21 @@ function run() {
     if (!fs.existsSync(filePath)) continue;
     let raw = fs.readFileSync(filePath, 'utf8');
 
-    // Remove previous expansion for idempotency
     raw = raw.replace(/\s*<!-- Phase 2 Guide Expansion -->[\s\S]*?<!-- \/Phase 2 Guide Expansion -->/g, '');
-
-    // Update dateModified from data/pages.json
     raw = raw.replace(/"dateModified":\s*"[^"]+"/g, `"dateModified": "${m.lastUpdated}"`);
 
-    // Relabel Zakat sample defaults cleanly without unverified as-of date
     if (fileName === 'zakat-calculator.html') {
       raw = raw.replace(
         /<span class="card-badge" id="rateAsOfBadge">[^<]+<\/span>/,
-        '<span class="card-badge" id="rateAsOfBadge">Sample Defaults (TODO-CONFIRM)</span>'
+        '<span class="card-badge" id="rateAsOfBadge">Sample Defaults</span>'
       );
       raw = raw.replace(
-        /Editable gold &amp; silver rates: pre-filled with reference INR defaults as of <strong>[^<]+<\/strong>[^<]+<mark[^>]*>TODO-CONFIRM<\/mark>[^<]+<span class="unit-label">[^<]+<\/span>[^<]+/,
-        'Sample default rates pre-filled (<mark style="background:rgba(201,162,75,0.2);padding:0 4px;border-radius:3px;">TODO-CONFIRM</mark>) — please enter your local jeweller\'s current rate per <span class="unit-label">per gram</span> before finalizing.'
+        /Sample default rates pre-filled[\s\S]*?<\/p>/,
+        'Sample default rates pre-filled — please enter your local jeweller\'s current rate per <span class="unit-label">per gram</span> before finalizing.</p>'
+      );
+      raw = raw.replace(
+        /const ZAKAT_RATE_CONFIG = \{[\s\S]*?\};/,
+        'const ZAKAT_RATE_CONFIG = {"status":"Sample Defaults","currency":"INR","unit":"grams","gold24PerGram":7200,"silverPerGram":90,"nisabGrams":{"gold":87.48,"silver":612.36},"note":"Sample default rates pre-filled. Please edit with your local jeweller rates."};'
       );
     }
 
@@ -188,7 +351,8 @@ function run() {
       ? ' style="margin-top:24px;padding:24px;background:#FFFFFF;border:1px solid rgba(201,162,75,0.4);border-radius:12px;"'
       : ' style="margin-top:24px;"';
 
-    const expansionBlock = `\n    <!-- Phase 2 Guide Expansion -->\n    <${wrapperTag} class="${wrapperClass}"${cardStyle}>\n      <h2>Related Courses &amp; Madrasa Resources</h2>\n      <p>${cfg.introText}</p>\n      <p><em>Last updated: <time datetime="${m.lastUpdated}">${escapeHtml(m.lastUpdatedLabel)}</time></em></p>\n      <p>${cfg.courseLinksHtml}</p>${visibleFaqHtml}\n    </${wrapperTag}>\n    <!-- /Phase 2 Guide Expansion -->\n`;
+    const cleanIntro = cfg.introText.replace(/\s*\(<strong>TODO-CONFIRM<\/strong>\)/g, '');
+    const expansionBlock = `\n    <!-- Phase 2 Guide Expansion -->\n    <${wrapperTag} class="${wrapperClass}"${cardStyle}>\n      <h2>Related Courses &amp; Madrasa Resources</h2>\n      <p>${cleanIntro}</p>\n      <p><em>Last updated: <time datetime="${m.lastUpdated}">${escapeHtml(m.lastUpdatedLabel)}</time></em></p>\n      <p>${cfg.courseLinksHtml}</p>${visibleFaqHtml}\n    </${wrapperTag}>\n    <!-- /Phase 2 Guide Expansion -->\n`;
 
     if (raw.includes('<!-- Call to Action Banner -->')) {
       raw = raw.replace('<!-- Call to Action Banner -->', expansionBlock + '\n    <!-- Call to Action Banner -->');
@@ -201,20 +365,14 @@ function run() {
     }
 
     fs.writeFileSync(filePath, raw, 'utf8');
-    const words = countWords(raw);
-    reportRows.push({ url: urlPath, indexable: effectiveIndex, ustadhaTodo: hasUstadhaTodo, lastUpdated: m.lastUpdated, words });
+    reportRows.push({ url: urlPath, lang: 'en', indexable: effectiveIndex, ustadhaTodo: hasUstadhaTodo, lastUpdated: m.lastUpdated, words: countWords(raw) });
 
     if (effectiveIndex) {
-      indexableEntries.push({
-        loc: urlPath,
-        lastmod: m.lastUpdated,
-        changefreq: 'monthly',
-        priority: '0.9'
-      });
+      indexableEntries.push({ loc: urlPath, lastmod: m.lastUpdated, changefreq: 'monthly', priority: '0.9' });
     }
   }
 
-  // 3. Enforce robots + lastUpdated on trust.html & verify.html from data/pages.json
+  // 3. Enforce robots + dateModified on trust.html & verify.html
   for (const utilFile of ['trust.html', 'verify.html']) {
     const utilPath = path.join(ROOT, utilFile);
     if (!fs.existsSync(utilPath)) continue;
@@ -225,46 +383,26 @@ function run() {
     raw = setRobotsMeta(raw, effectiveIndex);
     raw = raw.replace(/"dateModified":\s*"[^"]+"/g, `"dateModified": "${m.lastUpdated}"`);
     fs.writeFileSync(utilPath, raw, 'utf8');
-    reportRows.push({ url: '/' + utilFile, indexable: effectiveIndex, ustadhaTodo: hasUstadhaTodo, lastUpdated: m.lastUpdated, words: countWords(raw) });
-    if (effectiveIndex) {
-      indexableEntries.push({ loc: '/' + utilFile, lastmod: m.lastUpdated, changefreq: 'monthly', priority: '0.6' });
-    }
+    reportRows.push({ url: '/' + utilFile, lang: 'en', indexable: effectiveIndex, ustadhaTodo: hasUstadhaTodo, lastUpdated: m.lastUpdated, words: countWords(raw) });
   }
 
-  // 4. Update index.html: align FAQPage #8 with visible #faq-btn-8, update robots & hub links directory
+  // 4. Update index.html: courses, Level 1-5 numbering, original batch windows/tzSelect, FAQPage parity, hreflang, language toggle, hub directory
   const homeMeta = getMeta('/');
   const indexPath = path.join(ROOT, 'index.html');
   let idxHtml = fs.readFileSync(indexPath, 'utf8');
+  idxHtml = updateIndexCoursesAndTimings(idxHtml, data);
 
-  // Fix FAQPage JSON-LD mismatch (#8) so JSON-LD strictly mirrors visible #faq (CRLF-safe)
   idxHtml = idxHtml.replace(
     /"name":\s*"Do you provide Islamic guidance for Umrah and Hajj for women\?",\s*"acceptedAnswer":\s*\{\s*"@type":\s*"Answer",\s*"text":\s*"[^"]+"\s*\}/,
     `"name": "Is the mobile app available for iPhone?",\n          "acceptedAnswer": {\n            "@type": "Answer",\n            "text": "Our official Android app (v1.0.13) is available for direct secure install (APK download) from our website with full auto-updates, with Google Play release in progress. iOS students can access all courses via the web platform."\n          }`
   );
   idxHtml = idxHtml.replace(
-    /"text":\s*"Yes\. Our madrasa is exclusively for girls and women, at every level of instruction, from foundational Quranic studies and Deeniyat through the 5-year Darse Nizami \(Aalimah Course\)\."/,
-    `"text": "Yes. Our madrasa is exclusively for girls and women, at every level of instruction, from foundational Madani Qaida & Short Courses through Darse Nizami (5-Level Aalimah curriculum)."`
+    /"text":\s*"Yes\. Our madrasa is exclusively for girls and women, at every level of instruction,[^"]+"/,
+    `"text": "Yes. Our madrasa is exclusively for girls and women, at every level of instruction, from foundational Madani Qaida & Free Short Courses through Darse Nizami (Level 1 to Level 5 Sanad)."`
   );
 
-  // Clean & rebuild homepage hub links cleanly inside <main>
   idxHtml = idxHtml.replace(/\s*<!-- Phase 2 Hub Links Directory -->[\s\S]*?<!-- \/Phase 2 Hub Links Directory -->/g, '');
-  idxHtml = idxHtml.replace(/\s*<a href="\/courses\/[^"]+" class="p2-syllabus-link"[^>]*>[^<]+<\/a>/g, '');
   idxHtml = idxHtml.replace(/\s*<a href="\/ustadhas\/[^"]+" class="p2-ustadha-link"[^>]*>[^<]+<\/a>/g, '');
-
-  courses.forEach(c => {
-    const slug = COURSE_SLUG_MAP[c.id];
-    const marker = `<!-- Course ${courses.indexOf(c) + 1}: ${c.name} -->`;
-    const cIdx = idxHtml.indexOf(marker);
-    if (cIdx !== -1) {
-      const applyOnlineSnippet = `<a href="#admissions" class="btn btn--secondary" style="font-size:0.85rem;padding:9px 16px;">`;
-      const applyPos = idxHtml.indexOf(applyOnlineSnippet, cIdx);
-      if (applyPos !== -1 && applyPos - cIdx < 2500) {
-        const endBtn = idxHtml.indexOf('</a>', applyPos) + 4;
-        const syllabusLink = `\n          <a href="/courses/${slug}/" class="p2-syllabus-link" style="font-size:0.85rem;padding:9px 14px;border:1px solid var(--border-gold);border-radius:6px;color:var(--emerald-deep);font-weight:600;text-decoration:none;">Full Syllabus →</a>`;
-        idxHtml = idxHtml.slice(0, endBtn) + syllabusLink + idxHtml.slice(endBtn);
-      }
-    }
-  });
 
   teachers.forEach(t => {
     const tSlug = TEACHER_SLUG_MAP[t.id];
@@ -303,10 +441,8 @@ function run() {
     `<a href="/fees-and-timings/">Fees &amp; Timings</a>`,
     `<a href="/faq/">Full FAQ</a>`,
     `<a href="/contact/">Contact Desk</a>`,
-    `<a href="/ustadhas/">Faculty Directory</a>`,
-    `<a href="/mobile-app/">Android APK App</a>`,
-    `<a href="/donate/">Support / Donate</a>`,
-    `<a href="/vision-2030/">Vision 2030</a>`,
+    `<a href="/ur/">اردو صفحہ</a>`,
+    `<a href="/hi/">हिन्दी पृष्ठ</a>`,
     `<a href="/trust.html">Trust Overview</a>`,
     `<a href="/privacy-policy/">Privacy Policy</a>`,
     `<a href="/terms/">Terms of Service</a>`,
@@ -332,7 +468,7 @@ function run() {
         <p>${guideLinks}</p>
       </div>
       <div style="background:var(--white);padding:20px;border-radius:10px;border:1px solid var(--border-gold-soft);">
-        <h3 style="color:var(--emerald-deep);font-size:1.05rem;margin-bottom:8px;">Institution &amp; Policies</h3>
+        <h3 style="color:var(--emerald-deep);font-size:1.05rem;margin-bottom:8px;">Institution, Languages &amp; Policies</h3>
         <p>${infoLinks}</p>
       </div>
     </div>
@@ -346,13 +482,11 @@ function run() {
   fs.writeFileSync(indexPath, idxHtml, 'utf8');
   const homeWords = countWords(idxHtml);
 
-  // Add homepage first to sitemap list
+  // 5. Generate sitemap.xml strictly from indexable (index: true & zero TODO-REVIEW-BY-USTADHA) URLs
   const sitemapUrls = [
     { loc: '/', lastmod: homeMeta.lastUpdated, changefreq: 'weekly', priority: '1.0' },
     ...indexableEntries
   ];
-
-  // Ensure deterministic ordering matching data/pages.json
   const orderMap = new Map(pagesMeta.pages.map((p, idx) => [p.path, idx]));
   sitemapUrls.sort((a, b) => (orderMap.get(a.loc) ?? 999) - (orderMap.get(b.loc) ?? 999));
 
@@ -373,7 +507,7 @@ ${sitemapEntriesXml}
 `;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  // 5. Build clean public dist/ EXCLUDING scripts/, data/, src/, tests/, node_modules/, *.md
+  // 6. Build clean public dist/ EXCLUDING scripts/, data/, src/, tests/, node_modules/, *.md
   if (fs.existsSync(DIST)) {
     fs.rmSync(DIST, { recursive: true, force: true });
   }
@@ -388,21 +522,27 @@ ${sitemapEntriesXml}
   ];
   rootPublicFiles.forEach(f => {
     const srcF = path.join(ROOT, f);
-    if (fs.existsSync(srcF)) fs.copyFileSync(srcF, path.join(DIST, f));
+    if (!fs.existsSync(srcF)) return;
+    if (f.endsWith('.html')) {
+      const content = fs.readFileSync(srcF, 'utf8');
+      fs.writeFileSync(path.join(DIST, f), sanitizePublicHtmlForDist(content), 'utf8');
+    } else {
+      fs.copyFileSync(srcF, path.join(DIST, f));
+    }
   });
 
   const publicDirs = [
     'assets', 'courses', 'ustadhas', 'about', 'admissions', 'fees-and-timings',
     'faq', 'contact', 'mobile-app', 'donate', 'vision-2030', 'privacy-policy',
     'terms', 'donation-policy', 'ramadan-2027-womens-guide', 'sadaqah-fitr-and-eid-guide',
-    'hajj-2027-womens-guide', 'islamic-new-year-1449-muharram-ashura'
+    'hajj-2027-womens-guide', 'islamic-new-year-1449-muharram-ashura', 'ur', 'hi'
   ];
   publicDirs.forEach(d => {
     const srcD = path.join(ROOT, d);
     if (fs.existsSync(srcD)) copyDir(srcD, path.join(DIST, d));
   });
 
-  console.log(`\n=== PHASE 2 CLEANUP AUDIT (PREVIEW=${PREVIEW ? '1' : '0'}) ===`);
+  console.log(`\n=== PHASE 2 CLEANUP + PHASE 3 BUILD (PREVIEW=${PREVIEW ? '1' : '0'}) ===`);
   console.log(`Homepage (/): ${homeWords} words | indexable=${homeMeta.index} | lastUpdated=${homeMeta.lastUpdated}`);
   console.table(reportRows);
   const indexableCount = sitemapUrls.length;

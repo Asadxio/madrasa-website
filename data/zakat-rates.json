@@ -1,6 +1,5 @@
 {
-  "asOfDate": "2026-12-06",
-  "status": "TODO-CONFIRM",
+  "status": "Sample Defaults",
   "currency": "INR",
   "unit": "grams",
   "gold24PerGram": 7200,
@@ -9,5 +8,5 @@
     "gold": 87.48,
     "silver": 612.36
   },
-  "note": "Reference defaults as of 2026-12-06 (TODO-CONFIRM). Please edit with your local city's live 24K gold and silver rates per gram or per tola."
+  "note": "Sample default rates pre-filled. Please edit with your local jeweller's live 24K gold and silver rates per gram or per tola before calculating."
 }

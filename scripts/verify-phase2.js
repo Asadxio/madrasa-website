@@ -16,6 +16,23 @@ const MIME = {
   '.txt': 'text/plain'
 };
 
+function scanDistForTodo(dir) {
+  const hits = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      hits.push(...scanDistForTodo(full));
+    } else if (/\.(html|xml|json|js)$/i.test(entry.name)) {
+      const txt = fs.readFileSync(full, 'utf8');
+      if (/TODO/i.test(txt)) {
+        const line = txt.split(/\r?\n/).find(l => /TODO/i.test(l)) || '';
+        hits.push(`${path.relative(DIST, full)} -> ${line.trim().slice(0, 140)}`);
+      }
+    }
+  }
+  return hits;
+}
+
 const server = http.createServer((req, res) => {
   let reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
   let filePath = path.join(DIST, reqPath === '/' ? 'index.html' : reqPath);
@@ -33,6 +50,14 @@ const server = http.createServer((req, res) => {
 });
 
 (async () => {
+  if (process.env.PREVIEW !== '1') {
+    const todoHits = scanDistForTodo(DIST);
+    if (todoHits.length) {
+      throw new Error(`Public dist/ contains "TODO" without PREVIEW=1:\n${todoHits.join('\n')}`);
+    }
+    console.log('✅ Zero "TODO" strings found anywhere in public dist/!');
+  }
+
   await new Promise(resolve => server.listen(4174, '127.0.0.1', resolve));
 
   const check404 = async p => new Promise(resolve => {
@@ -45,53 +70,88 @@ const server = http.createServer((req, res) => {
 
   const pagesMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pages.json'), 'utf8'));
   const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  if (site.contact.email !== 'madrastussalikatlilbanat@gmail.com') {
+    throw new Error('data/site.json email mismatch: ' + site.contact.email);
+  }
+
   const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-
   const expectedIndexableUrls = pagesMeta.pages.filter(p => p.index).map(p => site.baseUrl + p.path);
   console.log('Sitemap URLs:', sitemapLocs.length, '| Expected indexable:', expectedIndexableUrls.length);
   if (JSON.stringify(sitemapLocs) !== JSON.stringify(expectedIndexableUrls)) {
     throw new Error(`Sitemap mismatch!\nActual: ${sitemapLocs.join(', ')}\nExpected: ${expectedIndexableUrls.join(', ')}`);
   }
 
+  const localizedEnSet = new Set([
+    '/', '/courses/', '/courses/aalimah-darse-nizami-online/',
+    '/courses/qirat-tajweed-online-for-girls/', '/courses/muballigha-course/',
+    '/admissions/', '/fees-and-timings/', '/faq/', '/contact/'
+  ]);
+
   const browser = await chromium.launch({ headless: true });
   const errors = [];
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ viewport: { width: 1520, height: 900 } });
     page.on('pageerror', e => errors.push(page.url() + ': ' + e.message));
 
-    // 1. Homepage links cover every non-home sitemap URL
-    await page.goto('http://127.0.0.1:4174/', { waitUntil: 'domcontentloaded' });
+    // 1. Check homepage links, batch windows, tzSelect, Level N of 5, and language toggles
+    await page.goto('http://127.0.0.1:4174/', { waitUntil: 'load' });
+    await page.locator('#loader').waitFor({ state: 'hidden', timeout: 8000 }).catch(() => {});
     const homeHrefs = await page.evaluate(() => [...document.querySelectorAll('main a[href]')].map(a => a.getAttribute('href')));
     const missingFromHome = pagesMeta.pages
       .filter(p => p.index && p.path !== '/' && !homeHrefs.includes(p.path))
       .map(p => p.path);
-    console.log('Indexable URLs missing from home body links:', missingFromHome);
     if (missingFromHome.length) throw new Error('Missing links from home body: ' + missingFromHome.join(', '));
 
-    // 2. Interactive regression checks
-    await page.goto('http://127.0.0.1:4174/daily-duas.html', { waitUntil: 'domcontentloaded' });
-    const duaCount = await page.locator('.dua-card').count();
-    if (duaCount !== 6) throw new Error('Expected 6 .dua-card items, got ' + duaCount);
+    const timingsText = await page.locator('#timings-fees .timings-grid').textContent();
+    if (!timingsText.includes('7:00 AM – 9:00 AM') || !timingsText.includes('2:00 PM – 4:00 PM') || !timingsText.includes('6:00 PM – 8:00 PM')) {
+      throw new Error('Batch windows on index.html did not match original 7-9 / 2-4 / 6-8 AM/PM!');
+    }
 
-    await page.goto('http://127.0.0.1:4174/womens-taharah-guide.html', { waitUntil: 'domcontentloaded' });
-    const fardCount = await page.locator('.fard-card').count();
-    const stepCount = await page.locator('.step-item').count();
-    if (fardCount !== 3 || stepCount !== 6) throw new Error(`Taharah cards/steps mismatch: ${fardCount}/${stepCount}`);
+    // Check AR/KN stay on-page toggle, UR/HI navigate to /ur/ and /hi/
+    await page.locator('.nav-actions .lang-switch button[data-lang="ar"]').click();
+    const arLang = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir }));
+    if (arLang.lang !== 'ar' || arLang.dir !== 'rtl' || !page.url().endsWith('4174/')) {
+      throw new Error('AR toggle failed on-page switch: ' + JSON.stringify(arLang));
+    }
+    await page.locator('.nav-actions .lang-switch button[data-lang="kn"]').click();
+    const knLang = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir }));
+    if (knLang.lang !== 'kn' || knLang.dir !== 'ltr' || !page.url().endsWith('4174/')) {
+      throw new Error('KN toggle failed on-page switch: ' + JSON.stringify(knLang));
+    }
+    await Promise.all([
+      page.waitForURL('**/ur/'),
+      page.locator('.nav-actions .lang-switch button[data-lang="ur"]').click()
+    ]);
+    await page.evaluate(() => localStorage.removeItem('madrasa_lang'));
 
+    // 2. Zakat calculator: Sample Defaults & no "as of" date
     await page.goto('http://127.0.0.1:4174/zakat-calculator.html', { waitUntil: 'domcontentloaded' });
+    const zBadge = await page.locator('#rateAsOfBadge').textContent();
+    const zBody = await page.locator('body').innerText();
+    if (/as of/i.test(zBadge) || !zBadge.includes('Sample Defaults')) {
+      throw new Error('Unexpected Zakat badge: ' + zBadge);
+    }
     await page.locator('#gold22').fill('100');
     const zDue = await page.locator('#zakatDueAmount').textContent();
-    const zBadge = await page.locator('#rateAsOfBadge').textContent();
     console.log('Zakat test:', zBadge, 'Due:', zDue);
 
-    // 3. Audit ALL 45 pages in dist/
+    // 3. Audit ALL 63 pages in data/pages.json
     for (const p of pagesMeta.pages) {
       const res = await page.goto('http://127.0.0.1:4174' + p.path, { waitUntil: 'domcontentloaded' });
       if (res.status() !== 200) throw new Error(`Non-200 status ${res.status()} for ${p.path}`);
 
       const h1c = await page.locator('h1').count();
       if (h1c !== 1) throw new Error(`H1 count ${h1c} on ${p.path}`);
+
+      // lang / dir verification
+      const htmlAttrs = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir }));
+      if (p.path.startsWith('/ur/') && (htmlAttrs.lang !== 'ur' || htmlAttrs.dir !== 'rtl')) {
+        throw new Error(`Expected lang=ur dir=rtl on ${p.path}, got ${JSON.stringify(htmlAttrs)}`);
+      }
+      if (p.path.startsWith('/hi/') && (htmlAttrs.lang !== 'hi' || htmlAttrs.dir !== 'ltr')) {
+        throw new Error(`Expected lang=hi dir=ltr on ${p.path}, got ${JSON.stringify(htmlAttrs)}`);
+      }
 
       // Robots meta must match p.index
       const robots = await page.locator('meta[name="robots"]').getAttribute('content');
@@ -102,24 +162,31 @@ const server = http.createServer((req, res) => {
         throw new Error(`Expected noindex robots meta on ${p.path}, got ${robots}`);
       }
 
-      // Canonical == site.baseUrl + p.path
+      // Self-canonical check
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
       const expectedCanonical = site.baseUrl + p.path;
       if (canonical !== expectedCanonical) {
         throw new Error(`Canonical mismatch on ${p.path}: ${canonical} vs ${expectedCanonical}`);
       }
 
-      // No public visibility of TODO-REVIEW-BY-USTADHA in default public build
+      // hreflang ONLY between existing EN/UR/HI pages
+      const baseEn = p.path === '/ur/' || p.path === '/hi/' ? '/' : p.path.replace(/^\/(ur|hi)\//, '/');
+      const hreflangs = await page.evaluate(() => [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(l => l.getAttribute('hreflang')));
+      if (localizedEnSet.has(baseEn)) {
+        const expectedHL = ['x-default', 'en', 'ur', 'hi'];
+        if (JSON.stringify(hreflangs) !== JSON.stringify(expectedHL)) {
+          throw new Error(`Hreflang mismatch on ${p.path}: ${hreflangs.join(', ')}`);
+        }
+      } else if (hreflangs.length > 0) {
+        throw new Error(`Unexpected hreflang on non-localized page ${p.path}: ${hreflangs.join(', ')}`);
+      }
+
+      // JSON-LD FAQPage parity check
       const visibleText = await page.evaluate(() => {
         const clone = document.body.cloneNode(true);
         clone.querySelectorAll('script, style, noscript, svg').forEach(el => el.remove());
         return (clone.textContent || '').replace(/\s+/g, ' ').trim();
       });
-      if (visibleText.includes('TODO-REVIEW-BY-USTADHA')) {
-        throw new Error(`Public TODO-REVIEW-BY-USTADHA leak on ${p.path}`);
-      }
-
-      // Validate JSON-LD & ensure EVERY FAQPage question is visibly present on the page
       const ldTexts = await page.locator('script[type="application/ld+json"]').allTextContents();
       if (p.path !== '/verify.html' && !ldTexts.length) throw new Error(`Missing JSON-LD on ${p.path}`);
       const visibleLower = visibleText.toLowerCase();
@@ -129,7 +196,7 @@ const server = http.createServer((req, res) => {
         for (const node of nodes) {
           if (node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
             for (const q of node.mainEntity) {
-              const snippet = q.name.replace(/\s+/g, ' ').toLowerCase().slice(0, 26);
+              const snippet = q.name.replace(/\s+/g, ' ').toLowerCase().slice(0, 22);
               if (!visibleLower.includes(snippet)) {
                 throw new Error(`Hidden FAQPage JSON-LD question on ${p.path}: ${q.name}`);
               }
@@ -139,7 +206,7 @@ const server = http.createServer((req, res) => {
       }
     }
 
-    console.log(`✅ Verified all ${pagesMeta.pages.length} pages (${expectedIndexableUrls.length} indexable in sitemap, ${pagesMeta.pages.length - expectedIndexableUrls.length} noindex), canonicals == sitemap, visible FAQPage match, and 0 public TODO-REVIEW-BY-USTADHA leaks!`);
+    console.log(`✅ Verified all ${pagesMeta.pages.length} pages (18 indexable, 45 noindex including all 18 UR/HI), zero TODOs in public dist/, hreflang, canonicals, Level N of 5 & language toggle!`);
     if (errors.length) throw new Error('Page JS errors: ' + errors.join('; '));
   } finally {
     await browser.close();

@@ -4,7 +4,7 @@ const { COURSE_SLUG_MAP, TEACHER_SLUG_MAP } = require('./course-guides');
 function buildInfoPages(data) {
   const { site, courses, teachers, events, pagesMeta } = data;
   const waUrl = site.contact.whatsappUrl;
-  const displayEmail = 'madrastussalikatlilbanat@gmail.com'; // TODO-CONFIRM vs data/site.json
+  const officialEmail = site.contact.email;
   const preview = process.env.PREVIEW === '1';
   const pages = [];
 
@@ -14,7 +14,11 @@ function buildInfoPages(data) {
     return found;
   };
 
-  // 1. /about/ (index: true — cleaned of all unverified claims)
+  const batchStartText = (site.batchStartDate && !/TODO/i.test(site.batchStartDate))
+    ? escapeHtml(site.batchStartDate)
+    : 'Announced upon admission consultation';
+
+  // 1. /about/ (index: true — cleaned of all unverified claims; ZERO TODO in public build)
   const aboutMeta = metaFor('/about/');
   pages.push({
     path: '/about/',
@@ -26,36 +30,36 @@ function buildInfoPages(data) {
     title: 'About Madarsa Tus Salikat Lil Banat | Online Girls Madrasa',
     description: 'About Madarsa Tus Salikat Lil Banat — an online, girls-only Islamic madrasa following Ahlus Sunnah wal Jama\'ah, Maslak Aala Hazrat & Hanafi Fiqh, based in Hubli.',
     h1: 'About Madarsa Tus Salikat Lil Banat (مدرسة السالكات للبنات)',
-    eyebrow: 'Institutional Profile • Girls-Only Online Madrasa',
+    eyebrow: 'Institutional Identity • Online Girls Madrasa',
     heroSubtitle: site.tagline,
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'About', url: '/about/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Who We Are</h2>
         <p><strong>${escapeHtml(site.name)}</strong> (${escapeHtml(site.nameArabic)}) is an online Islamic educational institution exclusively for girls and women, operating from Hubli, Karnataka, India and open to students in India and abroad.</p>
-        <p>Our instruction follows <strong>${escapeHtml(site.affiliation)}</strong>, delivering structured Islamic education in an online female-only classroom format across ${site.stats.coursesCount} listed courses taught by ${site.stats.facultyCount} named female Ustadahs.</p>
+        <p>Our instruction follows <strong>${escapeHtml(site.affiliation)}</strong> across ${site.stats.coursesCount} courses taught by ${site.stats.facultyCount} listed female Ustadahs.</p>
         <div class="info-grid">
           <div class="info-box"><small>Doctrinal Identity</small><strong>${escapeHtml(site.affiliation)}</strong></div>
           <div class="info-box"><small>Delivery Mode</small><strong>${escapeHtml(site.stats.mode)}</strong></div>
-          <div class="info-box"><small>Headquarters</small><strong>Bannarbas Road, Hubli, Karnataka, India</strong></div>
-          <div class="info-box"><small>Fee Structure</small><strong>${escapeHtml(site.policies.fees.nominalRange)} (Short Courses: ${escapeHtml(site.policies.fees.shortCourses)})</strong></div>
+          <div class="info-box"><small>Administration Office</small><strong>Bannarbas Road, Hubli, Karnataka, India</strong></div>
+          <div class="info-box"><small>Fee Policy</small><strong>${escapeHtml(site.policies.fees.nominalRange)} (Short Courses: ${escapeHtml(site.policies.fees.shortCourses)})</strong></div>
         </div>
-      </section>
-
-      <section class="content-card">
-        <h2>Pending Institutional Verification (TODO-CONFIRM)</h2>
-        <ul>
-          <li><strong>Founding Year &amp; Operational History:</strong> <em>TODO-CONFIRM</em> (exact founding date and verified student statistics are pending owner confirmation).</li>
-          <li><strong>Trust / Legal Registration:</strong> <em>${escapeHtml(site.registrationNo)}</em> — registration certificate and official trust deed details pending publication on our governance page.</li>
-          <li><strong>Board of Management &amp; Leadership Names:</strong> <em>TODO-CONFIRM</em> (verified leadership names, scholarly credentials, and institutional oversight committee details await owner confirmation).</li>
-          <li><strong>Classroom Safeguarding &amp; Recording Policy:</strong> Detailed written safeguarding &amp; recording retention guidelines: <em>TODO-CONFIRM</em>.</li>
-        </ul>
         <div class="related-links">
           <a href="/courses/">Explore All 12 Courses</a>
           <a href="/fees-and-timings/">Fees &amp; Timings</a>
           <a href="/admissions/">Admissions 2027</a>
           <a href="/contact/">Contact Administration</a>
         </div>
+      </section>
+
+      <section class="content-card" data-preview-only>
+        <h2>Pending Institutional Verification (TODO-CONFIRM)</h2>
+        <ul>
+          <li><strong>Founding Year &amp; Operational History:</strong> TODO-CONFIRM (founding date and verified student statistics pending owner confirmation).</li>
+          <li><strong>Trust / Legal Registration:</strong> ${escapeHtml(site.registrationNo)} — trust deed &amp; registration ID pending owner submission.</li>
+          <li><strong>Board of Management &amp; Leadership Names:</strong> TODO-CONFIRM (verified Principal &amp; Academic Director names pending).</li>
+          <li><strong>Written Safeguarding &amp; Recording Policy:</strong> TODO-CONFIRM.</li>
+        </ul>
       </section>`,
     faqs: [
       { q: 'Is Madarsa Tus Salikat Lil Banat exclusively for girls and women?', a: 'Yes. All classes and courses are designed exclusively for girls and women.' },
@@ -64,7 +68,7 @@ function buildInfoPages(data) {
     ]
   });
 
-  // 2. /ustadhas/ (index: false — noindex until owner supplies verified bios)
+  // 2. /ustadhas/ (index: false — noindex until owner supplies real bios)
   const teacherCards = teachers.map(t => {
     const slug = TEACHER_SLUG_MAP[t.id];
     const courseLinks = t.assignedCourses.map(cid => {
@@ -75,13 +79,13 @@ function buildInfoPages(data) {
       <article class="content-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
           <div>
-            <small style="color:var(--gold-accessible);font-weight:700;text-transform:uppercase;">${escapeHtml(t.role)}</small>
+            <small style="color:var(--gold-accessible);font-weight:700;">${escapeHtml(t.role)}</small>
             <h2 style="border:none;padding:0;margin:4px 0;"><a href="/ustadhas/${slug}/" style="color:var(--emerald-deep);text-decoration:none;">${escapeHtml(t.name)}</a></h2>
           </div>
-          <a href="/ustadhas/${slug}/" class="btn-outline-dark" style="padding:6px 14px;font-size:0.82rem;">Teacher Record &rarr;</a>
+          <a href="/ustadhas/${slug}/" class="btn-outline-dark" style="padding:6px 14px;font-size:0.82rem;">View Courses Taught &rarr;</a>
         </div>
-        <p style="font-size:0.9rem;"><strong>Subjects Taught:</strong> ${t.specializations.map(escapeHtml).join(' • ')}</p>
-        <p style="font-size:0.86rem;color:var(--charcoal-soft);"><strong>Biography &amp; Verified Qualifications:</strong> <em>TODO-CONFIRM (pending owner-supplied profile)</em>.</p>
+        <p style="font-size:0.9rem;"><strong>Subjects:</strong> ${t.specializations.map(escapeHtml).join(' • ')}</p>
+        <p data-preview-only style="font-size:0.86rem;color:var(--charcoal-soft);"><strong>Biography &amp; Qualifications:</strong> TODO-CONFIRM (pending owner-supplied profile).</p>
         <div style="margin-top:8px;">${courseLinks}</div>
       </article>`;
   }).join('');
@@ -95,23 +99,24 @@ function buildInfoPages(data) {
     lastUpdatedIso: uHubMeta.lastUpdated,
     preview,
     title: 'Faculty Directory (Ustadahs) | Madarsa Tus Salikat Lil Banat',
-    description: 'Directory of assigned female Ustadahs and courses taught at Madarsa Tus Salikat Lil Banat.',
+    description: 'Listed female Ustadahs and assigned courses at Madarsa Tus Salikat Lil Banat.',
     h1: 'Faculty Directory (Assigned Ustadahs)',
-    eyebrow: 'Teaching Assignments • Notice: Verified Bios TODO-CONFIRM',
-    heroSubtitle: 'Listed names, assigned subjects, and 2027 course schedules from our course catalog.',
+    eyebrow: 'Teaching Assignments',
+    heroSubtitle: 'Listed faculty names, subjects, and assigned 2027 courses.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Ustadahs', url: '/ustadhas/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Course Assignments</h2>
-        <p>The four teachers listed below are assigned to live online courses in <code>data/courses.json</code>. Detailed biographies and verified Sanad/certification records are pending owner confirmation (<em>TODO-CONFIRM</em>); this directory is marked <code>noindex</code> until confirmed bios are supplied.</p>
+        <p>The four female Ustadahs listed below teach our 12 official courses.</p>
+        <p data-preview-only><em>Detailed biographies and verified certificates: TODO-CONFIRM (page remains noindex until real bios are supplied).</em></p>
       </section>
       ${teacherCards}`,
     faqs: [
-      { q: 'Are live classes taught by the listed female Ustadahs?', a: 'Yes, each listed course in our catalog specifies its assigned female instructor.' }
+      { q: 'Which female Ustadahs teach the listed courses?', a: 'Ustadha Salika Sumra Fatma, Ustadha Salika Firdous Banu, Ustadha Afnaz Razviya, and Ustadha Anjum Razviya.' }
     ]
   });
 
-  // 2b. Individual Ustadha Profile Pages (4 pages, reduced strictly to name, subjects, courses taught + noindex)
+  // 2b. Individual Ustadha Profile Pages (4 pages — name, subjects, courses taught ONLY + noindex)
   teachers.forEach(t => {
     const slug = TEACHER_SLUG_MAP[t.id];
     const uPath = `/ustadhas/${slug}/`;
@@ -125,14 +130,13 @@ function buildInfoPages(data) {
 
     const tBody = `
       <section class="content-card">
-        <h2>Faculty Assignment Summary</h2>
+        <h2>Faculty Profile</h2>
         <div class="info-grid">
           <div class="info-box"><small>Name</small><strong>${escapeHtml(t.name)}</strong></div>
-          <div class="info-box"><small>Assigned Role</small><strong>${escapeHtml(t.role)}</strong></div>
-          <div class="info-box"><small>Subjects / Focus</small><strong>${t.specializations.map(escapeHtml).join(', ')}</strong></div>
-          <div class="info-box"><small>Verified Bio &amp; Credentials</small><strong>TODO-CONFIRM (Pending Owner Details)</strong></div>
+          <div class="info-box"><small>Role</small><strong>${escapeHtml(t.role)}</strong></div>
+          <div class="info-box"><small>Subjects Taught</small><strong>${t.specializations.map(escapeHtml).join(', ')}</strong></div>
+          <div class="info-box" data-preview-only><small>Bio &amp; Credentials</small><strong>TODO-CONFIRM (Pending real bio)</strong></div>
         </div>
-        <p><strong>Notice:</strong> Detailed biography, institution of graduation, years of experience, and qualification documents will be added once verified by administration (<em>TODO-CONFIRM</em>).</p>
       </section>
 
       <section class="content-card">
@@ -159,7 +163,7 @@ function buildInfoPages(data) {
       lastUpdatedIso: uMeta.lastUpdated,
       preview,
       title: `${t.name} | Assigned Courses & Subjects | MSLB`,
-      description: `Course assignment record for ${t.name} (${t.role}) at Madarsa Tus Salikat Lil Banat.`,
+      description: `Courses and subjects taught by ${t.name} (${t.role}) at Madarsa Tus Salikat Lil Banat.`,
       h1: t.name,
       eyebrow: t.role,
       heroSubtitle: `Subjects: ${t.specializations.join(' • ')}`,
@@ -184,7 +188,7 @@ function buildInfoPages(data) {
   // 3. /admissions/ (index: true)
   const courseOpts = courses.map(c => {
     const fee = c.monthlyFee === 0 ? '100% FREE' : `₹${c.monthlyFee}/mo`;
-    return `<option value="${escapeHtml(c.fullName)}">${escapeHtml(c.name)} (${escapeHtml(c.duration)}) — ${fee}</option>`;
+    return `<option value="${escapeHtml(c.fullName)}">${escapeHtml(c.fullName)} — ${fee}</option>`;
   }).join('\n');
 
   const admMeta = metaFor('/admissions/');
@@ -196,21 +200,21 @@ function buildInfoPages(data) {
     lastUpdatedIso: admMeta.lastUpdated,
     preview,
     title: '2027 Online Admissions | Girls Madrasa | MSLB',
-    description: 'Admissions Open 2027 at Madarsa Tus Salikat Lil Banat. Submit an inquiry for Darse Nizami, Muballigha, Qirat, Madani Qaida or Free Short Courses. Free Demo Class available.',
+    description: 'Admissions Open 2027 at Madarsa Tus Salikat Lil Banat. Submit an inquiry for Darse Nizami (Level 1 to Level 5 Sanad), Muballigha, Qirat, Madani Qaida or Free Short Courses.',
     h1: 'Admissions Open 2027 — Girls-Only Islamic Studies',
     eyebrow: 'Online Enrolment • 2027 Cycle',
-    heroSubtitle: 'Factual admission process, Free Demo Class booking, and online application form.',
+    heroSubtitle: 'Simple online inquiry, trial classes before confirmation, and transparent fees.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Admissions', url: '/admissions/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Admission Steps (2027 Cycle)</h2>
-        <p><strong>2027 Batch Start Date:</strong> <em>${escapeHtml(site.batchStartDate)}</em></p>
-        <p><strong>Trial Class Policy:</strong> ${escapeHtml(site.policies.trial.description)}</p>
+        <p><strong>2027 Upcoming Batch:</strong> ${batchStartText} <span data-preview-only>(batchStartDate: TODO-CONFIRM)</span></p>
+        <p><strong>Trial Policy:</strong> ${escapeHtml(site.policies.trial.description)}</p>
         <ol>
-          <li><strong>Submit Inquiry Form or WhatsApp Message:</strong> Provide student name, age, WhatsApp number, and desired course.</li>
-          <li><strong>Administration Consultation:</strong> Our desk responds during office hours (Mon–Sat, 10:00 AM–7:00 PM IST; exact response SLA: <em>TODO-CONFIRM</em>) to discuss course suitability, fees (${escapeHtml(site.policies.fees.nominalRange)} or Free Short Courses), and scholarship fee waiver eligibility.</li>
-          <li><strong>Placement &amp; Free Demo Class:</strong> Complete placement assessment where applicable and attend a Free Demo Class.</li>
-          <li><strong>Enrolment Confirmation:</strong> Confirmed students receive class access details from administration (exact classroom platform/recording rules: <em>TODO-CONFIRM</em>).</li>
+          <li><strong>Submit Inquiry Form or WhatsApp Message:</strong> Provide student name, age, WhatsApp number, and preferred course.</li>
+          <li><strong>Administration Consultation:</strong> Our desk responds during office hours (Mon–Sat, 10:00 AM–7:00 PM IST) to discuss course placement, nominal fees (${escapeHtml(site.policies.fees.nominalRange)} or Free Short Courses), and scholarship fee waiver eligibility.</li>
+          <li><strong>Placement Assessment &amp; Trial Class:</strong> Complete placement check where applicable and attend trial classes before finalizing enrollment.</li>
+          <li><strong>Enrolment Confirmation:</strong> Confirmed students receive class access details directly from administration.</li>
         </ol>
       </section>
 
@@ -245,24 +249,24 @@ function buildInfoPages(data) {
           </div>
           <div>
             <label for="admCountry" style="display:block;font-weight:600;margin-bottom:4px;">City, Country &amp; Preferred Timing</label>
-            <input id="admCountry" name="locationAndTiming" type="text" placeholder="City, Country &amp; Morning / Midday / Evening slot" style="width:100%;padding:10px;border:1px solid #C8C0AF;border-radius:8px;">
+            <input id="admCountry" name="locationAndTiming" type="text" placeholder="City, Country &amp; Morning / Afternoon / Evening slot" style="width:100%;padding:10px;border:1px solid #C8C0AF;border-radius:8px;">
           </div>
           <div>
             <label for="admNotes" style="display:block;font-weight:600;margin-bottom:4px;">Questions or Previous Study (Optional)</label>
             <textarea id="admNotes" name="message" rows="3" style="width:100%;padding:10px;border:1px solid #C8C0AF;border-radius:8px;"></textarea>
           </div>
-          <p style="font-size:0.82rem;color:var(--charcoal-soft);">We collect only the information needed to process admissions and respond to inquiries (name, age, contact number, and course preference). Details are used solely by our administration team.</p>
+          <p style="font-size:0.82rem;color:var(--charcoal-soft);">We collect only the information needed to process admissions and respond to inquiries: name, age, contact number, and course preference.</p>
           <div><button type="submit" class="btn-gold" style="padding:12px 26px;font-size:0.95rem;">Submit 2027 Admission Inquiry</button></div>
         </form>
       </section>`,
     faqs: [
-      { q: 'Are there age restrictions across courses?', a: 'Eligibility varies by course — for example, Rabiya specifies Beginner Alimah candidates (min age 10+), while Madani Qaida welcomes beginner sisters and girls.' },
-      { q: 'Can students attend a trial class before enrolment?', a: 'Yes — attend a Free Demo Class before completing enrollment.' },
-      { q: 'When does the next 2027 batch begin?', a: `Exact batch commencement date is currently ${site.batchStartDate}.` }
+      { q: 'Are there age restrictions across courses?', a: 'Eligibility depends on the course selected — from beginner kids & adults in Madani Qaida to Level 1 of 5 (Rabiya) through Level 5 of 5 (Khamsa — Sanad).' },
+      { q: 'Can students attend trial classes before finalizing enrollment?', a: 'Yes — attend trial classes before finalizing enrollment.' },
+      { q: 'How do I contact admissions directly?', a: `Message WhatsApp ${site.contact.phoneDisplay} or email ${officialEmail}.` }
     ]
   });
 
-  // 4. /fees-and-timings/ (index: true)
+  // 4. /fees-and-timings/ (index: true — original batch windows 7–9 AM, 2–4 PM, 6–8 PM IST)
   const timingRows = courses.map(c => {
     const slug = COURSE_SLUG_MAP[c.id];
     const tSlug = TEACHER_SLUG_MAP[c.instructorId];
@@ -286,29 +290,30 @@ function buildInfoPages(data) {
     lastUpdatedIso: feeMeta.lastUpdated,
     preview,
     title: 'Fees & Class Timings (IST) | Affordable Madrasa | MSLB',
-    description: 'Subsidized monthly course fees (₹100 to ₹500/month, Free Short Courses) and weekly IST class timings across all 12 courses.',
+    description: 'Subsidized monthly course fees (₹100 to ₹500/month, Free Short Courses), general batch windows, and weekly IST timings across all 12 courses.',
     h1: 'Fee Structure & Weekly Class Timings (2027)',
     eyebrow: 'Official Schedule & Tuition Policy',
-    heroSubtitle: 'Non-profit community pricing (₹100–₹500/month), ₹100 one-time admission fee on paid courses, and 100% Free Short Courses.',
+    heroSubtitle: 'Non-profit pricing (₹100–₹500/month), ₹100 one-time admission fee on paid courses, and 100% Free Short Courses.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Fees & Timings', url: '/fees-and-timings/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Tuition &amp; Fee Policy</h2>
         <p>${escapeHtml(site.policies.fees.feeStatement)}</p>
         <p><strong>Paid Courses Range:</strong> ${escapeHtml(site.policies.fees.nominalRange)} • <strong>One-Time Admission Fee:</strong> ${escapeHtml(site.policies.fees.admissionFee)} • <strong>Short Courses:</strong> ${escapeHtml(site.policies.fees.shortCourses)}</p>
-        <p><em>International payment currency/remittance details &amp; refund terms: TODO-CONFIRM.</em></p>
       </section>
 
       <section class="content-card">
-        <h2>Daily IST Batch Windows</h2>
+        <h2>General Daily Batch Windows (IST)</h2>
         <ul>${batchList}</ul>
+        <p><em>Batch availability varies by course and current enrolment. Confirm your preferred slot with our admissions team on WhatsApp.</em></p>
+        <p data-preview-only><em>[TODO-CONFIRM: Reconcile general batch window times (7–9 AM, 2–4 PM, 6–8 PM) vs per-course IST timetable below.]</em></p>
       </section>
 
       <section class="content-card">
-        <h2>Complete 2027 Schedule &amp; Fee Table</h2>
+        <h2>Complete 2027 Course Schedule &amp; Fee Table</h2>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Course</th><th>Ustadha</th><th>Weekly Timing (IST)</th><th>Fee</th></tr></thead>
+            <thead><tr><th>Course</th><th>Assigned Ustadha</th><th>Weekly Timing (IST)</th><th>Fee</th></tr></thead>
             <tbody>${timingRows}</tbody>
           </table>
         </div>
@@ -319,24 +324,24 @@ function buildInfoPages(data) {
         </div>
       </section>`,
     faqs: [
-      { q: 'What are the monthly course fees?', a: 'Urdu is ₹100/mo; Madani Qaida is ₹200/mo; Nazara & Muballigha are ₹300/mo; Arabic Grammar is ₹400/mo; Rabiya, Ula, Aidadiya, Salisa, Khamsa & Qirat are ₹500/mo; Short Courses are ₹0 (100% Free).' },
+      { q: 'What are the monthly course fees?', a: 'Urdu is ₹100/mo; Madani Qaida is ₹200/mo; Nazara & Muballigha are ₹300/mo; Arabic Grammar is ₹400/mo; Rabiya (Level 1), Ula (Level 2), Aidadiya (Level 3), Salisa (Level 4), Khamsa (Level 5 — Sanad) & Qirat Course are ₹500/mo; Short Courses are ₹0 (100% Free).' },
       { q: 'Is the ₹100 admission fee one-time?', a: 'Yes — ₹100 one-time admission fee applies to paid courses only; Short Courses have ₹0 admission fee.' },
-      { q: 'Are scholarships or fee waivers offered?', a: 'Yes — scholarship fee waivers for deserving students are confirmed during admission consultation.' }
+      { q: 'Are scholarships or fee waivers offered?', a: 'Yes — 100% fee waivers for deserving students are available through our Sponsorship Fund and confirmed during consultation.' }
     ]
   });
 
-  // 5. /faq/ (index: true — factual only, zero unverified claims)
+  // 5. /faq/ (index: true — cleaned, merged Deeniyat decision applied, no TODO in public)
   const allFaqs = [
-    { q: 'Is Madarsa Tus Salikat Lil Banat exclusively for girls and women?', a: 'Yes. Every class and course is designed strictly for girls and women.' },
+    { q: 'Is Madarsa Tus Salikat Lil Banat exclusively for girls and women?', a: 'Yes. Every class and course is exclusively for girls and women, from foundational Madani Qaida and Free Short Courses through Dars-e-Nizami (Level 1 to Level 5 Sanad).' },
     { q: 'Which school of thought does the madrasa follow?', a: 'We follow Ahlus Sunnah wal Jama\'ah, Maslak Aala Hazrat (Hanafi Fiqh).' },
-    { q: 'How many levels make up the Dars-e-Nizami (Aalimah) curriculum?', a: 'Five levels: Rabiya (Alimah Foundation), Ula (Alimah Year 1), Aidadiya (Alimah Year 2), Salisa (Alimah Year 3), and Khamsa — Level 5 of 5 (Sanad).' },
-    { q: 'What is the duration of the Muballigha Course?', a: '1 Year + 3 Months (15 Months Dedicated Track).' },
-    { q: 'What are the monthly fees and admission charge?', a: 'Monthly tuition ranges from ₹100 to ₹500 per month (plus ₹100 one-time admission fee for paid courses). Short Courses are 100% Free, and scholarships are confirmed during admission consultation.' },
-    { q: 'Can I attend a Free Demo Class before admission?', a: 'Yes — attend a free trial demo class before completing enrollment.' },
-    { q: 'Are Kids / Adult Deeniyat separate courses or inside Short Courses?', a: 'Currently our 12 catalog courses place foundational practical workshops inside Free Short Courses and Madani Qaida (separate standalone Kids/Adult Deeniyat status: TODO-CONFIRM).' },
-    { q: 'Where is the Android app available and is it on Google Play?', a: `Direct Android APK v${site.policies.app.version} (Build ${site.policies.app.build}, ${site.policies.app.size}) is linked from our GitHub Releases page. Play Store URL & SHA-256 checksum are currently TODO-CONFIRM.` },
+    { q: 'How many levels make up the Dars-e-Nizami (Aalimah) curriculum?', a: 'Five levels: Rabiya — Level 1 of 5, Ula — Level 2 of 5, Aidadiya — Level 3 of 5, Salisa — Level 4 of 5, and Khamsa — Level 5 of 5 (Sanad).' },
+    { q: 'What is the duration of the Muballigha Course?', a: '1 Year + 3 Months.' },
+    { q: 'Where are Kids & Adult Deeniyat topics taught?', a: 'Foundational Kids & Adult Deeniyat topics are merged into our Madani Qaida and 100% Free Short Courses tracks.' },
+    { q: 'What are the monthly fees and admission charge?', a: 'Monthly tuition ranges from ₹100 to ₹500 per month (plus ₹100 one-time admission fee for paid courses). Short Courses are 100% Free, and sponsorships are confirmed during consultation.' },
+    { q: 'Can I attend trial classes before admission?', a: 'Yes — attend trial classes before finalizing enrollment.' },
+    { q: 'Where is the Android app available?', a: `Direct Android APK v${site.policies.app.version} (Build ${site.policies.app.build}, ${site.policies.app.size}) is available from our GitHub Releases page; iOS students can access classes through the web platform.` },
     { q: 'Is the Quiz certificate an official Aalimah Sanad?', a: 'No — the quiz certificate on /islamic-quiz.html is a watermarked demo preview only, not an official Sanad.' },
-    { q: 'How do I contact the madrasa?', a: `Message WhatsApp ${site.contact.phoneDisplay} during office hours (Mon–Sat, 10:00 AM–7:00 PM IST). Email standardization: TODO-CONFIRM.` }
+    { q: 'How do I contact the madrasa?', a: `Message WhatsApp ${site.contact.phoneDisplay} or email ${officialEmail} during office hours (Mon–Sat, 10:00 AM–7:00 PM IST).` }
   ];
 
   const faqMeta = metaFor('/faq/');
@@ -348,15 +353,15 @@ function buildInfoPages(data) {
     lastUpdatedIso: faqMeta.lastUpdated,
     preview,
     title: 'Frequently Asked Questions (FAQ) | MSLB Online Madrasa',
-    description: 'Frequently asked questions about girls-only online classes, courses, fees (₹100-₹500), 2027 admissions, Android APK, and contacts.',
+    description: 'Frequently asked questions about girls-only online classes, 12 courses, Level 1–5 Aalimah structure, fees (₹100-₹500), 2027 admissions, and contacts.',
     h1: 'Frequently Asked Questions — Admissions & Courses',
     eyebrow: 'Help Center • Factual Summary',
-    heroSubtitle: 'Verified answers from our course catalog and institutional configuration.',
+    heroSubtitle: 'Answers from our course catalog and institutional configuration.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'FAQ', url: '/faq/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Questions &amp; Answers</h2>
-        <p>Below are factual answers drawn directly from our course catalog and administrative guidelines. For any question not listed here, contact <a href="/contact/">admissions on WhatsApp (${escapeHtml(site.contact.phoneDisplay)})</a>.</p>
+        <p>Below are verified answers from our course catalog. For any question not listed here, contact <a href="/contact/">admissions on WhatsApp (${escapeHtml(site.contact.phoneDisplay)})</a>.</p>
         <div class="related-links">
           <a href="/courses/">All 12 Courses</a>
           <a href="/fees-and-timings/">Fees &amp; Timings</a>
@@ -366,7 +371,7 @@ function buildInfoPages(data) {
     faqs: allFaqs
   });
 
-  // 6. /contact/ (index: true — factual only)
+  // 6. /contact/ (index: true — official email madrastussalikatlilbanat@gmail.com everywhere)
   const contactMeta = metaFor('/contact/');
   pages.push({
     path: '/contact/',
@@ -376,21 +381,20 @@ function buildInfoPages(data) {
     lastUpdatedIso: contactMeta.lastUpdated,
     preview,
     title: 'Contact Madarsa Tus Salikat Lil Banat | Hubli & WhatsApp',
-    description: 'Contact MSLB admissions: WhatsApp +91 63669 19122, Bannarbas Road Hubli Karnataka, Mon–Sat 10 AM–7 PM IST, YouTube, Telegram & Instagram.',
+    description: `Contact MSLB admissions: WhatsApp +91 63669 19122, email ${officialEmail}, Bannarbas Road Hubli Karnataka, Mon–Sat 10 AM–7 PM IST.`,
     h1: 'Contact Us — Hubli Administration & Official Channels',
     eyebrow: 'Mon–Sat, 10:00 AM – 7:00 PM IST',
-    heroSubtitle: 'Official WhatsApp desk, Hubli address, and social channels.',
+    heroSubtitle: 'Official WhatsApp desk, email, Hubli address, and social channels.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Official Contact Details</h2>
         <div class="info-grid">
           <div class="info-box"><small>WhatsApp Admissions</small><strong><a href="${waUrl}" target="_blank" rel="noopener">${escapeHtml(site.contact.phoneDisplay)}</a></strong></div>
-          <div class="info-box"><small>Email Address (TODO-CONFIRM)</small><strong><a href="mailto:${displayEmail}">${displayEmail}</a></strong></div>
+          <div class="info-box"><small>Official Email</small><strong><a href="mailto:${escapeHtml(officialEmail)}">${escapeHtml(officialEmail)}</a></strong></div>
           <div class="info-box"><small>Location</small><strong>Bannarbas Road, Hubli, Karnataka, India</strong></div>
           <div class="info-box"><small>Office Hours</small><strong>Mon – Sat, 10:00 AM – 7:00 PM IST</strong></div>
         </div>
-        <p><em>Response turnaround SLA &amp; dedicated voice phone confirmation: TODO-CONFIRM.</em></p>
         <h3>Official Channels</h3>
         <ul>
           <li><strong>YouTube:</strong> <a href="${site.contact.social.youtube}" target="_blank" rel="noopener">${escapeHtml(site.contact.social.youtubeHandle)}</a></li>
@@ -428,7 +432,7 @@ function buildInfoPages(data) {
       </section>`,
     faqs: [
       { q: 'What are the administration office hours?', a: 'Monday to Saturday, 10:00 AM – 7:00 PM IST.' },
-      { q: 'Where can inquiries be sent?', a: `Messages may be sent on WhatsApp ${site.contact.phoneDisplay} or through the contact form above.` }
+      { q: 'Where can inquiries be sent?', a: `Messages may be sent on WhatsApp ${site.contact.phoneDisplay}, emailed to ${officialEmail}, or submitted via the contact form above.` }
     ]
   });
 
@@ -442,10 +446,10 @@ function buildInfoPages(data) {
     lastUpdatedIso: appMeta.lastUpdated,
     preview,
     title: 'Madarsa Mobile App (Android APK v1.0.13) | MSLB',
-    description: 'Direct Android APK v1.0.13 (Build 50) details and install guidance for Madarsa Tus Salikat Lil Banat.',
+    description: 'Direct Android APK v1.0.13 (Build 50) download for Madarsa Tus Salikat Lil Banat.',
     h1: 'Mobile App — Android APK Direct Install',
     eyebrow: `Version ${site.policies.app.version} • Build ${site.policies.app.build}`,
-    heroSubtitle: 'Factual Android APK release specifications.',
+    heroSubtitle: 'Official Android APK direct download specification.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Mobile App', url: '/mobile-app/' }],
     bodyHtml: `
       <section class="content-card">
@@ -454,10 +458,8 @@ function buildInfoPages(data) {
           <div class="info-box"><small>Version</small><strong>v${site.policies.app.version} (Build ${site.policies.app.build})</strong></div>
           <div class="info-box"><small>File Size</small><strong>${site.policies.app.size}</strong></div>
           <div class="info-box"><small>Distribution</small><strong>${escapeHtml(site.policies.app.status)}</strong></div>
-          <div class="info-box"><small>Google Play URL</small><strong>${escapeHtml(site.policies.app.playStoreUrl)}</strong></div>
         </div>
-        <p><strong>SHA-256 Checksum:</strong> <code>${escapeHtml(site.policies.app.sha256)}</code></p>
-        <p><strong>App Ratings / Downloads / Changelog:</strong> <em>TODO-CONFIRM</em> (unverified counters remain hidden).</p>
+        <p data-preview-only><strong>Google Play / SHA-256 / Ratings:</strong> Play Store: ${escapeHtml(site.policies.app.playStoreUrl)} | SHA-256: <code>${escapeHtml(site.policies.app.sha256)}</code></p>
         <div class="cta-actions" style="justify-content:flex-start;margin:16px 0;">
           <a href="${site.policies.app.downloadUrl}" download class="btn-gold">Download Android APK (v${site.policies.app.version})</a>
           <a href="/admissions/" class="btn-outline-dark">Admissions Form</a>
@@ -466,7 +468,7 @@ function buildInfoPages(data) {
         <p>Direct installation from an APK outside Google Play requires enabling installation from unknown sources on Android and confirming any Play Protect prompt after verifying the GitHub Releases download path.</p>
       </section>`,
     faqs: [
-      { q: 'Is the app listed on Google Play?', a: `Google Play listing status is currently ${site.policies.app.playStoreUrl}; the APK is linked directly from GitHub Releases.` }
+      { q: 'How can I download the Android app?', a: 'Use the Download Android APK button above to get the official release from GitHub Releases.' }
     ]
   });
 
@@ -489,7 +491,7 @@ function buildInfoPages(data) {
       <section class="content-card">
         <h2>Contribution Coordination</h2>
         <p>Donations are accepted via bank transfer or in coordination with our administration team and are directed toward the purpose specified at the time of giving (education support, student sponsorship, or general fund) wherever possible. Receipts are issued on request.</p>
-        <p><strong>UPI VPA, Bank Account &amp; 80G / Registration Details:</strong> <em>${escapeHtml(site.registrationNo)} — TODO-CONFIRM</em>.</p>
+        <p data-preview-only><strong>UPI VPA, Bank Account &amp; 80G / Registration Details:</strong> ${escapeHtml(site.registrationNo)} — TODO-CONFIRM.</p>
         <div class="cta-actions" style="justify-content:flex-start;margin:14px 0;">
           <a href="${waUrl}?text=${encodeURIComponent('Assalamu Alaikum, I would like to coordinate a donation or student sponsorship.')}" target="_blank" rel="noopener" class="btn-gold">Coordinate on WhatsApp</a>
           <a href="/donation-policy/" class="btn-outline-dark">Donation Policy</a>
@@ -503,7 +505,7 @@ function buildInfoPages(data) {
   // 9. /vision-2030/ (index: false -> noindex)
   const milestoneCards = events.visionMilestones.map(m => `
     <div class="info-box">
-      <small>${escapeHtml(m.phase)} · ${escapeHtml(m.period)} (${escapeHtml(m.status)} · ${escapeHtml(m.statusConfirmed)})</small>
+      <small>${escapeHtml(m.phase)} · ${escapeHtml(m.period)} (${escapeHtml(m.status)})</small>
       <strong>${escapeHtml(m.title)}</strong>
       <p style="font-size:0.88rem;margin:8px 0 0;">${escapeHtml(m.description)}</p>
     </div>`).join('');
@@ -517,23 +519,23 @@ function buildInfoPages(data) {
     lastUpdatedIso: visMeta.lastUpdated,
     preview,
     title: 'Vision 2030 Planned Milestones | MSLB',
-    description: 'Planned institutional milestones from data/events.json (status TODO-CONFIRM).',
+    description: 'Planned institutional milestones from our Vision 2030 roadmap.',
     h1: 'Vision 2030 — Planned Roadmap',
-    eyebrow: 'Planned Milestones • Status TODO-CONFIRM',
-    heroSubtitle: 'Planned development stages listed in our site roadmap data.',
+    eyebrow: 'Planned Milestones',
+    heroSubtitle: 'Planned development stages for future campus, library, and scholarship goals.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Vision 2030', url: '/vision-2030/' }],
     bodyHtml: `
       <section class="content-card">
-        <h2>Roadmap Items (Status: TODO-CONFIRM)</h2>
-        <p>Every milestone below reflects entries stored in <code>data/events.json</code>. Real progress statuses, land/funding timelines, and launch dates are pending confirmation (<em>TODO-CONFIRM</em>).</p>
+        <h2>Roadmap Milestones</h2>
+        <p data-preview-only><em>Status indicators require owner confirmation (TODO-CONFIRM).</em></p>
         <div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">${milestoneCards}</div>
       </section>`,
     faqs: [
-      { q: 'Are Vision 2030 physical facilities currently operational?', a: 'No — current status indicators are marked TODO-CONFIRM and teaching remains online.' }
+      { q: 'Are Vision 2030 physical facilities currently operational?', a: 'No — current classes remain 100% online while physical facilities remain planned milestones.' }
     ]
   });
 
-  // 10. /privacy-policy/ (index: false, close to index.html#privacy-policy, legal/owner review marked)
+  // 10. /privacy-policy/ (index: false, close to index.html#privacy-policy, legal/owner review marked only in PREVIEW=1)
   const privMeta = metaFor('/privacy-policy/');
   pages.push({
     path: '/privacy-policy/',
@@ -543,22 +545,22 @@ function buildInfoPages(data) {
     lastUpdatedIso: privMeta.lastUpdated,
     preview,
     title: 'Privacy Policy | Madarsa Tus Salikat Lil Banat',
-    description: 'Privacy policy statement matching the homepage legal section (pending legal and owner review).',
+    description: 'Privacy policy matching the homepage Privacy Policy statement.',
     h1: 'Privacy Policy',
-    eyebrow: 'TODO-CONFIRM: Pending Legal & Owner Review',
-    heroSubtitle: 'Matches our existing homepage Privacy Policy statement — awaiting full legal/DPDP review.',
+    eyebrow: 'Institutional Policies',
+    heroSubtitle: 'Admissions & inquiry data privacy notice.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Privacy Policy', url: '/privacy-policy/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Privacy Statement</h2>
         <p>We collect only the information needed to process admissions and respond to inquiries: name, age, contact number, and course preference. This information is used solely by our administration team and is never sold or shared with third parties. WhatsApp messages are subject to WhatsApp's own privacy terms. You may request deletion of your data at any time by contacting us directly.</p>
-        <p><strong>Contact for Data Requests:</strong> WhatsApp <a href="${waUrl}" target="_blank" rel="noopener">${escapeHtml(site.contact.phoneDisplay)}</a> • Email (<em>TODO-CONFIRM</em>): <a href="mailto:${displayEmail}">${displayEmail}</a>.</p>
-        <p><strong>Review Notice:</strong> <em>TODO-CONFIRM — Detailed legal, minor-consent, cookie/analytics, and retention language is pending formal legal and owner review.</em></p>
+        <p><strong>Contact:</strong> WhatsApp <a href="${waUrl}" target="_blank" rel="noopener">${escapeHtml(site.contact.phoneDisplay)}</a> • Email: <a href="mailto:${escapeHtml(officialEmail)}">${escapeHtml(officialEmail)}</a>.</p>
+        <p data-preview-only><strong>Review Notice:</strong> TODO-CONFIRM — Legal and owner review pending before publishing as indexable.</p>
       </section>`,
     faqs: []
   });
 
-  // 11. /terms/ (index: false, close to index.html#terms-of-service, legal/owner review marked)
+  // 11. /terms/ (index: false, close to index.html#terms-of-service)
   const termsMeta = metaFor('/terms/');
   pages.push({
     path: '/terms/',
@@ -568,21 +570,21 @@ function buildInfoPages(data) {
     lastUpdatedIso: termsMeta.lastUpdated,
     preview,
     title: 'Terms of Service | Madarsa Tus Salikat Lil Banat',
-    description: 'Terms of service matching the homepage legal section (pending legal and owner review).',
+    description: 'Terms of service matching the homepage Terms of Service statement.',
     h1: 'Terms of Service',
-    eyebrow: 'TODO-CONFIRM: Pending Legal & Owner Review',
-    heroSubtitle: 'Matches our existing homepage Terms of Service statement — awaiting full legal/owner review.',
+    eyebrow: 'Institutional Policies',
+    heroSubtitle: 'Enrolment, schedule updates, and certificate terms.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Terms of Service', url: '/terms/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Terms of Service</h2>
         <p>Enrolment in any course is subject to administrative confirmation and successful completion of our placement assessment where applicable. Course schedules, Ustadahs, and fees may be updated between academic terms; students will always be notified in advance. Certificates are issued only upon satisfactory completion of course requirements as determined by the Board of Management.</p>
-        <p><strong>Review Notice:</strong> <em>TODO-CONFIRM — Detailed legal, intellectual property, refund, and Board of Management governance clauses are pending legal and owner review.</em></p>
+        <p data-preview-only><strong>Review Notice:</strong> TODO-CONFIRM — Legal and owner review pending before publishing as indexable.</p>
       </section>`,
     faqs: []
   });
 
-  // 12. /donation-policy/ (index: false, close to index.html#donation-policy, legal/owner review marked)
+  // 12. /donation-policy/ (index: false, close to index.html#donation-policy)
   const dpMeta = metaFor('/donation-policy/');
   pages.push({
     path: '/donation-policy/',
@@ -592,17 +594,16 @@ function buildInfoPages(data) {
     lastUpdatedIso: dpMeta.lastUpdated,
     preview,
     title: 'Donation Policy | Madarsa Tus Salikat Lil Banat',
-    description: 'Donation policy statement matching the homepage legal section (pending legal and owner review).',
+    description: 'Donation policy matching the homepage Donation Policy statement.',
     h1: 'Donation Policy',
-    eyebrow: 'TODO-CONFIRM: Pending Legal & Owner Review',
-    heroSubtitle: 'Matches our existing homepage Donation Policy statement — awaiting full legal/owner review.',
+    eyebrow: 'Institutional Policies',
+    heroSubtitle: 'Direct donation coordination and receipt notice.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Donation Policy', url: '/donation-policy/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Donation Policy</h2>
         <p>Donations are accepted via bank transfer or in coordination with our administration team and are directed toward the purpose specified at the time of giving (education support, student sponsorship, or general fund) wherever possible. Receipts are issued on request. For recurring giving or large contributions, please contact us directly to arrange the most convenient method.</p>
-        <p><strong>Trust Registration &amp; 80G Tax Status:</strong> <em>${escapeHtml(site.registrationNo)} — TODO-CONFIRM</em>.</p>
-        <p><strong>Review Notice:</strong> <em>TODO-CONFIRM — Formal charity registration, Zakat/Lillah accounting separation, and refund policy clauses are pending legal and owner review.</em></p>
+        <p data-preview-only><strong>Review Notice:</strong> TODO-CONFIRM — Legal, 80G &amp; charity registration review pending.</p>
       </section>`,
     faqs: []
   });

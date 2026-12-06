@@ -223,6 +223,89 @@
   status = 301
   force = true
 
+# Canonical Policy 2b: Phase 3 Urdu (/ur/) & Hindi (/hi/) trailing-slash redirects
+[[redirects]]
+  from = "/ur"
+  to = "/ur/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/index.html"
+  to = "/ur/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/courses"
+  to = "/ur/courses/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/courses/index.html"
+  to = "/ur/courses/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/courses/:slug"
+  to = "/ur/courses/:slug/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/courses/:slug/index.html"
+  to = "/ur/courses/:slug/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/:page"
+  to = "/ur/:page/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ur/:page/index.html"
+  to = "/ur/:page/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hi"
+  to = "/hi/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/index.html"
+  to = "/hi/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/courses"
+  to = "/hi/courses/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/courses/index.html"
+  to = "/hi/courses/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/courses/:slug"
+  to = "/hi/courses/:slug/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/courses/:slug/index.html"
+  to = "/hi/courses/:slug/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/:page"
+  to = "/hi/:page/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/hi/:page/index.html"
+  to = "/hi/:page/"
+  status = 301
+  force = true
+
 # Canonical Policy 3: Root standalone guides & pages retain .html
 [[redirects]]
   from = "/hajj-umrah-guide"

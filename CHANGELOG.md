@@ -3,6 +3,23 @@ All notable changes to the Madarsa Tus Salikat Lil Banat website will be documen
 
 ---
 
+## [Phase 3 & Cleanup Fixes — Branch `seo-2027`] — Public `TODO`-Free Build, Restored Original Course Copy, `Level 1–5` Standardization & Urdu/Hindi Portal (2026-12-06)
+### Added
+- **18 Localized Phase 3 Pages** ([src/content/localized-pages.js](src/content/localized-pages.js), `index: false` / `noindex` + excluded from `sitemap.xml` pending native-speaker/Ustadha review):
+  - **Urdu (`/ur/`, `lang="ur" dir="rtl"`):** `/ur/`, `/ur/courses/`, `/ur/courses/aalimah-darse-nizami-online/`, `/ur/courses/qirat-tajweed-online-for-girls/`, `/ur/courses/muballigha-course/`, `/ur/admissions/`, `/ur/fees-and-timings/`, `/ur/faq/`, `/ur/contact/`.
+  - **Hindi (`/hi/`, `lang="hi" dir="ltr"`):** `/hi/`, `/hi/courses/`, `/hi/courses/aalimah-darse-nizami-online/`, `/hi/courses/qirat-tajweed-online-for-girls/`, `/hi/courses/muballigha-course/`, `/hi/admissions/`, `/hi/fees-and-timings/`, `/hi/faq/`, `/hi/contact/`.
+- Updated [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md) indexing all 18 `/ur/` & `/hi/` routes and review string groups.
+
+### Changed
+- **Zero Public `TODO` Strings in `dist/`:** Wrapped internal review blocks in `data-preview-only` (shown only when `PREVIEW=1`), stripped all `TODO` comments/labels/attributes across `dist/` HTML/XML/JS in public builds, and added a recursive `dist/` scan to [scripts/verify-phase2.js](scripts/verify-phase2.js).
+- **Restored Original Course Copy & Topics (`git show 9be908c:index.html`):** Restored original 12 descriptions and bullet topics in [data/courses.json](data/courses.json), [index.html](index.html), and [src/content/course-guides.js](src/content/course-guides.js); documented every removed Phase 2 addition in [CONTENT_CLAIMS_REVIEW.md](CONTENT_CLAIMS_REVIEW.md).
+- **Consistent `Level N of 5` Numbering:** Applied `Level 1 of 5` (Rabiya) through `Level 5 of 5 (Sanad)` (Khamsa) uniformly across `data/courses.json`, `index.html`, `#courseSelect`, JSON-LD, course subpages, `/ur/`, and `/hi/`.
+- **Reverted Batch Windows & `tzSelect`:** Restored original `7:00 AM – 9:00 AM`, `2:00 PM – 4:00 PM`, and `6:00 PM – 8:00 PM IST` batch cards and `tzSelect` timings in `data/site.json`, `index.html`, `/fees-and-timings/`, `/ur/`, and `/hi/`; removed `"international time zones"` from Afternoon Batch; logged timetable discrepancy in [OWNER_TODO.md](OWNER_TODO.md).
+- **Confirmed Decisions Applied:** Standardized email to `madrastussalikatlilbanat@gmail.com` in [data/site.json](data/site.json) and across all pages; kept Kids/Adult Deeniyat merged into Madani Qaida & Free Short Courses; kept Zakat on editable `Sample Defaults` with no `"as of"` date ([data/zakat-rates.json](data/zakat-rates.json) & [zakat-calculator.html](zakat-calculator.html)).
+- **`hreflang` & Language Toggle Routing:** Configured `hreflang` (`x-default`, `en`, `ur`, `hi`) strictly across the 9 localized page triples (zero `hreflang` on pages without UR/HI counterparts); updated [index.html](index.html) and [layout.js](src/templates/layout.js) language toggles so `UR`/`HI` navigate to real URLs while `AR`/`KN` retain instant on-page toggling; added `/ur/*` and `/hi/*` canonical `301`s to [netlify.toml](netlify.toml).
+
+---
+
 ## [Phase 2 Cleanup — Branch `seo-2027`] — Claims Audit, Data-Driven Indexability, Preview Gating & Canonical Alignment (2026-12-06)
 ### Added
 - Created [CONTENT_CLAIMS_REVIEW.md](CONTENT_CLAIMS_REVIEW.md) documenting every removed/rewritten unverified claim across Phase 2 pages and the `TODO-CONFIRM` replacements.

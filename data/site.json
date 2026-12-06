@@ -23,7 +23,7 @@
     "phoneDisplay": "+91 63669 19122",
     "whatsappNumber": "916366919122",
     "whatsappUrl": "https://wa.me/916366919122",
-    "email": "admissions@nooreharam.com",
+    "email": "madrastussalikatlilbanat@gmail.com",
     "social": {
       "telegram": "https://t.me/mtslb",
       "telegramHandle": "@mtslb",
@@ -39,12 +39,12 @@
       "nominalRange": "₹100 to ₹500 / month",
       "shortCourses": "100% Free",
       "admissionFee": "₹100 (one-time, paid courses only)",
-      "feeStatement": "Transparent, subsidized monthly tuition (₹100 to ₹500/month) based on a non-profit community model. Exact fee and scholarship fee waiver confirmed during admission consultation.",
+      "feeStatement": "Nominal fees ranging from ₹100 to ₹500/month, with Short Courses completely FREE. Exact fees and scholarship fee waivers are confirmed during consultation.",
       "scholarshipAvailable": true
     },
     "trial": {
       "name": "Free Demo Class",
-      "description": "Attend a free trial demo class before completing enrollment."
+      "description": "Attend trial classes before finalizing enrollment."
     },
     "app": {
       "name": "Madarsa Tus Salikat Mobile App",
@@ -64,26 +64,23 @@
     {
       "id": "morning",
       "title": "Morning Batch",
-      "timing": "7:30 AM – 11:45 AM IST",
-      "target": "Students before school/college and morning learners",
-      "description": "Suited for sisters seeking early-morning Islamic learning before secular studies or household commitments.",
-      "courses": ["madani-qaida", "qirat", "nazara", "mubaligha", "rabiya", "ula"]
+      "timing": "7:00 AM – 9:00 AM IST",
+      "target": "Students before school or household duties",
+      "description": "Suited to students before school or household duties begin."
     },
     {
-      "id": "midday",
-      "title": "Midday & Afternoon Batch",
-      "timing": "12:00 PM – 3:00 PM IST",
-      "target": "Homemakers and afternoon learners",
-      "description": "A quiet midday slot popular with homemakers, mothers, and international time zones.",
-      "courses": ["urdu", "arabic-grammar", "aidadiya"]
+      "id": "afternoon",
+      "title": "Afternoon Batch",
+      "timing": "2:00 PM – 4:00 PM IST",
+      "target": "Homemakers and younger students",
+      "description": "A quieter midday slot, popular with homemakers and younger students."
     },
     {
       "id": "evening",
-      "title": "Late Afternoon & Evening Batch",
-      "timing": "3:30 PM – 6:00 PM IST",
-      "target": "Working sisters, advanced Alimah scholars & global students",
-      "description": "Tailored for senior Dars-e-Nizami levels, working professionals, and Gulf/UK/US time zones.",
-      "courses": ["salisa", "khamsa"]
+      "title": "Evening Batch",
+      "timing": "6:00 PM – 8:00 PM IST",
+      "target": "Working students and international time zones",
+      "description": "Our most popular slot for working students and international time zones."
     }
   ],
   "stats": {

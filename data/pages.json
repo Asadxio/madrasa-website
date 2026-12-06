@@ -1,5 +1,5 @@
 {
-  "trailingSlashPolicy": "Directory URLs use trailing slash (/courses/); root standalone .html files keep .html (/hajj-umrah-guide.html); root uses /.",
+  "trailingSlashPolicy": "Directory URLs use trailing slash (/courses/, /ur/, /hi/courses/); root standalone .html files keep .html (/hajj-umrah-guide.html); root uses /.",
   "pages": [
     { "path": "/", "file": "index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
     { "path": "/courses/", "file": "courses/index.html", "index": true, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
@@ -51,6 +51,26 @@
     { "path": "/islamic-new-year-1449-muharram-ashura/", "file": "islamic-new-year-1449-muharram-ashura/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
 
     { "path": "/trust.html", "file": "trust.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
-    { "path": "/verify.html", "file": "verify.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" }
+    { "path": "/verify.html", "file": "verify.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "December 6, 2026" },
+
+    { "path": "/ur/", "file": "ur/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/courses/", "file": "ur/courses/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/courses/aalimah-darse-nizami-online/", "file": "ur/courses/aalimah-darse-nizami-online/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/courses/qirat-tajweed-online-for-girls/", "file": "ur/courses/qirat-tajweed-online-for-girls/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/courses/muballigha-course/", "file": "ur/courses/muballigha-course/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/admissions/", "file": "ur/admissions/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/fees-and-timings/", "file": "ur/fees-and-timings/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/faq/", "file": "ur/faq/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+    { "path": "/ur/contact/", "file": "ur/contact/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 دسمبر 2026" },
+
+    { "path": "/hi/", "file": "hi/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/courses/", "file": "hi/courses/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/courses/aalimah-darse-nizami-online/", "file": "hi/courses/aalimah-darse-nizami-online/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/courses/qirat-tajweed-online-for-girls/", "file": "hi/courses/qirat-tajweed-online-for-girls/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/courses/muballigha-course/", "file": "hi/courses/muballigha-course/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/admissions/", "file": "hi/admissions/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/fees-and-timings/", "file": "hi/fees-and-timings/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/faq/", "file": "hi/faq/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" },
+    { "path": "/hi/contact/", "file": "hi/contact/index.html", "index": false, "lastUpdated": "2026-12-06", "lastUpdatedLabel": "6 दिसंबर 2026" }
   ]
 }
