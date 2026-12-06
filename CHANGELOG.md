@@ -3,6 +3,18 @@ All notable changes to the Madarsa Tus Salikat Lil Banat website will be documen
 
 ---
 
+## [Interactive Native-Style Animations — `main` & `seo-2027`] — 5 Best-Fit Web Interactions (2026-12-06)
+### Added
+- Created [assets/native-animations.css](assets/native-animations.css) and [assets/native-animations.js](assets/native-animations.js) implementing 4 sitewide/flow interactions with `prefers-reduced-motion` fallbacks, keyboard accessibility, and optional subtle `navigator.vibrate` haptics:
+  1. **Light Switch (`#1`):** Tactile pull-cord knob + accessible `☾ Night / ☀ Light` toggle (`#mslbThemeDock`) switching Light and Night Reading mode via CSS design tokens and `localStorage`.
+  2. **Receipt Print (`#2`):** Top-printer unrolling **Admission Inquiry Slip** (`window.mslbShowInquiryReceipt`) triggered exclusively after genuine `#admissionForm` submission succeeds, showing only real submitted fields (`student_name`, `student_age`, `parent_name`, `course`, `whatsapp_number`, timestamp).
+  3. **Ticket Tear (`#5`):** Perforated **Free Demo Class Inquiry Pass** in `#admissions` supporting horizontal swipe (`touch-action: pan-y`) and `"Tear & Open Demo Pass"` button fallback revealing the direct WhatsApp trial scheduling CTA.
+  4. **Sticker Peel (`#6`):** Interactive foil peel milestone badges (`window.mslbShowStickerPeel`) triggered upon real Tasbeeh target completion in [daily-duas.html](daily-duas.html) and Quiz completion in [islamic-quiz.html](islamic-quiz.html).
+- Replaced Feature #2 in [assets/home-deferred.js](assets/home-deferred.js) with **Map-to-Globe Zoom (`#10`)**: lightweight 2D SVG student-hub map transitioning smoothly into the lazy-loaded Three.js 3D globe via pinch-zoom, `+`/`−` controls, or the `3D Globe / 2D Map` toggle.
+- Linked [assets/native-animations.css](assets/native-animations.css) and [assets/native-animations.js](assets/native-animations.js) across [index.html](index.html), [src/templates/layout.js](src/templates/layout.js), and all 8 standalone guides via [src/build.js](src/build.js).
+
+---
+
 ## [Phase 4/5 Finalization & Verification — Branch `seo-2027`] — Confirmed Facts, Schedule Consolidation, Full SEO/Schema Audit & CWV Optimization (2026-12-06)
 ### Added
 - Created [OFFPAGE_CHECKLIST.md](OFFPAGE_CHECKLIST.md) (Google Search Console, Bing Webmaster Tools, YouTube/Instagram/Telegram/WhatsApp UTM templates, curated directory checklist, and approximate moon-sighting-dependent 2027 Islamic calendar).

@@ -23,6 +23,8 @@
 
 <link rel="canonical" href="https://mslb.nooreharam.com/islamic-quiz.html">
 <link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>
 
 <!-- OpenGraph / Social Media -->
 <meta property="og:type" content="website">
@@ -759,6 +761,22 @@ function showResults(){
   }
 
   drawCertificate();
+
+  var stickerHost = document.getElementById('quizStickerSlot');
+  if (!stickerHost) {
+    stickerHost = document.createElement('div');
+    stickerHost.id = 'quizStickerSlot';
+    resCard.insertBefore(stickerHost, document.getElementById('certCanvas'));
+  }
+  if (typeof window.mslbShowStickerPeel === 'function') {
+    window.mslbShowStickerPeel(stickerHost, {
+      title: 'Quiz Completed: ' + score + ' / ' + QUESTIONS.length,
+      subtitle: pct >= 70 ? 'MashaAllah! Your Practice Certificate preview is unlocked below.' : 'Review our guides and retake anytime to boost your score.',
+      coverTitle: '🎓 Quiz Finished — Peel Achievement Badge',
+      coverHint: 'Peel corner or click to reveal your earned badge',
+      footerNote: 'Practice Quiz Demo Badge'
+    });
+  }
 }
 
 function restartQuiz(){
@@ -927,6 +945,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<script src="/assets/native-animations.js" defer></script>
 <script src="/assets/pwa-install.js" defer></script>
 <script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=String(Math.max(2027,new Date().getFullYear()));});</script>
 </body>

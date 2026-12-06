@@ -411,6 +411,19 @@ function run() {
       raw = raw.replace('<!-- Call to Action -->', expansionBlock + '\n    <!-- Call to Action -->');
     }
 
+    if (!raw.includes('/assets/native-animations.css')) {
+      raw = raw.replace(
+        '<link rel="manifest" href="/manifest.json">',
+        '<link rel="manifest" href="/manifest.json">\n<link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media=\'all\'">\n<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>'
+      );
+    }
+    if (!raw.includes('/assets/native-animations.js')) {
+      raw = raw.replace(
+        '<script src="/assets/pwa-install.js" defer></script>',
+        '<script src="/assets/native-animations.js" defer></script>\n<script src="/assets/pwa-install.js" defer></script>'
+      );
+    }
+
     fs.writeFileSync(filePath, raw, 'utf8');
     reportRows.push({ url: urlPath, lang: 'en', indexable: effectiveIndex, ustadhaTodo: hasUstadhaTodo, lastUpdated: m.lastUpdated, words: countWords(raw) });
 

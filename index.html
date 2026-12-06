@@ -51,6 +51,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2555,7 +2557,7 @@ footer{
   position: relative;
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
 }
 #globe-3d-wrap:active {
   cursor: grabbing;
@@ -4522,6 +4524,26 @@ textarea:focus-visible {
             <a href="https://wa.me/916366919122?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20class." data-whatsapp data-whatsapp-text="Assalamu Alaikum, I would like to book a free demo class." target="_blank" rel="noopener" class="demo-class-link" data-i18n="demo_link">Book my free demo class →</a>
           </div>
         </div>
+        <div class="mslb-ticket-card" aria-label="Interactive Free Demo Class Inquiry Pass">
+          <div class="mslb-ticket-top">
+            <div class="mslb-ticket-top-head">
+              <strong style="color:var(--emerald-deep);font-size:0.94rem;">Free Demo Class Inquiry Pass</strong>
+              <span class="mslb-ticket-tag">Trial Session</span>
+            </div>
+            <p style="font-size:0.82rem;color:var(--charcoal-soft);margin:0;">Preview a live session with an Ustadah before enrolling. Swipe the dotted line or tap the button below.</p>
+          </div>
+          <div class="mslb-ticket-perforation" role="region" aria-label="Swipe horizontally to open demo inquiry pass">
+            <div class="mslb-ticket-progress" aria-hidden="true"></div>
+            <span class="mslb-ticket-hint">✂ Swipe across line to open demo pass</span>
+          </div>
+          <div class="mslb-ticket-bottom">
+            <p class="mslb-ticket-status" role="status" aria-live="polite" style="font-size:0.78rem;color:var(--charcoal-soft);margin:0;">Slot &amp; link confirmed directly on WhatsApp (+91 63669 19122).</p>
+            <div class="mslb-ticket-actions">
+              <button type="button" class="btn btn--secondary mslb-ticket-tear-btn" style="padding:8px 14px;font-size:0.78rem;">Tear &amp; Open Demo Pass</button>
+              <a href="https://wa.me/916366919122?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20confirm%20my%20free%20demo%20class%20pass." data-whatsapp data-whatsapp-text="Assalamu Alaikum, I would like to confirm my free demo class pass." target="_blank" rel="noopener" class="btn btn--gold mslb-ticket-wa" style="display:none;padding:8px 14px;font-size:0.78rem;">Book on WhatsApp &rarr;</a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="admission-form reveal reveal-delay-2">
@@ -5877,7 +5899,7 @@ textarea:focus-visible {
     submitPromise.then(function(){
       admissionStatus.textContent = 'Alhamdulillah! Your inquiry has been received. Our administration will contact you on WhatsApp within 24 hours.';
       admissionStatus.style.color = '#2E7D32';
-      admissionForm.reset();
+      admissionForm.reset(); if (typeof window.mslbShowInquiryReceipt === 'function') { window.mslbShowInquiryReceipt(inquiryData); }
     }).catch(function(err){
       console.error('[Admission Submit Error]', err);
       var waMsg = encodeURIComponent('Assalamu Alaikum, I would like to inquire about admissions:\n• Student: ' + inquiryData.student_name + '\n• Age: ' + inquiryData.student_age + '\n• Course: ' + inquiryData.course + '\n• Phone: ' + inquiryData.whatsapp_number);
@@ -6391,6 +6413,7 @@ if (playBtn && audioEl) {
 
 
 <script src="/assets/home-deferred.js" defer></script>
+<script src="/assets/native-animations.js" defer></script>
 <script src="/assets/pwa-install.js" defer></script>
 </body>
 </html>

@@ -44,6 +44,8 @@
 
 <meta name="theme-color" content="#0B3D2E">
 <link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 
 <!-- Google Fonts -->
@@ -645,6 +647,17 @@ function countTap(btn, target){
       btn.style.background = '#C9A24B';
       btn.style.color = '#0B3D2E';
       btn.querySelector('span').textContent = '✓ Completed';
+      var duaCard = btn.closest('.dua-card');
+      var duaTitle = duaCard && duaCard.querySelector('.dua-title') ? duaCard.querySelector('.dua-title').textContent.trim() : 'Dhikr Target';
+      if (duaCard && typeof window.mslbShowStickerPeel === 'function') {
+        window.mslbShowStickerPeel(duaCard, {
+          title: 'Dhikr Milestone Completed',
+          subtitle: duaTitle + ' (' + target + ' / ' + target + ')',
+          coverTitle: '🎉 ' + target + ' / ' + target + ' Completed!',
+          coverHint: 'Tap or peel corner to reveal sticker',
+          footerNote: 'SubhanAllah — Keep going'
+        });
+      }
     }
   } else {
     // Reset on extra click
@@ -653,6 +666,9 @@ function countTap(btn, target){
     btn.style.background = '#0B3D2E';
     btn.style.color = '#FFFFFF';
     btn.querySelector('span').textContent = 'Tap to Count';
+    var oldCard = btn.closest('.dua-card');
+    var oldSticker = oldCard ? oldCard.querySelector('.mslb-sticker-box') : null;
+    if (oldSticker) oldSticker.remove();
   }
 }
 
@@ -684,6 +700,7 @@ function copyDua(btn){
   });
 })();
 </script>
+<script src="/assets/native-animations.js" defer></script>
 <script src="/assets/pwa-install.js" defer></script>
 <script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=String(Math.max(2027,new Date().getFullYear()));});</script>
 </body>

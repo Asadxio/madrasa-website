@@ -19,42 +19,153 @@ window.__ensureThreeJS = function(callback) {
 };
 
 /* ============================================================
-   FEATURE #2: INTERACTIVE 3D EMERALD & GOLD GLOBE (Lazy Viewport + Interaction)
+   FEATURE #2 / #10: MAP-TO-GLOBE ZOOM TRANSITION (Lazy Three.js)
    ============================================================ */
 (function() {
   var gContainer = document.getElementById('globe-3d-wrap');
   if (!gContainer) return;
 
-  // Lightweight fallback preview shown immediately with zero CPU cost
-  /* placeholder rendered when globe container nears viewport */
-  if ('IntersectionObserver' in window) {
-    var _phObs = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ _phObs.disconnect(); gContainer.innerHTML = '<div class="globe-lazy-placeholder" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:240px;color:#E2C77F;text-align:center;padding:24px;border:1px dashed rgba(201,162,75,0.35);border-radius:16px;"><div style="font-size:2rem;margin-bottom:8px;">🌍</div><strong style="font-family:var(--font-display);font-size:1.1rem;">Interactive 3D Student Reach Globe</strong><small style="opacity:0.8;margin-top:4px;">Scroll here or click Load Interactive Globe</small></div>'; } }, { rootMargin: '250px' });
-    _phObs.observe(gContainer);
-  }
+  var studentLocations = [
+    { name: 'Karnataka & India', lat: 15.3647, lon: 75.1240, x: 71, y: 49 },
+    { name: 'Hyderabad', lat: 17.3850, lon: 78.4867, x: 73, y: 47 },
+    { name: 'Maharashtra', lat: 19.0760, lon: 72.8777, x: 70, y: 45 },
+    { name: 'Saudi Arabia', lat: 24.7136, lon: 46.6753, x: 61, y: 42 },
+    { name: 'UAE & Qatar', lat: 25.2048, lon: 55.2708, x: 64, y: 41 },
+    { name: 'United Kingdom', lat: 51.5074, lon: -0.1278, x: 47, y: 24 },
+    { name: 'United States', lat: 40.7128, lon: -74.0060, x: 25, y: 31 }
+  ];
 
+  var reducedMotion = function() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  var mode = 'map'; // 'map' | 'globe'
+  var mapScale = 1.0;
   var initialized = false;
   var isInView = false;
   var animFrameId = null;
+  var cameraRef = null;
+  var globeGroupRef = null;
+  var mapLayer = null;
+  var webglLayer = null;
+  var modeBtn = null;
+  var svgMapEl = null;
+
+  function renderStageMarkup() {
+    if (gContainer.querySelector('.mslb-globe-stage')) return;
+    var pinsSvg = studentLocations.map(function(loc) {
+      return '<g transform="translate(' + loc.x + ',' + loc.y + ')">' +
+        '<circle r="2.2" fill="#E2C77F" opacity="0.35"></circle>' +
+        '<circle r="1.05" fill="#FFD700"></circle>' +
+        '</g>';
+    }).join('');
+
+    gContainer.innerHTML =
+      '<div class="mslb-globe-stage">' +
+        '<div class="mslb-flat-map-layer" id="mslbFlatMapLayer">' +
+          '<svg id="mslbFlatSvg" viewBox="0 0 100 62" style="width:100%;height:100%;max-height:245px;transition:transform 220ms ease;" role="img" aria-label="Student reach hubs across India, Gulf, UK, and North America">' +
+            '<rect x="1" y="1" width="98" height="60" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(201,162,75,0.28)" stroke-width="0.4"/>' +
+            '<g stroke="rgba(201,162,75,0.16)" stroke-width="0.25">' +
+              '<line x1="1" y1="21" x2="99" y2="21"/><line x1="1" y1="41" x2="99" y2="41"/>' +
+              '<line x1="25" y1="1" x2="25" y2="61"/><line x1="50" y1="1" x2="50" y2="61"/><line x1="75" y1="1" x2="75" y2="61"/>' +
+            '</g>' +
+            '<g fill="rgba(20,92,68,0.68)" stroke="rgba(201,162,75,0.45)" stroke-width="0.35">' +
+              '<path d="M12,15 L32,14 L34,26 L26,34 L18,32 L11,22 Z"/>' +
+              '<path d="M25,36 L34,37 L35,51 L28,56 L24,45 Z"/>' +
+              '<path d="M44,16 L55,15 L56,26 L45,27 Z"/>' +
+              '<path d="M46,29 L58,29 L60,46 L52,54 L45,42 Z"/>' +
+              '<path d="M56,24 L78,20 L86,33 L76,47 L67,48 L58,36 Z"/>' +
+              '<path d="M77,46 L88,46 L89,55 L78,55 Z"/>' +
+            '</g>' +
+            '<g fill="none" stroke="rgba(226,199,127,0.45)" stroke-width="0.35" stroke-dasharray="1.2 1">' +
+              '<path d="M71,49 Q65,39 61,42"/><path d="M71,49 Q55,29 47,24"/><path d="M71,49 Q45,20 25,31"/>' +
+            '</g>' +
+            pinsSvg +
+          '</svg>' +
+          '<small style="color:#E2C77F;font-size:0.75rem;margin-top:4px;">Pinch or click + to zoom into 3D Student Reach Globe</small>' +
+        '</div>' +
+        '<div class="mslb-globe-webgl" id="mslbGlobeWebgl"></div>' +
+        '<div class="mslb-globe-hud">' +
+          '<div class="mslb-globe-hud-group">' +
+            '<button type="button" class="mslb-globe-btn" id="mslbGlobeModeBtn" aria-label="Toggle 2D Map and 3D Globe">3D Globe</button>' +
+          '</div>' +
+          '<div class="mslb-globe-hud-group">' +
+            '<button type="button" class="mslb-globe-btn" id="mslbGlobeZoomOutBtn" aria-label="Zoom out map or globe">−</button>' +
+            '<button type="button" class="mslb-globe-btn" id="mslbGlobeZoomInBtn" aria-label="Zoom in map or globe">+</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    mapLayer = document.getElementById('mslbFlatMapLayer');
+    webglLayer = document.getElementById('mslbGlobeWebgl');
+    modeBtn = document.getElementById('mslbGlobeModeBtn');
+    svgMapEl = document.getElementById('mslbFlatSvg');
+
+    document.getElementById('mslbGlobeZoomInBtn').addEventListener('click', function() { applyZoom(0.25); });
+    document.getElementById('mslbGlobeZoomOutBtn').addEventListener('click', function() { applyZoom(-0.25); });
+    modeBtn.addEventListener('click', function() {
+      if (mode === 'map') switchToGlobe();
+      else switchToMap();
+    });
+  }
+
+  function switchToMap() {
+    mode = 'map';
+    mapScale = 1.0;
+    if (svgMapEl) svgMapEl.style.transform = 'scale(1)';
+    if (mapLayer) mapLayer.classList.remove('is-hidden');
+    if (webglLayer) webglLayer.classList.remove('is-visible');
+    if (modeBtn) modeBtn.textContent = '3D Globe';
+  }
+
+  function switchToGlobe() {
+    mode = 'globe';
+    if (mapLayer) mapLayer.classList.add('is-hidden');
+    if (webglLayer) webglLayer.classList.add('is-visible');
+    if (modeBtn) modeBtn.textContent = '2D Map';
+    isInView = true;
+    bootGlobe();
+  }
+
+  function applyZoom(delta) {
+    if (mode === 'map') {
+      mapScale = Math.max(1.0, Math.min(1.6, mapScale + delta));
+      if (svgMapEl) svgMapEl.style.transform = 'scale(' + mapScale.toFixed(2) + ')';
+      if (mapScale >= 1.25) switchToGlobe();
+      return;
+    }
+    if (cameraRef) {
+      cameraRef.position.z = Math.max(2.9, Math.min(6.2, cameraRef.position.z - delta * 2.2));
+      if (cameraRef.position.z >= 6.0 && delta < 0) switchToMap();
+    }
+  }
 
   function bootGlobe() {
+    renderStageMarkup();
     if (initialized) return;
     initialized = true;
     window.__ensureThreeJS(function() {
-      if (typeof THREE === 'undefined') return;
-      gContainer.innerHTML = '';
+      if (typeof THREE === 'undefined') {
+        switchToMap();
+        return;
+      }
+      if (!webglLayer) return;
+      webglLayer.innerHTML = '';
 
       var scene = new THREE.Scene();
-      var w0 = gContainer.clientWidth || 320;
-      var h0 = gContainer.clientHeight || 280;
+      var w0 = webglLayer.clientWidth || gContainer.clientWidth || 320;
+      var h0 = webglLayer.clientHeight || gContainer.clientHeight || 280;
       var camera = new THREE.PerspectiveCamera(45, w0 / h0, 0.1, 1000);
-      camera.position.z = 4.8;
+      camera.position.z = 4.6;
+      cameraRef = camera;
 
       var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setSize(w0, h0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      gContainer.appendChild(renderer.domElement);
+      webglLayer.appendChild(renderer.domElement);
 
       var globeGroup = new THREE.Group();
+      globeGroupRef = globeGroup;
       var globeMesh = new THREE.Mesh(
         new THREE.SphereGeometry(1.8, 32, 32),
         new THREE.MeshStandardMaterial({ color: 0x072A1F, roughness: 0.6, metalness: 0.4 })
@@ -76,16 +187,6 @@ window.__ensureThreeJS = function(callback) {
           radius * Math.sin(phi) * Math.sin(theta)
         );
       }
-
-      var studentLocations = [
-        { name: 'Karnataka & India', lat: 15.3647, lon: 75.1240 },
-        { name: 'Hyderabad', lat: 17.3850, lon: 78.4867 },
-        { name: 'Maharashtra', lat: 19.0760, lon: 72.8777 },
-        { name: 'Saudi Arabia', lat: 24.7136, lon: 46.6753 },
-        { name: 'UAE & Qatar', lat: 25.2048, lon: 55.2708 },
-        { name: 'United Kingdom', lat: 51.5074, lon: -0.1278 },
-        { name: 'United States', lat: 40.7128, lon: -74.0060 }
-      ];
 
       var markerGeo = new THREE.SphereGeometry(0.045, 12, 12);
       var markerMat = new THREE.MeshBasicMaterial({ color: 0xFFD700 });
@@ -118,29 +219,30 @@ window.__ensureThreeJS = function(callback) {
 
       var isDragging = false;
       var previousMousePosition = { x: 0, y: 0 };
-      gContainer.addEventListener('mousedown', function(e) { isDragging = true; previousMousePosition = { x: e.clientX, y: e.clientY }; });
-      gContainer.addEventListener('mousemove', function(e) {
-        if (!isDragging) return;
+      webglLayer.addEventListener('mousedown', function(e) { isDragging = true; previousMousePosition = { x: e.clientX, y: e.clientY }; });
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging || mode !== 'globe') return;
         globeGroup.rotation.y += (e.clientX - previousMousePosition.x) * 0.008;
         globeGroup.rotation.x += (e.clientY - previousMousePosition.y) * 0.008;
         previousMousePosition = { x: e.clientX, y: e.clientY };
       });
       document.addEventListener('mouseup', function() { isDragging = false; });
-      gContainer.addEventListener('mouseleave', function() { isDragging = false; });
-      gContainer.addEventListener('touchstart', function(e) {
+
+      webglLayer.addEventListener('touchstart', function(e) {
         if (e.touches.length === 1) { isDragging = true; previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }
       }, { passive: true });
-      gContainer.addEventListener('touchmove', function(e) {
-        if (!isDragging || e.touches.length !== 1) return;
+      webglLayer.addEventListener('touchmove', function(e) {
+        if (!isDragging || e.touches.length !== 1 || mode !== 'globe') return;
         globeGroup.rotation.y += (e.touches[0].clientX - previousMousePosition.x) * 0.008;
         globeGroup.rotation.x += (e.touches[0].clientY - previousMousePosition.y) * 0.008;
         previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }, { passive: true });
-      gContainer.addEventListener('touchend', function() { isDragging = false; });
+      webglLayer.addEventListener('touchend', function() { isDragging = false; });
 
       window.addEventListener('resize', function() {
-        var w = gContainer.clientWidth;
-        var h = gContainer.clientHeight;
+        if (!webglLayer) return;
+        var w = webglLayer.clientWidth || gContainer.clientWidth;
+        var h = webglLayer.clientHeight || gContainer.clientHeight;
         if (!w || !h) return;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -149,12 +251,16 @@ window.__ensureThreeJS = function(callback) {
 
       var clock = new THREE.Clock();
       function animateGlobe() {
-        if (!isInView || document.hidden) { animFrameId = null; return; }
+        if (!isInView || document.hidden || mode !== 'globe') {
+          if (mode === 'globe' && isInView) renderer.render(scene, camera);
+          animFrameId = null;
+          return;
+        }
         animFrameId = requestAnimationFrame(animateGlobe);
         var elapsed = clock.getElapsedTime();
-        if (!isDragging) globeGroup.rotation.y += 0.003;
+        if (!isDragging && !reducedMotion()) globeGroup.rotation.y += 0.003;
         pulseRings.forEach(function(ring, idx) {
-          var s = 1 + Math.sin(elapsed * 3 + idx) * 0.3;
+          var s = reducedMotion() ? 1 : (1 + Math.sin(elapsed * 3 + idx) * 0.3);
           ring.scale.set(s, s, s);
         });
         renderer.render(scene, camera);
@@ -163,36 +269,51 @@ window.__ensureThreeJS = function(callback) {
       if ('IntersectionObserver' in window) {
         var pauseIo = new IntersectionObserver(function(entries) {
           isInView = entries[0].isIntersecting;
-          if (isInView && !animFrameId) animateGlobe();
+          if (isInView && mode === 'globe' && !animFrameId) animateGlobe();
         }, { threshold: 0.05 });
         pauseIo.observe(gContainer);
       } else {
         isInView = true;
         animateGlobe();
       }
+      if (mode === 'globe' && !animFrameId) animateGlobe();
     });
   }
 
-  var activateBtn = document.getElementById('activate3dGlobeBtn');
-  if (activateBtn) activateBtn.addEventListener('click', function() { isInView = true; bootGlobe(); });
-  gContainer.addEventListener('pointerdown', function() { isInView = true; bootGlobe(); }, { once: true, passive: true });
+  // Pinch-to-zoom between 2D Flat Map and 3D Globe
+  var pinchDist0 = null;
+  gContainer.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 2) {
+      var dx = e.touches[0].clientX - e.touches[1].clientX;
+      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchDist0 = Math.sqrt(dx * dx + dy * dy);
+    }
+  }, { passive: true });
+  gContainer.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2 && pinchDist0) {
+      var dx = e.touches[0].clientX - e.touches[1].clientX;
+      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      var diff = (d - pinchDist0) / 140;
+      if (Math.abs(diff) > 0.06) {
+        pinchDist0 = d;
+        applyZoom(diff);
+      }
+    }
+  }, { passive: true });
+  gContainer.addEventListener('touchend', function() { pinchDist0 = null; });
 
-  // Also load smoothly when user scrolls globe well into viewport after page interaction
-  var hasUserInteracted = false;
-  ['scroll', 'pointerdown', 'keydown'].forEach(function(evName) {
-    window.addEventListener(evName, function() { hasUserInteracted = true; }, { once: true, passive: true });
-  });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries) {
       if (entries[0].isIntersecting) {
         isInView = true;
-        if (hasUserInteracted) {
-          bootGlobe();
-          io.disconnect();
-        }
+        renderStageMarkup();
+        io.disconnect();
       }
-    }, { threshold: 0.35 });
+    }, { rootMargin: '250px' });
     io.observe(gContainer);
+  } else {
+    renderStageMarkup();
   }
 })();
 

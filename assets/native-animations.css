@@ -1,0 +1,683 @@
+/* ============================================================
+   MADARSA TUS SALIKAT LIL BANAT — NATIVE-STYLE UI ANIMATIONS
+   1. Light Switch (Pull Cord + Accessible Theme Toggle)
+   2. Receipt Print (Real Admission Inquiry Slip)
+   5. Ticket Tear (Free Demo Class Inquiry Pass)
+   6. Sticker Peel (Quiz & Tasbeeh Milestone Reveal)
+   10. Globe Zoom Controls (2D Map <-> 3D Globe HUD)
+   ============================================================ */
+
+/* ── 1. LIGHT SWITCH & ACCESSIBLE NIGHT READING THEME ───────────────────────── */
+html[data-theme-transitioning="true"] body,
+html[data-theme-transitioning="true"] section,
+html[data-theme-transitioning="true"] header,
+html[data-theme-transitioning="true"] .content-card,
+html[data-theme-transitioning="true"] .guide-card,
+html[data-theme-transitioning="true"] .dua-card,
+html[data-theme-transitioning="true"] .calc-card,
+html[data-theme-transitioning="true"] .quiz-card {
+  transition: background-color 420ms ease, color 420ms ease, border-color 420ms ease;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --white: #0D1F18;
+  --ivory: #112920;
+  --ivory-deep: #163529;
+  --cream: #132C22;
+  --bg-tint: #132C22;
+  --card-bg: #11261E;
+  --charcoal: #F4EFE6;
+  --charcoal-soft: #C9D3CD;
+  --text-primary: #F4EFE6;
+  --text-muted: #C9D3CD;
+  --text-subtle: rgba(244, 239, 230, 0.72);
+  --gold-text: #E8C97A;
+  --gold-accessible: #E8C97A;
+  --border-gold: rgba(201, 162, 75, 0.36);
+  --border-gold-soft: rgba(201, 162, 75, 0.22);
+  --border-soft: rgba(201, 162, 75, 0.24);
+  --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="dark"] body {
+  background: #0A1A14 !important;
+  color: #F4EFE6 !important;
+}
+
+html[data-theme="dark"] header#site-header,
+html[data-theme="dark"] header.site-header {
+  background: rgba(10, 29, 22, 0.96) !important;
+  border-bottom-color: rgba(201, 162, 75, 0.32) !important;
+}
+
+html[data-theme="dark"] .brand-title,
+html[data-theme="dark"] .brand-text .ar,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .hero-center .en-name,
+html[data-theme="dark"] .hero-center .ar-name,
+html[data-theme="dark"] .nav-links a,
+html[data-theme="dark"] nav.main-nav a,
+html[data-theme="dark"] .faq-q {
+  color: #F8F4EC !important;
+}
+
+html[data-theme="dark"] .brand-sub,
+html[data-theme="dark"] .brand-text .en,
+html[data-theme="dark"] .hero-bismillah,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .course-card .badge,
+html[data-theme="dark"] .course-top .duration,
+html[data-theme="dark"] .ustadah-card .role,
+html[data-theme="dark"] .dua-title,
+html[data-theme="dark"] .meta-label {
+  color: #E8C97A !important;
+}
+
+html[data-theme="dark"] .hero-center .desc,
+html[data-theme="dark"] .hero-center .tagline-ur,
+html[data-theme="dark"] .hero-stats .stat .label,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] .bio,
+html[data-theme="dark"] .faq-a,
+html[data-theme="dark"] .translation {
+  color: #D2DDD6;
+}
+
+html[data-theme="dark"] .app-section,
+html[data-theme="dark"] .section--emerald,
+html[data-theme="dark"] .donate-section,
+html[data-theme="dark"] .vision-section,
+html[data-theme="dark"] footer {
+  color: rgba(248, 244, 236, 0.88);
+}
+
+html[data-theme="dark"] .course-card,
+html[data-theme="dark"] .ustadha-card,
+html[data-theme="dark"] .board-card,
+html[data-theme="dark"] .why-card,
+html[data-theme="dark"] .fees-card,
+html[data-theme="dark"] .admission-form,
+html[data-theme="dark"] .demo-class-card,
+html[data-theme="dark"] .about-verse,
+html[data-theme="dark"] .content-card,
+html[data-theme="dark"] .guide-card,
+html[data-theme="dark"] .dua-card,
+html[data-theme="dark"] .calc-card,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .meta-review-bar,
+html[data-theme="dark"] .contact-box,
+html[data-theme="dark"] .info-box {
+  background: #11261E !important;
+  border-color: rgba(201, 162, 75, 0.28) !important;
+  color: #F4EFE6 !important;
+}
+
+html[data-theme="dark"] #home,
+html[data-theme="dark"] .section--white {
+  background: #0D1F18 !important;
+}
+
+html[data-theme="dark"] .section--ivory,
+html[data-theme="dark"] #guides-directory,
+html[data-theme="dark"] .arabic-box,
+html[data-theme="dark"] .currency-estimator {
+  background: #132C22 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #0A1A14 !important;
+  color: #F4EFE6 !important;
+  border-color: rgba(201, 162, 75, 0.4) !important;
+}
+
+html[data-theme="dark"] .btn--secondary,
+html[data-theme="dark"] .btn--outline,
+html[data-theme="dark"] .filter-tab:not(.is-active) {
+  background: #163529 !important;
+  color: #F4EFE6 !important;
+  border-color: rgba(201, 162, 75, 0.45) !important;
+}
+
+html[data-theme="dark"] .trust-strip {
+  background: #0B2219 !important;
+  border-color: rgba(201, 162, 75, 0.25) !important;
+}
+
+html[data-theme="dark"] .trust-strip .trust-item {
+  color: #F4EFE6 !important;
+}
+
+html[data-theme="dark"] .lang-switch button:not(.is-active) {
+  color: #E2E8E4 !important;
+}
+
+html[data-theme="dark"] .nav-more-menu {
+  background: #11261E !important;
+  border-color: rgba(201, 162, 75, 0.35) !important;
+}
+
+html[data-theme="dark"] .nav-more-menu a {
+  color: #F4EFE6 !important;
+}
+
+/* Tactile Pull Cord + Accessible Theme Dock */
+.mslb-theme-dock {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.mslb-cord-wrap {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.mslb-cord-line {
+  width: 2px;
+  height: 30px;
+  background: linear-gradient(180deg, #C9A24B 0%, #E2C77F 100%);
+  transition: height 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 6px rgba(201, 162, 75, 0.35);
+}
+
+.mslb-cord-knob {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #C9A24B;
+  background: #082B20;
+  color: #F3E5AB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: grab;
+  box-shadow: 0 6px 16px rgba(8, 43, 32, 0.32);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.mslb-cord-knob:hover {
+  transform: translateY(2px);
+}
+
+.mslb-cord-knob:active {
+  cursor: grabbing;
+}
+
+.mslb-cord-knob:focus-visible,
+.mslb-theme-alt-btn:focus-visible {
+  outline: 2px solid #E2C77F;
+  outline-offset: 2px;
+}
+
+.mslb-theme-alt-btn {
+  pointer-events: auto;
+  background: rgba(8, 43, 32, 0.92);
+  color: #FAF7F1;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .mslb-cord-knob {
+  background: #C9A24B;
+  color: #082B20;
+  border-color: #F3E5AB;
+}
+
+@media (max-width: 768px) {
+  .mslb-theme-dock {
+    top: auto;
+    bottom: 92px;
+    left: 14px;
+    right: auto;
+    flex-direction: row;
+  }
+  .mslb-cord-line {
+    display: none;
+  }
+}
+
+/* ── 2. RECEIPT PRINT (Real Admission Inquiry Slip) ─────────────────────────── */
+.mslb-receipt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(8, 27, 20, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 14px;
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.mslb-receipt-backdrop.is-open {
+  opacity: 1;
+}
+
+.mslb-receipt-slot {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  padding-top: 10px;
+}
+
+.mslb-printer-lip {
+  height: 12px;
+  background: linear-gradient(180deg, #1b2822 0%, #082B20 100%);
+  border-radius: 8px 8px 2px 2px;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.mslb-receipt-paper {
+  background: #FFFDF8;
+  color: #1C1C1C;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-top: none;
+  padding: 22px 22px 24px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+  position: relative;
+  transform-origin: top center;
+  transform: translateY(-28px) scaleY(0.15);
+  opacity: 0;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms ease;
+}
+
+.mslb-receipt-backdrop.is-open .mslb-receipt-paper {
+  transform: translateY(0) scaleY(1);
+  opacity: 1;
+}
+
+.mslb-receipt-paper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background: radial-gradient(circle at 8px 0, transparent 5px, #FFFDF8 5.5px) repeat-x;
+  background-size: 16px 8px;
+}
+
+.mslb-receipt-head {
+  text-align: center;
+  border-bottom: 1.5px dashed rgba(11, 61, 46, 0.25);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.mslb-receipt-head h3 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.25rem;
+  color: #082B20;
+  margin-bottom: 2px;
+}
+
+.mslb-receipt-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #E8F5E9;
+  color: #1B5E20;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mslb-receipt-rows {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 0.86rem;
+}
+
+.mslb-receipt-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dotted rgba(28, 28, 28, 0.14);
+}
+
+.mslb-receipt-rows li span:first-child {
+  color: #4A4A45;
+  font-weight: 600;
+}
+
+.mslb-receipt-rows li span:last-child {
+  color: #082B20;
+  font-weight: 700;
+  text-align: right;
+  word-break: break-word;
+}
+
+.mslb-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mslb-receipt-actions button,
+.mslb-receipt-actions a {
+  flex: 1;
+  min-width: 110px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ── 5. TICKET TEAR (Interactive Free Demo Class Pass) ──────────────────────── */
+.mslb-ticket-card {
+  margin-top: 18px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(201, 162, 75, 0.55);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(11, 61, 46, 0.08);
+  touch-action: pan-y;
+}
+
+html[data-theme="dark"] .mslb-ticket-card {
+  background: #11261E;
+}
+
+.mslb-ticket-top {
+  padding: 16px 18px 12px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mslb-ticket-top-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mslb-ticket-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(201, 162, 75, 0.18);
+  color: #7A5C00;
+}
+
+html[data-theme="dark"] .mslb-ticket-tag {
+  color: #E8C97A;
+}
+
+.mslb-ticket-perforation {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px dashed rgba(201, 162, 75, 0.65);
+  border-bottom: 1px solid rgba(201, 162, 75, 0.18);
+  background: rgba(201, 162, 75, 0.06);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.mslb-ticket-perforation::before,
+.mslb-ticket-perforation::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ivory, #F8F4EC);
+  border: 1.5px solid rgba(201, 162, 75, 0.55);
+}
+
+.mslb-ticket-perforation::before { left: -9px; }
+.mslb-ticket-perforation::after { right: -9px; }
+
+.mslb-ticket-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: rgba(11, 61, 46, 0.12);
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
+.mslb-ticket-hint {
+  position: relative;
+  z-index: 1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0B3D2E;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .mslb-ticket-hint {
+  color: #E8C97A;
+}
+
+.mslb-ticket-bottom {
+  padding: 12px 18px 16px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.mslb-ticket-card.is-torn .mslb-ticket-top {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.mslb-ticket-card.is-torn .mslb-ticket-bottom {
+  transform: translateY(6px) rotate(0.6deg);
+  background: rgba(201, 162, 75, 0.09);
+}
+
+.mslb-ticket-card.is-torn .mslb-ticket-perforation {
+  border-top-style: solid;
+  border-top-color: #2E7D32;
+  background: rgba(46, 125, 50, 0.1);
+}
+
+.mslb-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* ── 6. STICKER PEEL (Quiz & Tasbeeh Milestone Reveal) ─────────────────────── */
+.mslb-sticker-box {
+  position: relative;
+  margin: 18px auto;
+  max-width: 440px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #C9A24B;
+  background: linear-gradient(135deg, #082B20 0%, #0E4836 100%);
+  color: #FAF7F1;
+  box-shadow: 0 12px 28px rgba(8, 43, 32, 0.25);
+}
+
+.mslb-sticker-reveal {
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.mslb-sticker-reveal h4 {
+  font-family: var(--font-display, Georgia, serif);
+  color: #E2C77F;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.mslb-sticker-foil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(135deg, #E2C77F 0%, #C9A24B 60%, #9E7C2B 100%);
+  color: #082B20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+}
+
+.mslb-sticker-foil::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 48%, rgba(8, 43, 32, 0.25) 52%);
+  border-radius: 6px 0 0 0;
+  box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.2);
+  transition: width 260ms ease, height 260ms ease;
+}
+
+.mslb-sticker-foil:hover::after {
+  width: 44px;
+  height: 44px;
+}
+
+.mslb-sticker-box.is-peeled .mslb-sticker-foil {
+  clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+  transform: translate(-18px, -18px) rotate(-6deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── 10. GLOBE ZOOM (2D Flat Map <-> 3D Globe Layer & HUD) ─────────────────── */
+.mslb-globe-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 75, 0.32);
+  background: radial-gradient(circle at 50% 45%, #0F4736 0%, #072219 100%);
+}
+
+.mslb-flat-map-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+}
+
+.mslb-flat-map-layer.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.22);
+}
+
+.mslb-globe-webgl {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.mslb-globe-webgl.is-visible {
+  opacity: 1;
+}
+
+.mslb-globe-hud {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.mslb-globe-hud-group {
+  display: inline-flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.mslb-globe-btn {
+  background: rgba(8, 43, 32, 0.9);
+  color: #F3E5AB;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mslb-globe-btn:hover {
+  background: #C9A24B;
+  color: #082B20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mslb-cord-line,
+  .mslb-cord-knob,
+  .mslb-receipt-paper,
+  .mslb-receipt-backdrop,
+  .mslb-ticket-top,
+  .mslb-ticket-bottom,
+  .mslb-sticker-foil,
+  .mslb-flat-map-layer,
+  .mslb-globe-webgl,
+  html[data-theme-transitioning="true"] body,
+  html[data-theme-transitioning="true"] section {
+    transition: none !important;
+  }
+}
