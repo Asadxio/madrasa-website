@@ -791,7 +791,7 @@ h1,h2,h3,h4{
 
 /* Reveal-on-scroll */
 #home .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
-main>section:not(#home),footer#site-footer{content-visibility:auto;contain-intrinsic-size:1px 700px;}
+main>section:not(#home),footer#footer-site{content-visibility:auto;contain-intrinsic-size:1px 700px;}
 .reveal{
   opacity:0;
   transform:translateY(28px);
@@ -2319,38 +2319,109 @@ footer{
   padding:80px 0 0;
   overflow-x:hidden;
 }
+.footer-trustbar{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px;
+  padding:0 0 28px;
+  border-bottom:1px solid rgba(201,162,75,0.18);
+  margin-bottom:44px;
+}
+.footer-trustbar .ft-item{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:0.8rem;color:rgba(248,244,236,0.85);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,162,75,0.2);
+  padding:8px 14px;border-radius:999px;
+  transition:border-color var(--transition), background var(--transition);
+}
+.footer-trustbar .ft-item:hover{
+  border-color:rgba(201,162,75,0.45);
+  background:rgba(255,255,255,0.07);
+}
+.footer-trustbar .ft-item svg{width:17px;height:17px;color:var(--gold-light);flex-shrink:0;}
+
 .footer-grid{
   display:grid;
-  grid-template-columns:1.6fr 0.75fr 0.85fr 1fr 1.1fr;
-  gap:32px;
-  padding-bottom:60px;
+  grid-template-columns:1.35fr 0.9fr 1.05fr 0.95fr;
+  gap:36px;
+  padding-bottom:40px;
   border-bottom:1px solid rgba(201,162,75,0.18);
+  align-items:start;
 }
-.footer-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.footer-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
 .footer-brand .seal svg{width:44px;height:44px;flex-shrink:0;}
 .footer-brand-text{display:inline-block;}
-.footer-brand-text .ar{font-family:var(--font-arabic);color:var(--gold-light);font-size:1rem;direction:rtl;white-space:nowrap;}
-.footer-brand-text .en{font-family:var(--font-display);color:var(--white);font-size:0.88rem;white-space:nowrap;}
-.footer-col p.about-text{font-size:0.88rem;line-height:1.7;max-width:320px;}
+.footer-brand-text .ar{font-family:var(--font-arabic);color:var(--gold-light);font-size:1.02rem;direction:rtl;white-space:nowrap;}
+.footer-brand-text .en{font-family:var(--font-display);color:var(--white);font-size:0.9rem;white-space:nowrap;}
+.footer-col p.about-text{font-size:0.86rem;line-height:1.68;max-width:340px;margin-bottom:16px;}
+.footer-contact-mini{display:flex;flex-direction:column;gap:7px;font-size:0.84rem;color:rgba(248,244,236,0.85);}
+.footer-contact-mini a{color:var(--gold-light);text-decoration:none;}
+.footer-contact-mini a:hover{color:var(--white);text-decoration:underline;}
 .footer-col h4{
-  color:var(--white);font-size:0.86rem;letter-spacing:0.08em;text-transform:uppercase;
-  margin-bottom:20px;font-weight:600;font-family:var(--font-body);
+  color:var(--gold-light);font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(201,162,75,0.2);
+  font-weight:700;font-family:var(--font-body);
 }
-.footer-col ul li{margin-bottom:11px;}
-.footer-col ul li a{font-size:0.88rem;transition:color var(--transition);}
+.footer-col ul li{margin-bottom:10px;line-height:1.45;}
+.footer-col ul li a{font-size:0.86rem;transition:color var(--transition);}
 .footer-col ul li a:hover{color:var(--gold-light);}
-.footer-social{display:flex;gap:12px;margin-top:20px;}
+.footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
 .footer-social a{
-  width:38px;height:38px;border-radius:50%;
+  width:36px;height:36px;border-radius:50%;
   border:1px solid rgba(201,162,75,0.35);
   display:flex;align-items:center;justify-content:center;
   transition:background var(--transition), border-color var(--transition);
 }
 .footer-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--emerald-deep);}
-.footer-social svg{width:16px;height:16px;}
+.footer-social svg{width:15px;height:15px;}
+
+.footer-connect-band{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:28px 40px;
+  align-items:center;
+  padding:28px 0;
+  border-bottom:1px solid rgba(201,162,75,0.18);
+}
+.footer-newsletter h4,
+.footer-channels-box h4{
+  color:var(--gold-light);font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:8px;font-weight:700;font-family:var(--font-body);
+}
+.footer-newsletter p.about-text{font-size:0.85rem;line-height:1.55;margin-bottom:0;max-width:460px;}
+.footer-newsletter-form{display:flex;gap:8px;margin-top:12px;max-width:460px;}
+.footer-newsletter-form input{
+  flex:1;min-width:0;
+  background:rgba(248,244,236,0.06);
+  border:1px solid rgba(201,162,75,0.32);
+  color:var(--white);
+  padding:10px 14px;
+  font-size:0.85rem;
+  border-radius:4px;
+}
+.footer-newsletter-form input::placeholder{color:rgba(248,244,236,0.5);}
+.footer-newsletter-form input:focus{outline:none;border-color:var(--gold);}
+.footer-newsletter-form button{
+  background:var(--gold);color:var(--emerald-deep);
+  padding:10px 18px;border-radius:4px;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;
+  transition:background var(--transition);
+}
+.footer-newsletter-form button:hover{background:var(--gold-light);}
+.footer-newsletter-status{font-size:0.78rem;color:var(--gold-light);margin-top:8px;min-height:1em;}
+.footer-channel-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+.footer-channel-pills a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:6px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(201,162,75,0.28);
+  color:var(--ivory) !important;font-size:0.82rem;font-weight:600;
+  text-decoration:none;transition:background var(--transition), border-color var(--transition);
+}
+.footer-channel-pills a:hover{background:rgba(201,162,75,0.18);border-color:var(--gold-light);color:var(--white) !important;}
+
 .footer-bottom{
   display:flex;justify-content:space-between;align-items:center;
-  padding:26px 0 90px;
+  padding:22px 80px 36px 0;
   font-size:0.8rem;
   flex-wrap:wrap;
   gap:14px;
@@ -2358,50 +2429,16 @@ footer{
 .footer-legal{display:flex;gap:22px;flex-wrap:wrap;}
 .footer-legal a:hover{color:var(--gold-light);}
 
-.footer-trustbar{
-  display:flex;flex-wrap:wrap;gap:28px;
-  padding:28px 0;
-  border-bottom:1px solid rgba(201,162,75,0.18);
-  margin-bottom:48px;
+@media (max-width:1040px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .footer-connect-band{grid-template-columns:1fr;}
 }
-.footer-trustbar .ft-item{
-  display:flex;align-items:center;gap:10px;
-  font-size:0.82rem;color:rgba(248,244,236,0.75);
-}
-.footer-trustbar .ft-item svg{width:20px;height:20px;color:var(--gold-light);flex-shrink:0;}
-
-.footer-newsletter{margin-top:8px;}
-.footer-newsletter-form{display:flex;gap:8px;margin-top:14px;}
-.footer-newsletter-form input{
-  flex:1;min-width:0;
-  background:rgba(248,244,236,0.06);
-  border:1px solid rgba(201,162,75,0.3);
-  color:var(--white);
-  padding:11px 14px;
-  font-size:0.85rem;
-  border-radius:3px;
-}
-.footer-newsletter-form input::placeholder{color:rgba(248,244,236,0.45);}
-.footer-newsletter-form input:focus{outline:none;border-color:var(--gold);}
-.footer-newsletter-form button{
-  background:var(--gold);color:var(--emerald-deep);
-  padding:11px 18px;border-radius:3px;font-size:0.78rem;font-weight:700;
-  letter-spacing:0.03em;text-transform:uppercase;white-space:nowrap;
-  transition:background var(--transition);
-}
-.footer-newsletter-form button:hover{background:var(--gold-light);}
-.footer-newsletter-status{font-size:0.78rem;color:var(--gold-light);margin-top:10px;min-height:1em;}
-
-@media (max-width:1100px){
-  .footer-grid{grid-template-columns:1fr 1fr 1fr;gap:36px;}
-}
-@media (max-width:980px){
-  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
-}
-@media (max-width:560px){
-  .footer-grid{grid-template-columns:1fr;}
-  .footer-bottom{flex-direction:column;text-align:center;}
-  .footer-trustbar{gap:18px;}
+@media (max-width:600px){
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-trustbar{justify-content:flex-start;gap:10px;}
+  .footer-trustbar .ft-item{width:100%;justify-content:flex-start;border-radius:8px;}
+  .footer-newsletter-form{flex-direction:column;}
+  .footer-bottom{flex-direction:column;text-align:center;padding:22px 0 92px;}
 }
 
 /* ============================================================
@@ -5180,7 +5217,6 @@ textarea:focus-visible {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
         <span data-i18n="trust4">5+ Years of Continuous Operation</span>
       </div>
-      <!-- TODO-CONFIRM: Real Trust / Wakf Registration No. (currently pending) -->
       <div class="ft-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
         <a href="/trust.html" style="color:inherit;text-decoration:none;"><span data-i18n="trust5">Transparent Governance &amp; Trust Oversight &rarr;</span></a>
@@ -5207,6 +5243,11 @@ textarea:focus-visible {
           </span>
         </div>
         <p class="about-text" data-i18n="footer_about">A premium online Islamic girls' madrasa in Karnataka, India, following Maslak Aala Hazrat, serving 500+ students across India and the world for over five years.</p>
+        <div class="footer-contact-mini">
+          <span>WhatsApp: <a href="https://wa.me/916366919122" data-whatsapp target="_blank" rel="noopener"><span data-whatsapp-number>+91 63669 19122</span></a></span>
+          <span>Email: <a href="mailto:madrastussalikatlilbanat@gmail.com">madrastussalikatlilbanat@gmail.com</a></span>
+          <span>Location: <a href="#contact">Hubli, Karnataka, India</a></span>
+        </div>
         <div class="footer-social">
           <a href="https://whatsapp.com/channel/0029VaNlc0LHltY8ps8ORa2r" target="_blank" rel="noopener" aria-label="WhatsApp Official Channel" title="WhatsApp Channel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.17.7 4.19 1.9 5.86L2.6 21.4l3.65-1.19C7.88 21.32 9.87 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg></a>
           <a href="https://t.me/mtslb" target="_blank" rel="noopener" aria-label="Telegram Channel" title="Telegram: @mtslb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg></a>
@@ -5218,54 +5259,49 @@ textarea:focus-visible {
       </div>
 
       <div class="footer-col">
-        <h4 data-i18n="footer_quick">Quick Links</h4>
+        <h4 data-i18n="footer_quick">Madrasa Portal</h4>
         <ul>
-          <li><a href="https://github.com/Asadxio/msdl/releases/download/v1.0.13/mslb-release-v50.apk" download style="color:var(--gold);font-weight:600;">Download Android App (v1.0.13)</a></li>
-          <li><a href="/hajj-umrah-guide.html" style="color:var(--gold-light);font-weight:600;">🕋 Women's Umrah &amp; Hajj Guide</a></li>
-          <li><a href="/womens-namaz-guide.html" style="color:var(--gold-light);font-weight:600;">🕌 Women's Namaz (Salah) Guide</a></li>
-          <li><a href="/womens-hijab-guide.html" style="color:var(--gold-light);font-weight:600;">🧕 Women's Hijab &amp; Parda Guide</a></li>
-          <li><a href="/womens-taharah-guide.html" style="color:var(--gold-light);font-weight:600;">🌸 Women's Taharah &amp; Ghusl Guide</a></li>
-          <li><a href="/daily-duas.html" style="color:var(--gold-light);font-weight:600;">🤲 Daily Masnoon Duas &amp; Azkar</a></li>
-          <li><a href="/zakat-calculator.html" style="color:var(--gold-light);font-weight:600;">🪙 Gold &amp; Silver Zakat Calculator</a></li>
-          <li><a href="/islamic-quiz.html" style="color:var(--gold-light);font-weight:600;">🎓 Islamic Knowledge Quiz &amp; Sanad</a></li>
-          <li><a href="/tosha-khatam-qadria.html" style="color:var(--gold-light);font-weight:600;">🍲 توشہ کی فاتحہ و ختمِ قادریہ</a></li>
+          <li><a href="https://github.com/Asadxio/msdl/releases/download/v1.0.13/mslb-release-v50.apk" download style="color:var(--gold-light);font-weight:600;">Download Android App (v1.0.13)</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#ustadahs">Our Ustadahs</a></li>
-          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#admissions">Admissions 2027</a></li>
+          <li><a href="#timings-fees">Class Timings &amp; Fees</a></li>
           <li><a href="#app">Mobile App Details</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#vision2030">Vision 2030</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#vision2030">Gallery &amp; Vision 2030</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Women's Guides &amp; Tools</h4>
+        <ul>
+          <li><a href="/hajj-umrah-guide.html">🕋 Women's Umrah &amp; Hajj Guide</a></li>
+          <li><a href="/womens-namaz-guide.html">🕌 Women's Namaz (Salah) Guide</a></li>
+          <li><a href="/womens-hijab-guide.html">🧕 Women's Hijab &amp; Parda Guide</a></li>
+          <li><a href="/womens-taharah-guide.html">🌸 Women's Taharah &amp; Ghusl Guide</a></li>
+          <li><a href="/daily-duas.html">🤲 Daily Masnoon Duas &amp; Azkar</a></li>
+          <li><a href="/zakat-calculator.html">🪙 Gold &amp; Silver Zakat Calculator</a></li>
+          <li><a href="/islamic-quiz.html">🎓 Islamic Knowledge Quiz &amp; Sanad</a></li>
+          <li><a href="/tosha-khatam-qadria.html">🍲 توشہ کی فاتحہ و ختمِ قادریہ</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4 data-i18n="footer_courses">12 Official Courses</h4>
         <ul>
-          <li><a href="#courses">Darse Nizami (Rabiya – Khamsa)</a></li>
-          <li><a href="#courses">Muballigha Course</a></li>
+          <li><a href="/courses/aalimah-darse-nizami-online/">Darse Nizami (Rabiya – Khamsa)</a></li>
+          <li><a href="/courses/muballigha-course/">Muballigha Course</a></li>
           <li><a href="#courses">Madani Qaida &amp; Nazara</a></li>
-          <li><a href="#courses">Qirat &amp; Tajweed Course</a></li>
+          <li><a href="/courses/qirat-tajweed-online-for-girls/">Qirat &amp; Tajweed Course</a></li>
           <li><a href="#courses">Arabic Grammar (Sarf-o-Nahw)</a></li>
           <li><a href="#courses">Urdu Course (₹100/mo)</a></li>
-          <li><a href="#courses" style="color:#28a745;font-weight:600;">Short Courses (100% Free)</a></li>
+          <li><a href="#courses" style="color:#86efac !important;font-weight:600;">Short Courses (100% Free)</a></li>
         </ul>
       </div>
+    </div>
 
-      <div class="footer-col">
-        <h4 data-i18n="footer_contact">Connect &amp; Follow</h4>
-        <ul>
-          <li><a href="https://wa.me/916366919122" data-whatsapp target="_blank" rel="noopener">WhatsApp: <span data-whatsapp-number>+91 63669 19122</span></a></li>
-          <li><a href="https://whatsapp.com/channel/0029VaNlc0LHltY8ps8ORa2r" target="_blank" rel="noopener" style="color:var(--gold-light);font-weight:600;">📢 WhatsApp Channel</a></li>
-          <li><a href="https://t.me/mtslb" target="_blank" rel="noopener" style="color:var(--gold-light);font-weight:600;">✈️ Telegram: @mtslb</a></li>
-          <li><a href="https://www.youtube.com/@Madrastussalikat" target="_blank" rel="noopener" style="color:var(--gold-light);font-weight:600;">▶️ YouTube: @Madrastussalikat</a></li>
-          <li><a href="https://www.instagram.com/madarsatussalikatlilbanat?rpxt=bGE5aTMwY3p6cWVs" target="_blank" rel="noopener">📸 Instagram: @madarsatussalikatlilbanat</a></li>
-          <li><a href="mailto:madrastussalikatlilbanat@gmail.com">madrastussalikatlilbanat@gmail.com</a></li>
-          <li><a href="#contact">Hubli, Karnataka, India</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col footer-newsletter">
+    <div class="footer-connect-band">
+      <div class="footer-newsletter">
         <h4 data-i18n="footer_stay">Stay Updated</h4>
         <p class="about-text" data-i18n="footer_newsletter_p">Get news on admissions, Jalsa dates, and Vision 2030 progress.</p>
         <form class="footer-newsletter-form" id="newsletterForm" name="newsletter-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -5276,6 +5312,16 @@ textarea:focus-visible {
           <button type="submit" data-i18n="footer_subscribe">Join Newsletter</button>
         </form>
         <p class="footer-newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="footer-channels-box">
+        <h4 data-i18n="footer_contact">Connect &amp; Follow</h4>
+        <div class="footer-channel-pills">
+          <a href="https://whatsapp.com/channel/0029VaNlc0LHltY8ps8ORa2r" target="_blank" rel="noopener">📢 WhatsApp Channel</a>
+          <a href="https://t.me/mtslb" target="_blank" rel="noopener">✈️ Telegram: @mtslb</a>
+          <a href="https://www.youtube.com/@Madrastussalikat" target="_blank" rel="noopener">▶️ YouTube: @Madrastussalikat</a>
+          <a href="https://www.instagram.com/madarsatussalikatlilbanat?rpxt=bGE5aTMwY3p6cWVs" target="_blank" rel="noopener">📸 Instagram</a>
+        </div>
       </div>
     </div>
 
