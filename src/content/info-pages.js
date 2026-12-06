@@ -35,6 +35,10 @@ function buildInfoPages(data) {
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'About', url: '/about/' }],
     bodyHtml: `
       <section class="content-card">
+        <svg class="mslb-qalam-crest" viewBox="0 0 190 36" width="190" height="36" aria-hidden="true">
+          <path class="mslb-qalam-path" d="M12,24 C42,6 68,30 95,16 C122,4 148,28 176,14"/>
+          <polygon class="mslb-qalam-nib" points="175,14 184,9 181,19"/>
+        </svg>
         <h2>Who We Are</h2>
         <p><strong>${escapeHtml(site.name)}</strong> (${escapeHtml(site.nameArabic)}) is an online Islamic educational institution exclusively for girls and women, headquartered at Bannarbas Road, Hubli, Karnataka, India. With <strong>5+ years of continuous online experience</strong> and a community of <strong>500+ students</strong> across India and abroad, classes run strictly in a private girls-only digital environment.</p>
         <p>Our curriculum adheres faithfully to <strong>${escapeHtml(site.affiliation)}</strong> across ${site.stats.coursesCount} courses taught by ${site.stats.facultyCount} female Ustadahs.</p>
@@ -232,6 +236,56 @@ function buildInfoPages(data) {
         </ol>
       </section>
 
+      <section class="content-card">
+        <h2>Student vs Parent / Wali View &amp; Live Parda Simulator</h2>
+        <div class="mslb-perspective-box">
+          <div class="mslb-perspective-tabs" role="tablist" aria-label="Switch perspective">
+            <button type="button" class="mslb-perspective-btn is-active" data-pane="parent" role="tab" aria-selected="true">Parent / Wali View</button>
+            <button type="button" class="mslb-perspective-btn" data-pane="student" role="tab" aria-selected="false">Student View</button>
+          </div>
+          <div class="mslb-perspective-pane is-active" data-pane="parent">
+            <strong>For Parents &amp; Guardians: Complete Parda &amp; Peace of Mind</strong>
+            <ul class="mslb-perspective-list">
+              <li>100% female Ustadahs and girls-only batches from day one.</li>
+              <li>Student camera stays off — learning takes place through audio &amp; live Kitaab screen.</li>
+              <li>Transparent nominal tuition (₹100–₹500/month) with confidential 100% deserving student fee waivers.</li>
+            </ul>
+          </div>
+          <div class="mslb-perspective-pane" data-pane="student">
+            <strong>For Students: Structured Learning Alongside School &amp; Home</strong>
+            <ul class="mslb-perspective-list">
+              <li>Clear progression from Rabiya (Level 1 of 5) up to Khamsa (Level 5 Sanad).</li>
+              <li>Separate live IST timings for each course, friendly Urdu/Hindi/English explanation, and app support.</li>
+              <li>Free demo trial class so you can experience teaching style before enrolling.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mslb-parda-sim is-shielded">
+          <div class="mslb-parda-top">
+            <div>
+              <strong>Live "Parda Shield" Classroom Preview</strong><br>
+              <small class="mslb-parda-status">Student Camera: Hardware-Off • Mic + Live Kitaab Screen Only</small>
+            </div>
+            <button type="button" class="mslb-parda-toggle" aria-pressed="true">🔒 Camera Locked (Parda Active)</button>
+          </div>
+          <div class="mslb-parda-stage">
+            <div class="mslb-parda-kitaab">
+              <strong>Live Ustadha Kitaab Screen</strong>
+              <div style="opacity:0.86;margin-top:4px;">Audio Lesson + Shared Arabic/Urdu Text</div>
+              <div class="mslb-parda-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mslb-parda-camtile">
+              <small>Student Tile</small>
+              <span style="font-size:0.74rem;opacity:0.75;">Video Inactive</span>
+              <div class="mslb-parda-shutter">
+                <strong>🔒 PARDA LOCK</strong>
+                <small style="color:#E2C77F;font-size:0.72rem;">Camera Off • Audio Only</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="content-card" id="apply-form">
         <h2>2027 Online Admission Inquiry Form</h2>
         <p>Submit the form below or message <a href="${waUrl}" target="_blank" rel="noopener">WhatsApp ${escapeHtml(site.contact.phoneDisplay)}</a>.</p>
@@ -325,6 +379,16 @@ function buildInfoPages(data) {
             <option value="-5.5">United Kingdom (GMT — UTC+0:00)</option>
             <option value="-10.5">USA East Coast (EST — UTC-5:00)</option>
           </select>
+        </div>
+        <div class="mslb-astrolabe-card" aria-live="polite">
+          <div class="mslb-astrolabe-dial" aria-hidden="true">
+            <div class="mslb-astrolabe-hand"><div class="mslb-astrolabe-orb"></div></div>
+            <span>DIAL</span>
+          </div>
+          <div style="flex:1;min-width:210px;">
+            <strong style="display:block;font-size:0.88rem;margin-bottom:4px;">Islamic Timezone Astrolabe Sync</strong>
+            <p class="mslb-astrolabe-text" style="margin:0;font-size:0.83rem;"></p>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="data-table">

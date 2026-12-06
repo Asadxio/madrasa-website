@@ -1,0 +1,603 @@
+/* ============================================================
+   MADARSA TUS SALIKAT LIL BANAT — 12 UNIQUE INTERACTIVE FEATURES
+   Lightweight, accessible, Parda-first & prefers-reduced-motion safe
+   ============================================================ */
+
+/* ── #11 Qalam Ink-Stroke Calligraphy Crest ─────────────────────────────────── */
+.mslb-qalam-crest {
+  width: 190px;
+  height: 36px;
+  margin: 0 auto 10px;
+  display: block;
+}
+.mslb-qalam-path {
+  fill: none;
+  stroke: #C9A24B;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: mslbQalamDraw 2.1s cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+.mslb-qalam-nib {
+  fill: #0B3D2E;
+  stroke: #C9A24B;
+  stroke-width: 1.2;
+}
+@keyframes mslbQalamDraw {
+  to { stroke-dashoffset: 0; }
+}
+html[data-theme="dark"] .mslb-qalam-path { stroke: #E8C97A; }
+html[data-theme="dark"] .mslb-qalam-nib { fill: #E8C97A; }
+
+/* ── #2 Dual-Perspective Switch (Student vs Parent/Wali) ────────────────────── */
+.mslb-perspective-box {
+  background: var(--white, #FFFFFF);
+  border: 1.5px solid rgba(201, 162, 75, 0.45);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 20px rgba(8, 43, 32, 0.06);
+}
+.mslb-perspective-tabs {
+  display: inline-flex;
+  background: #F3ECE0;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.mslb-perspective-btn {
+  border: none;
+  background: transparent;
+  color: #0B3D2E;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.mslb-perspective-btn.is-active {
+  background: #0B3D2E;
+  color: #FAF7F1;
+}
+.mslb-perspective-pane {
+  display: none;
+  animation: mslbSoftFade 240ms ease;
+}
+.mslb-perspective-pane.is-active { display: block; }
+.mslb-perspective-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+}
+.mslb-perspective-list li {
+  padding-left: 20px;
+  position: relative;
+}
+.mslb-perspective-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #0B3D2E;
+  font-weight: 800;
+}
+@keyframes mslbSoftFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── #1 Live "Parda Shield" Classroom Simulator ─────────────────────────────── */
+.mslb-parda-sim {
+  background: linear-gradient(145deg, #082B20 0%, #0E4534 100%);
+  color: #FAF7F1;
+  border: 1.5px solid #C9A24B;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 16px;
+}
+.mslb-parda-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.mslb-parda-toggle {
+  background: #C9A24B;
+  color: #082B20;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mslb-parda-stage {
+  position: relative;
+  min-height: 158px;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 199, 127, 0.35);
+  background: rgba(6, 28, 21, 0.72);
+  overflow: hidden;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 12px;
+  align-items: center;
+}
+.mslb-parda-kitaab {
+  background: rgba(250, 247, 241, 0.08);
+  border: 1px solid rgba(226, 199, 127, 0.32);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+.mslb-parda-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+  margin-top: 8px;
+}
+.mslb-parda-wave span {
+  width: 4px;
+  border-radius: 3px;
+  background: #E2C77F;
+  animation: mslbWave 1.1s ease-in-out infinite alternate;
+}
+.mslb-parda-wave span:nth-child(2) { animation-delay: 0.15s; height: 18px; }
+.mslb-parda-wave span:nth-child(3) { animation-delay: 0.32s; height: 11px; }
+.mslb-parda-wave span:nth-child(4) { animation-delay: 0.48s; height: 20px; }
+.mslb-parda-wave span:nth-child(5) { animation-delay: 0.22s; height: 13px; }
+@keyframes mslbWave {
+  from { height: 5px; opacity: 0.55; }
+  to { height: 21px; opacity: 1; }
+}
+.mslb-parda-camtile {
+  position: relative;
+  height: 112px;
+  border-radius: 10px;
+  background: #0D3326;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  overflow: hidden;
+}
+.mslb-parda-shutter {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(201, 162, 75, 0.16) 0 10px, rgba(8, 43, 32, 0.94) 10px 20px),
+    #082B20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  transform: translateY(-100%);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mslb-parda-sim.is-shielded .mslb-parda-shutter {
+  transform: translateY(0%);
+}
+@media (max-width: 620px) {
+  .mslb-parda-stage { grid-template-columns: 1fr; }
+}
+
+/* ── #7 Carved Wooden Kitaab Shelf (Darse Nizami 1-5) ───────────────────────── */
+.mslb-kitab-shelf-wrap {
+  background: var(--white, #FFFFFF);
+  border: 1.5px solid rgba(201, 162, 75, 0.45);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0 auto 26px;
+  box-shadow: 0 8px 26px rgba(8, 43, 32, 0.06);
+}
+.mslb-kitab-shelf {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 12px 10px;
+  background: linear-gradient(180deg, #F8F3E9 0%, #EFE5D3 88%, #8C6429 88%, #6B491A 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(139, 105, 20, 0.35);
+}
+.mslb-kitab-spine {
+  background: linear-gradient(135deg, #0B3D2E 0%, #07281E 100%);
+  color: #FAF7F1;
+  border: 1.5px solid #C9A24B;
+  border-radius: 8px 8px 3px 3px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  box-shadow: 0 4px 10px rgba(8, 43, 32, 0.25);
+}
+.mslb-kitab-spine:hover,
+.mslb-kitab-spine.is-open {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 12px 20px rgba(8, 43, 32, 0.32);
+  border-color: #FFD97D;
+}
+.mslb-kitab-spine small {
+  display: block;
+  color: #E2C77F;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.mslb-kitab-spine strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.mslb-kitab-drawer {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #FAF7F1;
+  border: 1px solid rgba(201, 162, 75, 0.42);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .mslb-kitab-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── #8 Golden Astrolabe / Sun-Moon Timezone Dial ───────────────────────────── */
+.mslb-astrolabe-card {
+  max-width: 680px;
+  margin: 14px auto 22px;
+  padding: 14px 18px;
+  background: var(--white, #FFFFFF);
+  border: 1.5px solid rgba(201, 162, 75, 0.45);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mslb-astrolabe-dial {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #145C44 0%, #082B20 100%);
+  border: 2px solid #C9A24B;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F3E5AB;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+.mslb-astrolabe-hand {
+  position: absolute;
+  inset: 6px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.mslb-astrolabe-orb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFD700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+  margin: 0 auto;
+}
+
+/* ── #6 Tajweed Makhraj Sound Lab ───────────────────────────────────────────── */
+.mslb-makhraj-lab {
+  background: #FAF7F1;
+  border: 1.5px solid rgba(201, 162, 75, 0.45);
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 16px;
+}
+.mslb-makhraj-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.mslb-makhraj-btn {
+  background: #FFFFFF;
+  color: #082B20;
+  border: 1.5px solid rgba(201, 162, 75, 0.55);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.98rem;
+}
+.mslb-makhraj-btn.is-active {
+  background: #0B3D2E;
+  color: #FAF7F1;
+  border-color: #C9A24B;
+}
+.mslb-makhraj-stage {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(11, 61, 46, 0.12);
+}
+.mslb-makhraj-zone {
+  opacity: 0.32;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.mslb-makhraj-zone.is-lit {
+  opacity: 1;
+}
+@media (max-width: 600px) {
+  .mslb-makhraj-stage { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* ── #3 Bead-by-Bead Silk Tasbeeh Ring ───────────────────────────────────────── */
+.mslb-tasbeeh-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FAF7F1;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  margin-top: 8px;
+}
+.mslb-tasbeeh-bead {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #E2C77F, #8B6914);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+.mslb-tasbeeh-bead.is-passed {
+  background: radial-gradient(circle at 35% 35%, #22C55E, #0B3D2E);
+  transform: scale(1.18);
+}
+.mslb-tasbeeh-ring.is-complete .mslb-tasbeeh-imam {
+  transform: scale(1.32);
+  box-shadow: 0 0 10px rgba(201, 162, 75, 0.85);
+}
+.mslb-tasbeeh-imam {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFE799, #C9A24B);
+  border: 1px solid #082B20;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+/* ── #4 Rehal & Bookmark + #5 Hifz Blur-Peek Toolbar ─────────────────────────── */
+.mslb-study-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto;
+  max-width: 900px;
+  padding: 10px 14px;
+  background: rgba(250, 247, 241, 0.94);
+  border: 1px solid rgba(201, 162, 75, 0.48);
+  border-radius: 14px;
+}
+.mslb-tool-pill {
+  background: #FFFFFF;
+  color: #082B20;
+  border: 1px solid rgba(201, 162, 75, 0.55);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mslb-tool-pill.is-active {
+  background: #0B3D2E;
+  color: #FAF7F1;
+  border-color: #C9A24B;
+}
+body.mslb-rehal-mode .dua-card,
+body.mslb-rehal-mode .wazifa-item {
+  background: linear-gradient(135deg, #FFFDF7 0%, #FAF3E3 49%, #EFE3C8 50%, #FAF3E3 51%, #FFFDF7 100%);
+  border: 2px solid #8B6914;
+  box-shadow: 0 14px 28px rgba(72, 46, 12, 0.16);
+}
+body.mslb-hifz-blur .arabic-text,
+body.mslb-hifz-blur .wazifa-arabic {
+  filter: blur(5.5px);
+  transition: filter 220ms ease;
+  cursor: pointer;
+}
+body.mslb-hifz-blur .arabic-text.is-peeked,
+body.mslb-hifz-blur .arabic-text:hover,
+body.mslb-hifz-blur .wazifa-arabic.is-peeked,
+body.mslb-hifz-blur .wazifa-arabic:hover {
+  filter: blur(0);
+}
+.mslb-ribbon-btn {
+  background: rgba(201, 162, 75, 0.16);
+  color: #7A580A;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mslb-ribbon-btn.is-saved {
+  background: #C9A24B;
+  color: #082B20;
+}
+
+/* ── #9 Traditional Golden Tarazu (Zakat Calculator) ────────────────────────── */
+.mslb-tarazu-wrap {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(226, 199, 127, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.mslb-tarazu-beam {
+  transform-origin: 90px 30px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mslb-tarazu-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #F3E5AB;
+  margin-top: 4px;
+}
+
+/* ── #10 Wudu & Ghusl Water-Ripple Checker (Taharah Guide) ──────────────────── */
+.mslb-taharah-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #FAF7F1;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+.fard-card.is-rippled,
+.step-item.is-rippled {
+  position: relative;
+  border-color: #145C44 !important;
+  box-shadow: 0 0 0 3px rgba(20, 92, 68, 0.16);
+}
+.mslb-ripple-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  background: #0B3D2E;
+  color: #FAF7F1;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mslb-ripple-dot.is-checked {
+  background: #C9A24B;
+  color: #082B20;
+}
+
+/* ── #12 My Study Pocket (Clip & Revision Drawer) ───────────────────────────── */
+.mslb-clip-btn {
+  background: rgba(11, 61, 46, 0.08);
+  color: #0B3D2E;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mslb-clip-btn.is-clipped {
+  background: #0B3D2E;
+  color: #E2C77F;
+}
+.mslb-pocket-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  z-index: 940;
+  background: #0B3D2E;
+  color: #FAF7F1;
+  border: 1.5px solid #C9A24B;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(8, 43, 32, 0.32);
+}
+.mslb-pocket-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 10030;
+  background: rgba(8, 27, 20, 0.65);
+  display: none;
+  justify-content: flex-end;
+}
+.mslb-pocket-drawer.is-open { display: flex; }
+.mslb-pocket-panel {
+  width: min(390px, 100%);
+  background: #FAF7F1;
+  color: #1C1C1C;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  border-left: 2px solid #C9A24B;
+}
+.mslb-pocket-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+}
+
+/* ── Dark Mode Overrides (specific classes only, fast matching) ─────────────── */
+html[data-theme="dark"] .mslb-perspective-box,
+html[data-theme="dark"] .mslb-kitab-shelf-wrap,
+html[data-theme="dark"] .mslb-astrolabe-card,
+html[data-theme="dark"] .mslb-makhraj-lab,
+html[data-theme="dark"] .mslb-makhraj-stage,
+html[data-theme="dark"] .mslb-study-toolbar,
+html[data-theme="dark"] .mslb-taharah-bar,
+html[data-theme="dark"] .mslb-kitab-drawer,
+html[data-theme="dark"] .mslb-pocket-panel,
+html[data-theme="dark"] .mslb-pocket-item {
+  background: #11261E;
+  color: #F4EFE6;
+  border-color: rgba(201, 162, 75, 0.36);
+}
+html[data-theme="dark"] .mslb-perspective-tabs { background: #0A1A14; }
+html[data-theme="dark"] .mslb-perspective-btn { color: #E2C77F; }
+html[data-theme="dark"] .mslb-perspective-btn.is-active { background: #C9A24B; color: #082B20; }
+html[data-theme="dark"] .mslb-makhraj-btn,
+html[data-theme="dark"] .mslb-tool-pill { background: #163529; color: #F4EFE6; }
+html[data-theme="dark"] .mslb-makhraj-btn.is-active,
+html[data-theme="dark"] .mslb-tool-pill.is-active { background: #C9A24B; color: #082B20; }
+html[data-theme="dark"] .mslb-clip-btn { background: #163529; color: #E2C77F; }
+
+/* ── Reduced Motion Support ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .mslb-qalam-path { animation: none !important; stroke-dashoffset: 0 !important; }
+  .mslb-parda-wave span { animation: none !important; }
+  .mslb-parda-shutter,
+  .mslb-kitab-spine,
+  .mslb-astrolabe-hand,
+  .mslb-tarazu-beam,
+  .mslb-tasbeeh-bead {
+    transition: none !important;
+  }
+}

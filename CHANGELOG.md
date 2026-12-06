@@ -3,6 +3,24 @@ All notable changes to the Madarsa Tus Salikat Lil Banat website will be documen
 
 ---
 
+## [12 Unique Madrasa Interactive Features — `main` & `seo-2027`] — Domain-Specific Learning & Trust Experiences (2026-12-07)
+### Added
+- Created scoped, dark-mode- and reduced-motion-safe [assets/unique-features.css](assets/unique-features.css) and [assets/unique-features.js](assets/unique-features.js) wired across [index.html](index.html), [src/templates/layout.js](src/templates/layout.js), and all 8 standalone guides via [src/build.js](src/build.js):
+  1. **Live Parda Shield Classroom Simulator (`#admissions` & `/admissions/`):** Interactive Mashrabiya camera-lock shutter showing audio-only + live Kitaab instruction.
+  2. **Dual-Perspective Switch (`#admissions` & `/admissions/`):** `"Parent / Wali View"` vs `"Student View"` admissions comparison tabs.
+  3. **Bead-by-Bead Silk Tasbeeh Ring (`daily-duas.html`, `tosha-khatam-qadria.html`):** Visual bead strand & glowing Imam bead synced with existing counters.
+  4. **Rehal & Silk Bookmark Study Mode (`daily-duas.html`, `tosha-khatam-qadria.html`):** Parchment two-page Kitaab study styling + persistent per-device ribbon bookmarking.
+  5. **Hifz Memory Blur-Peek Mode (`daily-duas.html`, `tosha-khatam-qadria.html`):** Optional Arabic memorization blur toggle with tap-to-peek reveal.
+  6. **Tajweed Makhraj Sound Lab (`/courses/qirat-tajweed-online-for-girls/`):** Interactive Throat (*Halq*), Tongue (*Lisaan*), and Lips (*Shafataan*) SVG articulation lab.
+  7. **Carved Wooden Kitaab Shelf (`#courses`, `/courses/`, `/courses/aalimah-darse-nizami-online/`):** Interactive Level 1–5 (Rabiya–Khamsa Sanad) syllabus drawer.
+  8. **Golden Astrolabe Timezone Dial (`#timings-fees` & `/fees-and-timings/`):** Visual orbital dial synced cleanly with `#tzSelect`.
+  9. **Traditional Golden Tarazu (`zakat-calculator.html`):** Live SVG balance scale tilting against Hanafi Nisab (`Sample Defaults` intact).
+  10. **Wudu & Ghusl Water-Ripple Checker (`womens-taharah-guide.html`):** Compulsory Faraidh practice verification bar & ripple toggles.
+  11. **Qalam Ink-Stroke Calligraphy Crest (`#home` & `/about/`):** Animated reed-pen stroke reveal above the Arabic institutional seal (`CLS = 0`).
+  12. **My Study Pocket (`daily-duas.html`, `womens-namaz-guide.html`, `womens-hijab-guide.html`, `womens-taharah-guide.html`, `tosha-khatam-qadria.html`):** Cross-guide note clipping drawer with Print & WhatsApp revision sheet export.
+
+---
+
 ## [Interactive Native-Style Animations — `main` & `seo-2027`] — 5 Best-Fit Web Interactions (2026-12-06)
 ### Added
 - Created [assets/native-animations.css](assets/native-animations.css) and [assets/native-animations.js](assets/native-animations.js) implementing 4 sitewide/flow interactions with `prefers-reduced-motion` fallbacks, keyboard accessibility, and optional subtle `navigator.vibrate` haptics:

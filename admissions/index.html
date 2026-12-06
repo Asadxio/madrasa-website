@@ -36,7 +36,8 @@
 <meta name="theme-color" content="#0B3D2E">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>
+<link rel="stylesheet" href="/assets/unique-features.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/native-animations.css"><link rel="stylesheet" href="/assets/unique-features.css"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -401,6 +402,56 @@ footer a:hover{text-decoration:underline;}
         </ol>
       </section>
 
+      <section class="content-card">
+        <h2>Student vs Parent / Wali View &amp; Live Parda Simulator</h2>
+        <div class="mslb-perspective-box">
+          <div class="mslb-perspective-tabs" role="tablist" aria-label="Switch perspective">
+            <button type="button" class="mslb-perspective-btn is-active" data-pane="parent" role="tab" aria-selected="true">Parent / Wali View</button>
+            <button type="button" class="mslb-perspective-btn" data-pane="student" role="tab" aria-selected="false">Student View</button>
+          </div>
+          <div class="mslb-perspective-pane is-active" data-pane="parent">
+            <strong>For Parents &amp; Guardians: Complete Parda &amp; Peace of Mind</strong>
+            <ul class="mslb-perspective-list">
+              <li>100% female Ustadahs and girls-only batches from day one.</li>
+              <li>Student camera stays off — learning takes place through audio &amp; live Kitaab screen.</li>
+              <li>Transparent nominal tuition (₹100–₹500/month) with confidential 100% deserving student fee waivers.</li>
+            </ul>
+          </div>
+          <div class="mslb-perspective-pane" data-pane="student">
+            <strong>For Students: Structured Learning Alongside School &amp; Home</strong>
+            <ul class="mslb-perspective-list">
+              <li>Clear progression from Rabiya (Level 1 of 5) up to Khamsa (Level 5 Sanad).</li>
+              <li>Separate live IST timings for each course, friendly Urdu/Hindi/English explanation, and app support.</li>
+              <li>Free demo trial class so you can experience teaching style before enrolling.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mslb-parda-sim is-shielded">
+          <div class="mslb-parda-top">
+            <div>
+              <strong>Live "Parda Shield" Classroom Preview</strong><br>
+              <small class="mslb-parda-status">Student Camera: Hardware-Off • Mic + Live Kitaab Screen Only</small>
+            </div>
+            <button type="button" class="mslb-parda-toggle" aria-pressed="true">🔒 Camera Locked (Parda Active)</button>
+          </div>
+          <div class="mslb-parda-stage">
+            <div class="mslb-parda-kitaab">
+              <strong>Live Ustadha Kitaab Screen</strong>
+              <div style="opacity:0.86;margin-top:4px;">Audio Lesson + Shared Arabic/Urdu Text</div>
+              <div class="mslb-parda-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mslb-parda-camtile">
+              <small>Student Tile</small>
+              <span style="font-size:0.74rem;opacity:0.75;">Video Inactive</span>
+              <div class="mslb-parda-shutter">
+                <strong>🔒 PARDA LOCK</strong>
+                <small style="color:#E2C77F;font-size:0.72rem;">Camera Off • Audio Only</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="content-card" id="apply-form">
         <h2>2027 Online Admission Inquiry Form</h2>
         <p>Submit the form below or message <a href="https://wa.me/916366919122" target="_blank" rel="noopener">WhatsApp +91 63669 19122</a>.</p>
@@ -505,6 +556,7 @@ document.querySelectorAll('.js-year').forEach(function(e){e.textContent=String(M
 </script>
 
 <script src="/assets/native-animations.js" defer></script>
+<script src="/assets/unique-features.js" defer></script>
 <script src="/assets/pwa-install.js" defer></script>
 </body>
 </html>

@@ -33,7 +33,8 @@
 <meta name="theme-color" content="#0B3D2E">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>
+<link rel="stylesheet" href="/assets/unique-features.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/native-animations.css"><link rel="stylesheet" href="/assets/unique-features.css"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -387,6 +388,10 @@ footer a:hover{text-decoration:underline;}
        </div>
   
       <section class="content-card">
+        <svg class="mslb-qalam-crest" viewBox="0 0 190 36" width="190" height="36" aria-hidden="true">
+          <path class="mslb-qalam-path" d="M12,24 C42,6 68,30 95,16 C122,4 148,28 176,14"/>
+          <polygon class="mslb-qalam-nib" points="175,14 184,9 181,19"/>
+        </svg>
         <h2>Who We Are</h2>
         <p><strong>Madarsa Tus Salikat Lil Banat</strong> (مدرسة السالكات للبنات) is an online Islamic educational institution exclusively for girls and women, headquartered at Bannarbas Road, Hubli, Karnataka, India. With <strong>5+ years of continuous online experience</strong> and a community of <strong>500+ students</strong> across India and abroad, classes run strictly in a private girls-only digital environment.</p>
         <p>Our curriculum adheres faithfully to <strong>Ahlus Sunnah wal Jama&#39;ah, Maslak Aala Hazrat (Hanafi Fiqh)</strong> across 12 courses taught by 4 female Ustadahs.</p>
@@ -473,6 +478,7 @@ document.querySelectorAll('.js-year').forEach(function(e){e.textContent=String(M
 </script>
 
 <script src="/assets/native-animations.js" defer></script>
+<script src="/assets/unique-features.js" defer></script>
 <script src="/assets/pwa-install.js" defer></script>
 </body>
 </html>

@@ -36,7 +36,8 @@
 <meta name="theme-color" content="#0B3D2E">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/assets/native-animations.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/native-animations.css"></noscript>
+<link rel="stylesheet" href="/assets/unique-features.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/native-animations.css"><link rel="stylesheet" href="/assets/unique-features.css"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B3D2E'/%3E%3Ctext x='50' y='62' font-size='50' text-anchor='middle' fill='%23C9A24B'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -440,6 +441,43 @@ footer a:hover{text-decoration:underline;}
         </ul>
         
       </section>
+      
+      <section class="content-card">
+        <h2>Interactive Tajweed Makhraj Sound Lab</h2>
+        <p>Tap similar-sounding Arabic letters below to inspect the exact vocal articulation zone (<em>Makhraj</em>) taught during live Ustadha sessions.</p>
+        <div class="mslb-makhraj-lab">
+          <div class="mslb-makhraj-letters" role="group" aria-label="Select Arabic letter pair">
+            <button type="button" class="mslb-makhraj-btn is-active" data-mk="qaf" aria-pressed="true">ق vs ک</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="ha" aria-pressed="false">ح vs ہ</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="ayn" aria-pressed="false">ع vs أ</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="sad" aria-pressed="false">ص vs س</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="dad" aria-pressed="false">ض vs د</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="ba" aria-pressed="false">ب / م / و / ف</button>
+          </div>
+          <div class="mslb-makhraj-stage">
+            <svg viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Diagram highlighting Throat, Tongue, and Lips articulation zones">
+              <rect x="4" y="4" width="152" height="112" rx="12" fill="#FAF7F1" stroke="rgba(201,162,75,0.45)"/>
+              <g id="mkZoneThroat" class="mslb-makhraj-zone">
+                <ellipse cx="48" cy="84" rx="22" ry="18" fill="#0B3D2E" opacity="0.88"/>
+                <text x="48" y="88" text-anchor="middle" fill="#FAF7F1" font-size="9" font-weight="700">Halq (Throat)</text>
+              </g>
+              <g id="mkZoneTongue" class="mslb-makhraj-zone is-lit">
+                <path d="M52,58 Q88,36 116,56 Q96,74 52,70 Z" fill="#C9A24B" stroke="#082B20" stroke-width="1.2"/>
+                <text x="84" y="57" text-anchor="middle" fill="#082B20" font-size="9" font-weight="700">Lisaan</text>
+              </g>
+              <g id="mkZoneLips" class="mslb-makhraj-zone">
+                <ellipse cx="128" cy="56" rx="16" ry="22" fill="#145C44"/>
+                <text x="128" y="59" text-anchor="middle" fill="#FAF7F1" font-size="9" font-weight="700">Lips</text>
+              </g>
+            </svg>
+            <div>
+              <small class="mslb-mk-region" style="color:#7A580A;font-weight:800;display:block;margin-bottom:4px;"></small>
+              <strong class="mslb-mk-pair" style="font-size:1.25rem;display:block;margin-bottom:6px;"></strong>
+              <p class="mslb-mk-tip" style="margin:0;font-size:0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="content-card">
         <h2>Prerequisites, Timings &amp; Enrolment Details</h2>
@@ -517,6 +555,7 @@ document.querySelectorAll('.js-year').forEach(function(e){e.textContent=String(M
 </script>
 
 <script src="/assets/native-animations.js" defer></script>
+<script src="/assets/unique-features.js" defer></script>
 <script src="/assets/pwa-install.js" defer></script>
 </body>
 </html>

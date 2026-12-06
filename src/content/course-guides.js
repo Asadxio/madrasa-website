@@ -37,6 +37,60 @@ const COURSE_SEQUENCE = {
   'short-courses': { prev: null, next: null, relatedGuides: ['/womens-namaz-guide.html', '/hajj-umrah-guide.html', '/daily-duas.html'] }
 };
 
+const KITAB_SHELF_HTML = `
+      <div class="mslb-kitab-shelf-wrap" aria-label="Interactive Darse Nizami Level 1 to 5 Kitaab Shelf">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:0.95rem;">📚 Interactive Darse Nizami Kitaab Shelf (Levels 1–5)</strong>
+          <small style="opacity:0.8;">Tap any spine to pull out that year's syllabus &amp; schedule</small>
+        </div>
+        <div class="mslb-kitab-shelf">
+          <button type="button" class="mslb-kitab-spine is-open" data-level="1" aria-pressed="true"><small>Level 1 of 5</small><strong>Rabiya</strong></button>
+          <button type="button" class="mslb-kitab-spine" data-level="2" aria-pressed="false"><small>Level 2 of 5</small><strong>Ula</strong></button>
+          <button type="button" class="mslb-kitab-spine" data-level="3" aria-pressed="false"><small>Level 3 of 5</small><strong>Aidadiya</strong></button>
+          <button type="button" class="mslb-kitab-spine" data-level="4" aria-pressed="false"><small>Level 4 of 5</small><strong>Salisa</strong></button>
+          <button type="button" class="mslb-kitab-spine" data-level="5" aria-pressed="false"><small>Level 5 Sanad</small><strong>Khamsa</strong></button>
+        </div>
+        <div class="mslb-kitab-drawer" aria-live="polite"></div>
+      </div>`;
+
+const MAKHRAJ_LAB_HTML = `
+      <section class="content-card">
+        <h2>Interactive Tajweed Makhraj Sound Lab</h2>
+        <p>Tap similar-sounding Arabic letters below to inspect the exact vocal articulation zone (<em>Makhraj</em>) taught during live Ustadha sessions.</p>
+        <div class="mslb-makhraj-lab">
+          <div class="mslb-makhraj-letters" role="group" aria-label="Select Arabic letter pair">
+            <button type="button" class="mslb-makhraj-btn is-active" data-mk="qaf" aria-pressed="true">ق vs ک</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="ha" aria-pressed="false">ح vs ہ</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="ayn" aria-pressed="false">ع vs أ</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="sad" aria-pressed="false">ص vs س</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="dad" aria-pressed="false">ض vs د</button>
+            <button type="button" class="mslb-makhraj-btn" data-mk="ba" aria-pressed="false">ب / م / و / ف</button>
+          </div>
+          <div class="mslb-makhraj-stage">
+            <svg viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Diagram highlighting Throat, Tongue, and Lips articulation zones">
+              <rect x="4" y="4" width="152" height="112" rx="12" fill="#FAF7F1" stroke="rgba(201,162,75,0.45)"/>
+              <g id="mkZoneThroat" class="mslb-makhraj-zone">
+                <ellipse cx="48" cy="84" rx="22" ry="18" fill="#0B3D2E" opacity="0.88"/>
+                <text x="48" y="88" text-anchor="middle" fill="#FAF7F1" font-size="9" font-weight="700">Halq (Throat)</text>
+              </g>
+              <g id="mkZoneTongue" class="mslb-makhraj-zone is-lit">
+                <path d="M52,58 Q88,36 116,56 Q96,74 52,70 Z" fill="#C9A24B" stroke="#082B20" stroke-width="1.2"/>
+                <text x="84" y="57" text-anchor="middle" fill="#082B20" font-size="9" font-weight="700">Lisaan</text>
+              </g>
+              <g id="mkZoneLips" class="mslb-makhraj-zone">
+                <ellipse cx="128" cy="56" rx="16" ry="22" fill="#145C44"/>
+                <text x="128" y="59" text-anchor="middle" fill="#FAF7F1" font-size="9" font-weight="700">Lips</text>
+              </g>
+            </svg>
+            <div>
+              <small class="mslb-mk-region" style="color:#7A580A;font-weight:800;display:block;margin-bottom:4px;"></small>
+              <strong class="mslb-mk-pair" style="font-size:1.25rem;display:block;margin-bottom:6px;"></strong>
+              <p class="mslb-mk-tip" style="margin:0;font-size:0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </section>`;
+
 function buildAllCoursePages(rootDir, data) {
   const { site, courses, teachers, pagesMeta } = data;
   const pages = [];
@@ -110,6 +164,7 @@ function buildAllCoursePages(rootDir, data) {
       </section>
       <section class="content-card">
         <h2>All 12 Courses</h2>
+        ${KITAB_SHELF_HTML}
         <div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">${cardsHtml}</div>
       </section>
       <section class="content-card">
@@ -199,6 +254,7 @@ function buildAllCoursePages(rootDir, data) {
             <tbody>${levelRows}</tbody>
           </table>
         </div>
+        ${KITAB_SHELF_HTML}
         ${levelSummaries}
         <div class="related-links">
           <a href="/admissions/">Apply Online</a>
@@ -270,6 +326,7 @@ function buildAllCoursePages(rootDir, data) {
         </ul>
         <p data-preview-only><em>[TODO-CONFIRM: Confirm granular textbook list and session length.]</em></p>
       </section>
+      ${c.id === 'qirat' ? MAKHRAJ_LAB_HTML : ''}
 
       <section class="content-card">
         <h2>Prerequisites, Timings &amp; Enrolment Details</h2>
