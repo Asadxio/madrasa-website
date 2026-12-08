@@ -92,7 +92,7 @@ function sanitizePublicHtmlForDist(rawHtml) {
     .replace(/"batchStartDate":\s*"[^"]*"/g, 'batchStartDate: "To be announced"')
     .replace(/batchStartDate:\s*"[^"]*"/g, 'batchStartDate: "To be announced"')
     .replace(/registrationNo:\s*"[^"]*"/g, 'registrationNo: "Pending"')
-    .replace(/"playStoreUrl":"[^"]*"/g, '"playStoreUrl":""')
+    .replace(/"playStoreUrl":"TODO[^"]*"/g, '"playStoreUrl":""')
     .replace(/"rating":"[^"]*"/g, '"rating":""')
     .replace(/"downloads":"[^"]*"/g, '"downloads":""')
     .replace(/"sha256":"[^"]*"/g, '"sha256":""')
@@ -466,7 +466,7 @@ function run() {
 
   idxHtml = idxHtml.replace(
     /"name":\s*"Do you provide Islamic guidance for Umrah and Hajj for women\?",\s*"acceptedAnswer":\s*\{\s*"@type":\s*"Answer",\s*"text":\s*"[^"]+"\s*\}/,
-    `"name": "Is the mobile app available for iPhone?",\n          "acceptedAnswer": {\n            "@type": "Answer",\n            "text": "Our official Android app (v1.0.13) is available for direct secure install (APK download) from our website with full auto-updates, with Google Play release in progress. iOS students can access all courses via the web platform."\n          }`
+    `"name": "Is the mobile app available for iPhone?",\n          "acceptedAnswer": {\n            "@type": "Answer",\n            "text": "Our official Android app (v1.0.13) is available on the Google Play Store (and via direct Android APK download on our website). iOS students can access all courses via the web platform."\n          }`
   );
   idxHtml = idxHtml.replace(
     /"text":\s*"Yes\. Our madrasa is exclusively for girls and women, at every level of instruction,[^"]+"/,

@@ -450,7 +450,7 @@ function buildInfoPages(data) {
     { q: 'Where are Kids & Adult Deeniyat topics taught?', a: 'Foundational Kids & Adult Deeniyat topics are merged into our Madani Qaida and 100% Free Short Courses tracks.' },
     { q: 'What are the monthly fees and admission charge?', a: 'Monthly tuition ranges from ₹100 to ₹500 per month (plus ₹100 one-time admission fee for paid courses). Short Courses are 100% Free, and sponsorships are confirmed during consultation.' },
     { q: 'Can I attend trial classes before admission?', a: 'Yes — attend trial classes before finalizing enrollment.' },
-    { q: 'Where is the Android app available?', a: `Direct Android APK v${site.policies.app.version} (Build ${site.policies.app.build}, ${site.policies.app.size}) is available from our GitHub Releases page; iOS students can access classes through the web platform.` },
+    { q: 'Where is the Android app available?', a: `Our official Android app is available on the Google Play Store (${site.policies.app.playStoreUrl}), and direct Android APK v${site.policies.app.version} (Build ${site.policies.app.build}, ${site.policies.app.size}) is also available from our GitHub Releases page; iOS students can access classes through the web platform.` },
     { q: 'Is the Quiz certificate an official Aalimah Sanad?', a: 'No — the quiz certificate on /islamic-quiz.html is a watermarked demo preview only, not an official Sanad.' },
     { q: 'How do I contact the madrasa?', a: `Message WhatsApp ${site.contact.phoneDisplay} or email ${officialEmail} during office hours (Mon–Sat, 10:00 AM–7:00 PM IST).` }
   ];
@@ -556,30 +556,32 @@ function buildInfoPages(data) {
     lastUpdated: appMeta.lastUpdatedLabel,
     lastUpdatedIso: appMeta.lastUpdated,
     preview,
-    title: 'Madarsa Mobile App (Android APK v1.0.13) | MSLB',
-    description: 'Direct Android APK v1.0.13 (Build 50) download for Madarsa Tus Salikat Lil Banat.',
-    h1: 'Mobile App — Android APK Direct Install',
-    eyebrow: `Version ${site.policies.app.version} • Build ${site.policies.app.build}`,
-    heroSubtitle: 'Official Android APK direct download specification.',
+    title: 'Madarsa Mobile App (Google Play & Android APK) | MSLB',
+    description: 'Download the official Madarsa Tus Salikat Lil Banat Android app on Google Play Store or via direct Android APK v1.0.13 (Build 50).',
+    h1: 'Mobile App — Google Play & Android APK',
+    eyebrow: `Google Play Live • Version ${site.policies.app.version} (Build ${site.policies.app.build})`,
+    heroSubtitle: 'Official Android app available on Google Play Store, plus direct Android APK.',
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Mobile App', url: '/mobile-app/' }],
     bodyHtml: `
       <section class="content-card">
         <h2>Android Release Details</h2>
         <div class="info-grid">
+          <div class="info-box"><small>Google Play</small><strong>Official Play Store Listing Live</strong></div>
           <div class="info-box"><small>Version</small><strong>v${site.policies.app.version} (Build ${site.policies.app.build})</strong></div>
-          <div class="info-box"><small>File Size</small><strong>${site.policies.app.size}</strong></div>
+          <div class="info-box"><small>APK File Size</small><strong>${site.policies.app.size}</strong></div>
           <div class="info-box"><small>Distribution</small><strong>${escapeHtml(site.policies.app.status)}</strong></div>
         </div>
-        <p data-preview-only><strong>Google Play / SHA-256 / Ratings:</strong> Play Store: ${escapeHtml(site.policies.app.playStoreUrl)} | SHA-256: <code>${escapeHtml(site.policies.app.sha256)}</code></p>
+        <p data-preview-only><strong>Google Play / SHA-256 / Ratings:</strong> Play Store: <a href="${escapeHtml(site.policies.app.playStoreUrl)}" target="_blank" rel="noopener">${escapeHtml(site.policies.app.playStoreUrl)}</a> | SHA-256: <code>${escapeHtml(site.policies.app.sha256)}</code></p>
         <div class="cta-actions" style="justify-content:flex-start;margin:16px 0;">
-          <a href="${site.policies.app.downloadUrl}" download class="btn-gold">Download Android APK (v${site.policies.app.version})</a>
+          <a href="${escapeHtml(site.policies.app.playStoreUrl)}" target="_blank" rel="noopener" class="btn-gold">Get it on Google Play</a>
+          <a href="${site.policies.app.downloadUrl}" download class="btn-outline-dark">Direct APK (v${site.policies.app.version})</a>
           <a href="/admissions/" class="btn-outline-dark">Admissions Form</a>
         </div>
-        <h3>Direct Install Note (Android)</h3>
-        <p>Direct installation from an APK outside Google Play requires enabling installation from unknown sources on Android and confirming any Play Protect prompt after verifying the GitHub Releases download path.</p>
+        <h3>Direct APK Install Note (Optional Fallback)</h3>
+        <p>Most Android users can install directly from Google Play above. If using the direct GitHub Releases APK fallback, enable installation from unknown sources on Android and verify the official release path.</p>
       </section>`,
     faqs: [
-      { q: 'How can I download the Android app?', a: 'Use the Download Android APK button above to get the official release from GitHub Releases.' }
+      { q: 'How can I download the Android app?', a: 'Install directly from the official Google Play Store button above, or use the direct Android APK v1.0.13 download as a fallback.' }
     ]
   });
 

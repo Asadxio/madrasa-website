@@ -1058,10 +1058,10 @@ document.addEventListener('keydown', function(e){
     });
   });
 
-  // Track Android APK Downloads
-  document.querySelectorAll('a[href$=".apk"], a[download]').forEach(function(a){
+  // Track Android App (Google Play & APK) Downloads
+  document.querySelectorAll('a[href*="play.google.com/store/apps"], a[href$=".apk"], a[download]').forEach(function(a){
     a.addEventListener('click', function(){
-      gtag('event', 'apk_download', {
+      gtag('event', 'app_download', {
         event_category: 'download',
         event_label: a.getAttribute('download') || a.href
       });

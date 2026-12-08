@@ -65,11 +65,11 @@
       "build": 50,
       "size": "~52.8 MB",
       "downloadUrl": "https://github.com/Asadxio/msdl/releases/download/v1.0.13/mslb-release-v50.apk",
-      "playStoreUrl": "TODO-CONFIRM",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.madrasatussalikat.lilbanat&pcampaignid=web_share",
       "rating": "TODO-CONFIRM",
       "downloads": "TODO-CONFIRM",
       "sha256": "TODO-CONFIRM: SHA-256 APK Checksum",
-      "status": "Android APK (Direct Install via GitHub Releases)"
+      "status": "Available on Google Play Store & Direct Android APK"
     }
   },
   "schedulePolicy": "Per-course weekly IST timetable across morning, midday, and afternoon sessions (see individual course schedules in courses.json).",
